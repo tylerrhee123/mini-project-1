@@ -19,7 +19,8 @@ website:
             href: netflix-text-analysis.qmd
           - text: "Birthday Paradox"
             href: birthday-paradox.qmd
-
+          - text: "Data Ethics"
+            href: data-ethics.qmd
 
 format:
   html:

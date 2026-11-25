@@ -1,0 +1,38 @@
+---
+title: "When Artificial Intelligence Reinforces Gender Bias"
+format: html
+---
+
+
+## Introduction
+
+Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?
+
+## Representation in Training Data
+
+One major ethical issue in Amazon's hiring algorithm was whether the training data adequately represented the population of potential job candidates. According to Dastin (2018), Amazon trained its algorithm using resumes submitted over a ten-year period, the majority of which came from men. Although these data reflected the historical demographics of the technology industry, they did not necessarily represent the qualifications of all potential applicants. As a result, the algorithm learned patterns that favored male candidates. This shows that having a large amount of data does not necessarily mean that the data are representative or fair. Amazon could have evaluated the demographic distribution of its training data before developing the algorithm and considered alternative methods to reduce the effects of historical inequality.
+
+## Gender as an Indirect Variable
+
+Another ethical concern is whether gender should influence an algorithm's hiring decisions, either directly or indirectly. Goodman (2018) explains that Amazon's algorithm disadvantaged applicants who attended certain women's colleges or included references to women's organizations in their resumes. These characteristics acted as indirect indicators of gender rather than meaningful measures of professional qualifications. Even if gender is not explicitly included as a variable, other variables can serve as proxies for gender. For example, participation in a women's organization does not make someone less qualified for a technical position. This demonstrates that removing sensitive demographic variables from a dataset is not enough to guarantee fairness because an algorithm can still identify patterns associated with those characteristics.
+
+## Recognizing and Mitigating Bias
+
+The seventh principle of the Data Values and Principles manifesto emphasizes the importance of recognizing and mitigating bias in data and in ourselves. Amazon took a positive step by attempting to correct the discriminatory behavior of its algorithm. However, removing individual problematic terms could not guarantee that the algorithm would stop identifying other gender-related patterns (Dastin, 2018). In my opinion, companies should regularly evaluate their algorithms by comparing outcomes across demographic groups rather than assuming that technological improvements automatically eliminate discrimination. Amazon's decision to abandon the project was responsible, but identifying these problems earlier could have prevented the development of an unreliable system. This example demonstrates that addressing bias should be a continuous process rather than something companies only consider after problems arise.
+
+## Transparency and Accountability
+
+Transparency and accountability are also important ethical concerns when artificial intelligence is used in hiring. Goodman (2018) argues that automated hiring tools can reproduce human prejudice rather than eliminate it. When applicants are evaluated by an algorithm, they may have difficulty understanding why they received a lower ranking or whether discrimination influenced the outcome. This creates an imbalance of power between employers and job applicants. Companies control the algorithms, while applicants have limited ability to question their decisions. Although the articles do not establish how many applicants were actually harmed by Amazon's experimental tool, they demonstrate the potential risks of relying on automated recommendations. Companies should provide meaningful explanations of their evaluation processes and establish opportunities for human review when applicants believe they have been treated unfairly.
+
+## Conclusion
+
+Amazon's hiring algorithm demonstrates how data science can reinforce existing inequalities when efficiency is prioritized without sufficient attention to ethics. Amazon stood to benefit from automation through reduced hiring costs and a more efficient recruitment process. However, qualified female applicants risked being disadvantaged because the algorithm reproduced historical patterns of male dominance in the technology industry. The ethical dilemma was therefore connected to both economic interests and institutional power. Employers have the authority to determine how applicants are evaluated, while applicants have relatively little influence over these systems. Although artificial intelligence has the potential to improve hiring, companies must ensure that efficiency does not come at the expense of fairness. In conclusion, data scientists and companies should be responsible not only for the accuracy of their algorithms but also for their broader consequences on individuals and society.
+
+
+## References
+
+Dastin, J. (2018, October 10). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters. [Article](https://www.investing.com/news/stock-market-news/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women-1637988)
+
+Goodman, R. (2018, October 12). Why Amazon's automated hiring tool discriminated against women. *American Civil Liberties Union*. [Article](https://www.aclu.org/news/womens-rights/why-amazons-automated-hiring-tool-discriminated-against)
+
+Data Practices. (n.d.). *Data Values and Principles Manifesto*. [Website](https://datapractices.org/manifesto/)
