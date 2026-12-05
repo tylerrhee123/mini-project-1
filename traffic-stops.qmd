@@ -1,0 +1,131 @@
+---
+title: "Racial Disparities in Traffic Stops"
+format:
+  html:
+    code-fold: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD")
+)
+```
+
+
+## Introduction
+
+
+Traffic stops are a common interaction between police officers and the public. In this project, I will explore how search and arrest rates differ across racial groups in Oakland, San Francisco, and San Diego. Using data from the Stanford Open Policing Project, I will use SQL to analyze traffic stop records. The goal of this project is to identify similarities and differences in policing outcomes across cities and racial groups.
+
+## Data Source
+
+The data used in this project come from the Stanford Open Policing Project, which collects and standardizes police stop records across the United States. This analysis focuses on Oakland, San Francisco, and San Diego between January 1, 2014, and June 30, 2016. I selected this time period because all three cities have data available during these dates. I also filtered the data to include only vehicular stops.
+
+I used SQL to combine the three datasets and group traffic stops by city and racial group. Search and arrest rates were calculated by taking the average of the corresponding binary variables and multiplying by 100 to obtain percentages. Missing values were excluded from each rate calculation. The analysis focuses on four racial groups: Asian/Pacific Islander, Black, Hispanic, and White.
+
+```{sql}
+--| connection: con_traffic
+--| output.var: traffic_summary
+
+SELECT city,
+       subject_race,
+       COUNT(*) AS total_stops,
+       ROUND(100 * AVG(search_conducted), 2) AS search_rate,
+       ROUND(100 * AVG(arrest_made), 2) AS arrest_rate
+FROM (
+    SELECT 'Oakland' AS city,
+           date, subject_race, type,
+           search_conducted, arrest_made
+    FROM ca_oakland_2020_04_01
+
+    UNION ALL
+
+    SELECT 'San Francisco' AS city,
+           date, subject_race, type,
+           search_conducted, arrest_made
+    FROM ca_san_francisco_2020_04_01
+
+    UNION ALL
+
+    SELECT 'San Diego' AS city,
+           date, subject_race, type,
+           search_conducted, arrest_made
+    FROM ca_san_diego_2020_04_01
+) AS combined_stops
+WHERE type = 'vehicular'
+  AND date BETWEEN '2014-01-01' AND '2016-06-30'
+  AND subject_race IN ('asian/pacific islander',
+                       'black', 'white', 'hispanic')
+GROUP BY city, subject_race
+ORDER BY city, subject_race;
+```
+
+```{r}
+print(traffic_summary)
+```
+
+## Search Rates Across Cities
+
+```{r}
+library(ggplot2)
+
+ggplot(traffic_summary,
+       aes(x = subject_race,
+           y = search_rate,
+           fill = city)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Traffic Stop Search Rates by Race and City",
+    subtitle = "January 2014 - June 2016",
+    x = "Racial Group",
+    y = "Search Rate (%)",
+    fill = "City"
+  ) +
+  theme_minimal()
+```
+
+The graph shows that search rates differ across racial groups and cities. In Oakland, Black drivers had a search rate of 25.08%, compared to 5.69% for White drivers. A similar difference can be seen in San Diego, where Black drivers had a search rate of 9.14%, compared to 2.77% for White drivers. In San Francisco, Black drivers had a search rate of 15.14%, compared to 1.24% for Asian/Pacific Islander drivers. Oakland also had higher search rates than San Diego across all four racial groups. These results suggest that both race and location are associated with differences in search rates.
+
+
+## Arrest Rates Across Cities
+
+```{r}
+ggplot(traffic_summary,
+       aes(x = subject_race,
+           y = arrest_rate,
+           fill = city)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Traffic Stop Arrest Rates by Race and City",
+    subtitle = "January 2014 - June 2016",
+    x = "Racial Group",
+    y = "Arrest Rate (%)",
+    fill = "City"
+  ) +
+  theme_minimal()
+```
+
+Similar patterns can be seen in arrest rates. In Oakland, Black drivers had an arrest rate of 6.20%, while White drivers had an arrest rate of 2.13%. Hispanic drivers also had a relatively high arrest rate of 4.70%. In San Francisco and San Diego, Black drivers had lower arrest rates of 2.29% and 1.99%, respectively, compared to Oakland. These results show that differences in policing outcomes can be observed across both racial groups and cities.
+
+
+## Conclusion
+
+Overall, this project shows that search and arrest rates differ across racial groups and cities. Black and Hispanic drivers experienced higher search and arrest rates than White drivers in Oakland and San Diego. These findings raise important questions about racial disparities in policing. However, the data alone cannot determine whether racial bias directly caused these differences. Further research could consider other factors, such as the reasons for traffic stops and differences in policing practices across cities.
+
+## References
+
+Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." *Nature Human Behaviour*, 1–10.
+
+```{r}
+DBI::dbDisconnect(con_traffic)
+```
+
