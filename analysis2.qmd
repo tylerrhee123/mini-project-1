@@ -1,16 +1,17 @@
-
 ---
-title: "Palmer Penguins"
+title: "Penguin Flipper Lengths"
+description: "Comparing flipper lengths across three Antarctic penguin species"
 author: "Tyler Rhee"
-format: html
+format:
+  html:
+    code-fold: true
 execute:
   warning: false
   message: false
 ---
 
-# Introduction
-
-This project explores data about penguins. I will compare the flipper lengths of different penguin species using a visualization.
+## Introduction  
+Penguins have different physical characteristics depending on their species. This analysis explores the flipper lengths of Adelie, Chinstrap, and Gentoo penguins using data collected in the Palmer Archipelago, Antarctica. My goal is to compare the distribution of flipper lengths across these three species and identify similarities and differences.
 
 ## Load the data
 
@@ -20,24 +21,75 @@ penguins <- readr::read_csv(
 )
 ```
 
+## Exploring the Data
+
+Before creating the visualization, I compare the number of observations and typical flipper length for each penguin species.
+
+```{r}
+penguins |>
+  dplyr::filter(!is.na(flipper_length_mm)) |>
+  dplyr::group_by(species) |>
+  dplyr::summarise(
+    observations = dplyr::n(),
+    median_flipper_length = median(flipper_length_mm),
+    mean_flipper_length = mean(flipper_length_mm)
+  )
+```
+
+
+
+
 ## Visualize the data
 
 This boxplot compares the flipper lengths of Adelie, Chinstrap, and Gentoo penguins.
 
+## Visualizing Flipper Lengths
+
+The following boxplot compares the distribution of flipper lengths across the three penguin species.
+
 ```{r}
+#| fig-cap: "Distribution of flipper lengths across three penguin species."
+#| fig-alt: "Three boxplots comparing flipper lengths of Adelie, Chinstrap, and Gentoo penguins."
+
+# Remove observations with missing flipper lengths
+penguins_clean <- penguins |>
+  dplyr::filter(!is.na(flipper_length_mm))
+
+# Compare flipper lengths across species
 ggplot2::ggplot(
-  penguins,
-  ggplot2::aes(x = species, y = flipper_length_mm)
+  penguins_clean,
+  ggplot2::aes(
+    x = species,
+    y = flipper_length_mm,
+    fill = species
+  )
 ) +
-  ggplot2::geom_boxplot() +
+  ggplot2::geom_boxplot(alpha = 0.8) +
   ggplot2::labs(
     title = "Flipper Length by Penguin Species",
     x = "Penguin Species",
     y = "Flipper Length (mm)"
-  )
+  ) +
+  ggplot2::theme_minimal() +
+  ggplot2::theme(legend.position = "none")
 ```
 
-## Sources
 
-- [TidyTuesday dataset and README](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-07-28)
-- [Original Palmer Penguins project](https://allisonhorst.github.io/palmerpenguins/)
+## Findings  
+
+The visualization shows noticeable differences in flipper length across the three penguin species. Gentoo penguins generally have the longest flippers, followed by Chinstrap and Adelie penguins. Although some measurements overlap, Gentoo penguins have a higher typical flipper length. These results demonstrate differences in physical characteristics among the penguin species in the dataset.
+
+
+## Data Sources
+
+- R for Data Science Community. (2020, July 28).
+  [Palmer Penguins — TidyTuesday](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-07-28).
+
+- Horst, A. M., Hill, A. P., & Gorman, K. B. (2020).
+  palmerpenguins: Palmer Archipelago (Antarctica) penguin data.
+  https://doi.org/10.5281/zenodo.3960218
+
+- Gorman, K. B., Williams, T. D., & Fraser, W. R. (2014).
+  Ecological sexual dimorphism and environmental variability
+  within a community of Antarctic penguins (genus Pygoscelis).
+  https://doi.org/10.1371/journal.pone.0090081

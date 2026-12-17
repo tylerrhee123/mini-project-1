@@ -7,7 +7,7 @@ website:
   navbar:
     right:
       - text: "About Me"
-        href: about.qmd
+        href: index.qmd
       - text: "Data Science Projects"
         menu:
           - text: "Palm Tree Diversity"

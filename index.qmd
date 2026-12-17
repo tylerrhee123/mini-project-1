@@ -1,0 +1,42 @@
+---
+title: "About Me"
+format: html
+---
+
+## Welcome to My Portfolio
+
+Hi, my name is Tyler Rhee, and I am a student at Pomona College interested in economics, data science, and statistical analysis.
+
+I enjoy exploring how data can help us understand real-world questions. Through this portfolio, I demonstrate my experience with R programming, data visualization, statistical simulation, text analysis, and SQL.
+
+## My Data Science Projects
+
+This portfolio features several analyses across different areas of interest:
+
+- **Palm Tree Diversity:** Exploring the distribution of palm tree genera.
+- **Penguin Flipper Lengths:** Comparing physical characteristics across penguin species.
+- **Golf Tournament Simulation:** Investigating how scoring consistency affects tournament outcomes.
+- **Netflix Text Analysis:** Exploring language and storytelling patterns.
+- **Data Ethics:** Examining ethical considerations in data science.
+- **Racial Disparities in Traffic Stops:** Analyzing search and arrest rates across California cities.
+
+Explore the Data Science Projects menu to view my analyses.
+
+## Technical Skills
+
+- R Programming
+- Tidyverse and ggplot2
+- Statistical Simulation
+- SQL and Database Management
+- Text Analysis and Regular Expressions
+- Quarto and GitHub
+
+## GitHub Repository
+
+The source code for this website and its analyses is available in my [GitHub repository](https://github.com/tylerrhee123/mini-project-1).
+
+## My Code
+
+You can find the code for this website in my [GitHub repository](https://github.com/tylerrhee123/mini-project-1).
+
+![Palm trees](images/palm-tree.jpg)
