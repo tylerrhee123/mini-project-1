@@ -1,0 +1,236 @@
+---
+title: "Does Consistency Matter in Golf?"
+author: "Tyler Rhee"
+format:
+  html:
+    code-fold: true
+execute:
+  warning: false
+  message: false
+---
+
+
+## Introduction  
+As someone who enjoys playing golf, I am interested in understanding how consistency affects a golfer's chances of winning a tournament. Although having a lower average score is important, golfers can also vary in how consistently they perform across rounds. In this project, I will use simulations to investigate how average scores, scoring variability, and the number of rounds affect the probability of winning a golf tournament. My goal is to better understand the importance of consistency compared to overall scoring ability.
+
+
+```{r}
+library(tidyverse)
+set.seed(123)
+```
+
+
+## Simulation Design  
+
+For this simulation, I will compare two hypothetical golfers with different scoring abilities and levels of consistency. Golfer A averages 78 strokes per round with a standard deviation of 3, while Golfer B averages 80 strokes with a standard deviation of 6. A smaller standard deviation represents a more consistent golfer. Since lower scores are better in golf, the golfer with the lowest total score wins the tournament.  This simulation assumes that scores follow a normal distribution and that each round is independent. The scores are simulated rather than collected from actual golfers.
+
+
+
+```{r}
+#| fig-cap: "Simulated scoring distributions for two hypothetical golfers."
+#| fig-alt: "Two overlapping density curves. Golfer A has a narrower distribution centered near 78, while Golfer B has a wider distribution centered near 80."
+
+# Generate hypothetical scores for both golfers
+golf_scores <- tibble(
+  golfer = rep(c("Golfer A", "Golfer B"), each = 1000),
+  score = c(
+    rnorm(1000, mean = 78, sd = 3),
+    rnorm(1000, mean = 80, sd = 6)
+  )
+)
+
+# Compare scoring distributions
+ggplot(golf_scores, aes(x = score, fill = golfer)) +
+  geom_density(alpha = 0.4) +
+  labs(
+    title = "Comparing Golf Scoring Distributions",
+    x = "Strokes per Round",
+    y = "Density",
+    fill = "Golfer"
+  ) +
+  theme_minimal()
+```
+
+
+The graph shows that Golfer A has a narrower scoring distribution centered around 78 strokes, while Golfer B has a wider distribution centered around 80 strokes. Golfer A is more consistent, but Golfer B has a greater chance of producing unusually high or low scores. The overlapping distributions demonstrate that Golfer B can still outperform Golfer A in individual rounds.
+
+
+## Tournament Simulation  
+To investigate how consistency affects tournament outcomes, I will create a function that simulates a tournament between two golfers. The function generates scores for each golfer across a specified number of rounds and compares their total scores. The golfer with the lower total score wins, while equal scores result in a tie.
+
+
+```{r}
+simulate_tournament <- function(rounds, mean_a, sd_a,
+                                mean_b, sd_b) {
+
+  # Simulate total scores for Golfer A
+  score_a <- sum(round(rnorm(rounds, mean_a, sd_a)))
+
+  # Simulate total scores for Golfer B
+  score_b <- sum(round(rnorm(rounds, mean_b, sd_b)))
+
+  # Return the tournament outcome
+  if (score_a < score_b) {
+    return(1)
+  } else if (score_a == score_b) {
+    return(0.5)
+  } else {
+    return(0)
+  }
+}
+```
+
+
+```{r}
+simulate_tournament(
+  rounds = 4,
+  mean_a = 78,
+  sd_a = 3,
+  mean_b = 80,
+  sd_b = 6
+)
+```
+
+
+The function returns 1 if Golfer A wins, 0 if Golfer B wins, and 0.5 if the tournament ends in a tie. The rnorm() function generates random scores, round() converts them into whole numbers, and sum() calculates each golfer's total score. This function allows me to repeat the same simulation with different parameters.
+
+
+
+
+## Repeated Tournament Simulations  
+
+A single tournament is not enough to determine which golfer is more likely to win. To obtain a more reliable estimate, I will repeat the tournament simulation 10,000 times using map_dbl(). Each simulation returns a numerical outcome, allowing me to calculate the winning rates for both golfers.
+
+
+
+```{r}
+# Repeat the tournament 10,000 times
+tournament_results <- map_dbl(1:10000, function(i) {
+  simulate_tournament(
+    rounds = 4,
+    mean_a = 78,
+    sd_a = 3,
+    mean_b = 80,
+    sd_b = 6
+  )
+})
+
+# Summarize tournament outcomes
+tournament_summary <- tibble(
+  outcome = c("Golfer A Wins", "Golfer B Wins", "Tie"),
+  probability = c(
+    mean(tournament_results == 1),
+    mean(tournament_results == 0),
+    mean(tournament_results == 0.5)
+  )
+)
+
+tournament_summary
+```
+
+
+
+
+```{r}
+#| fig-cap: "Tournament outcome probabilities based on 10,000 simulations."
+#| fig-alt: "Golfer A wins approximately 72 percent of tournaments, Golfer B wins approximately 26 percent, and about 2 percent end in a tie."
+
+ggplot(tournament_summary,
+       aes(x = outcome, y = probability, fill = outcome)) +
+  geom_col() +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(
+    title = "Who Is More Likely to Win?",
+    subtitle = "10,000 simulated four-round tournaments",
+    x = "Tournament Outcome",
+    y = "Estimated Probability"
+  ) +
+  guides(fill = "none") +
+  theme_minimal()
+```
+
+
+The results show that Golfer A wins approximately 71.9% of the simulated tournaments, while Golfer B wins approximately 25.7%. About 2.4% of tournaments end in a tie. Although Golfer A is more likely to win, Golfer B still has a reasonable chance of winning. Since both average score and consistency differ between the golfers, further analysis is necessary to isolate the effect of scoring variability.
+
+
+
+## Sensitivity Analysis  
+
+To better understand the effect of consistency, I will change Golfer B's standard deviation while keeping both golfers' average scores fixed. I will also compare tournaments consisting of one, two, and four rounds. This allows me to investigate whether scoring variability and tournament length influence Golfer B's chances of winning against a golfer with a better average score. I used expand_grid() to create 30 combinations of scoring variability and tournament length. I then used map2_dbl() to evaluate both parameters simultaneously and map_dbl() to repeat each scenario 5,000 times. In total, this produced 150,000 simulated tournaments for the sensitivity analysis. The proportion of outcomes equal to zero represents Golfer B's estimated winning probability.
+
+
+```{r}
+# Create combinations of variability and tournament length
+scenarios <- expand_grid(
+  variability = 1:10,
+  rounds = c(1, 2, 4)
+)
+
+scenarios
+```
+
+
+
+
+```{r}
+# Estimate Golfer B's winning probability for each scenario
+sensitivity_results <- scenarios |>
+  mutate(
+    win_probability = map2_dbl(
+      variability, rounds,
+      function(v, r) {
+
+        results <- map_dbl(1:5000, function(i) {
+          simulate_tournament(
+            rounds = r,
+            mean_a = 78,
+            sd_a = 3,
+            mean_b = 80,
+            sd_b = v
+          )
+        })
+
+        mean(results == 0)
+      }
+    )
+  )
+
+sensitivity_results
+```
+
+
+
+```{r}
+#| fig-cap: Effect of scoring variability and tournament length on Golfer B's winning probability.
+#| fig-alt: Golfer B's winning probability increases as scoring variability increases. Shorter tournaments generally give Golfer B a greater chance of winning.
+
+ggplot(sensitivity_results,
+       aes(x = variability,
+           y = win_probability,
+           color = factor(rounds))) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  scale_x_continuous(breaks = 1:10) +
+  scale_y_continuous(labels = scales::label_percent()) +
+  labs(
+    title = "How Does Consistency Affect Winning?",
+    subtitle = "5,000 simulated tournaments per scenario",
+    x = "Golfer B's Standard Deviation",
+    y = "Golfer B's Winning Probability",
+    color = "Number of Rounds"
+  ) +
+  theme_minimal()
+```
+
+
+### Interpretation  
+
+The graph shows that Golfer B's probability of winning generally increases as their scoring variability increases. In a one-round tournament, Golfer B's winning probability increases from approximately 21% to 40% as the standard deviation increases from 1 to 10. In a four-round tournament, the probability increases from approximately 9% to 34%.  These results suggest that greater variability can benefit a golfer with a worse average score by increasing the chance of an exceptionally good performance. However, longer tournaments tend to favor the golfer with the better average score because individual fluctuations become less influential over multiple rounds.
+
+## Limitations  
+
+This simulation uses hypothetical golfers rather than actual golf performance data. It assumes that scores follow a normal distribution and that each round is independent. However, real golf performance can be influenced by weather, course difficulty, fatigue, and psychological pressure. Therefore, these results illustrate the behavior of the simulation model rather than predict the outcomes of actual golf tournaments.
+
+## Conclusion  
+
+In this project, I used simulations to investigate how scoring consistency and tournament length affect a golfer's probability of winning. I found that greater scoring variability can improve the chances of winning for a golfer with a worse average score under the assumptions of my model. However, longer tournaments generally favor the golfer with better average scoring ability. Through this project, I learned how to use custom functions and mapping functions to repeat simulations and investigate how changing model parameters influences outcomes.

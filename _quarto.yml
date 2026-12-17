@@ -8,7 +8,7 @@ website:
     right:
       - text: "About Me"
         href: about.qmd
-      - text: "Data Viz"
+      - text: "Data Science Projects"
         menu:
           - text: "Palm Tree Diversity"
             href: analysis1.qmd
@@ -16,8 +16,8 @@ website:
             href: analysis2.qmd
           - text: "Netflix Text Analysis"
             href: netflix-text-analysis.qmd
-          - text: "Birthday Paradox"
-            href: birthday-paradox.qmd
+          - text: "Golf Tournament Simulation"
+            href: golf-simulation.qmd
           - text: "Data Ethics"
             href: data-ethics.qmd
           - text: "Racial Disparities in Traffic Stops"

@@ -1,185 +1,115 @@
 [
   {
-    "objectID": "traffic-stops.html",
-    "href": "traffic-stops.html",
-    "title": "Racial Disparities in Traffic Stops",
+    "objectID": "golf-simulation.html",
+    "href": "golf-simulation.html",
+    "title": "Does Consistency Matter in Golf?",
     "section": "",
-    "text": "Code\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic &lt;- DBI::dbConnect(\n  RMariaDB::MariaDB(),\n  dbname = \"traffic\",\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n)"
+    "text": "As someone who enjoys playing golf, I am interested in understanding how consistency affects a golfer’s chances of winning a tournament. Although having a lower average score is important, golfers can also vary in how consistently they perform across rounds. In this project, I will use simulations to investigate how average scores, scoring variability, and the number of rounds affect the probability of winning a golf tournament. My goal is to better understand the importance of consistency compared to overall scoring ability.\n\n\nCode\nlibrary(tidyverse)\nset.seed(123)"
   },
   {
-    "objectID": "traffic-stops.html#introduction",
-    "href": "traffic-stops.html#introduction",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "Introduction",
-    "text": "Introduction\nTraffic stops are a common interaction between police officers and the public. In this project, I will explore how search and arrest rates differ across racial groups in Oakland, San Francisco, and San Diego. Using data from the Stanford Open Policing Project, I will use SQL to analyze traffic stop records. The goal of this project is to identify similarities and differences in policing outcomes across cities and racial groups."
+    "objectID": "golf-simulation.html#introduction",
+    "href": "golf-simulation.html#introduction",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "",
+    "text": "As someone who enjoys playing golf, I am interested in understanding how consistency affects a golfer’s chances of winning a tournament. Although having a lower average score is important, golfers can also vary in how consistently they perform across rounds. In this project, I will use simulations to investigate how average scores, scoring variability, and the number of rounds affect the probability of winning a golf tournament. My goal is to better understand the importance of consistency compared to overall scoring ability.\n\n\nCode\nlibrary(tidyverse)\nset.seed(123)"
   },
   {
-    "objectID": "traffic-stops.html#data-source",
-    "href": "traffic-stops.html#data-source",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "Data Source",
-    "text": "Data Source\nThe data used in this project come from the Stanford Open Policing Project, which collects and standardizes police stop records across the United States. This analysis focuses on Oakland, San Francisco, and San Diego between January 1, 2014, and June 30, 2016. I selected this time period because all three cities have data available during these dates. I also filtered the data to include only vehicular stops.\nI used SQL to combine the three datasets and group traffic stops by city and racial group. Search and arrest rates were calculated by taking the average of the corresponding binary variables and multiplying by 100 to obtain percentages. Missing values were excluded from each rate calculation. The analysis focuses on four racial groups: Asian/Pacific Islander, Black, Hispanic, and White.\n\n\nCode\nSELECT city,\n       subject_race,\n       COUNT(*) AS total_stops,\n       ROUND(100 * AVG(search_conducted), 2) AS search_rate,\n       ROUND(100 * AVG(arrest_made), 2) AS arrest_rate\nFROM (\n    SELECT 'Oakland' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_oakland_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Francisco' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_san_francisco_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Diego' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_san_diego_2020_04_01\n) AS combined_stops\nWHERE type = 'vehicular'\n  AND date BETWEEN '2014-01-01' AND '2016-06-30'\n  AND subject_race IN ('asian/pacific islander',\n                       'black', 'white', 'hispanic')\nGROUP BY city, subject_race\nORDER BY city, subject_race;\n\n\n\n\nCode\nprint(traffic_summary)\n\n\n            city           subject_race total_stops search_rate arrest_rate\n1        Oakland asian/pacific islander        4266        6.05        2.09\n2        Oakland                  black       32332       25.08        6.20\n3        Oakland               hispanic       11968       15.74        4.70\n4        Oakland                  white        8061        5.69        2.13\n5      San Diego asian/pacific islander       26697        2.85        1.06\n6      San Diego                  black       34054        9.14        1.99\n7      San Diego               hispanic       93042        5.63        1.61\n8      San Diego                  white      131255        2.77        1.23\n9  San Francisco asian/pacific islander       39745        1.24        0.39\n10 San Francisco                  black       36182       15.14        2.29\n11 San Francisco               hispanic       30345        6.07        1.43\n12 San Francisco                  white       77716        2.03        0.68"
+    "objectID": "golf-simulation.html#simulation-design",
+    "href": "golf-simulation.html#simulation-design",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Simulation Design",
+    "text": "Simulation Design\nFor this simulation, I will compare two hypothetical golfers with different scoring abilities and levels of consistency. Golfer A averages 78 strokes per round with a standard deviation of 3, while Golfer B averages 80 strokes with a standard deviation of 6. A smaller standard deviation represents a more consistent golfer. Since lower scores are better in golf, the golfer with the lowest total score wins the tournament. This simulation assumes that scores follow a normal distribution and that each round is independent. The scores are simulated rather than collected from actual golfers.\n\n\nCode\n# Generate hypothetical scores for both golfers\ngolf_scores &lt;- tibble(\n  golfer = rep(c(\"Golfer A\", \"Golfer B\"), each = 1000),\n  score = c(\n    rnorm(1000, mean = 78, sd = 3),\n    rnorm(1000, mean = 80, sd = 6)\n  )\n)\n\n# Compare scoring distributions\nggplot(golf_scores, aes(x = score, fill = golfer)) +\n  geom_density(alpha = 0.4) +\n  labs(\n    title = \"Comparing Golf Scoring Distributions\",\n    x = \"Strokes per Round\",\n    y = \"Density\",\n    fill = \"Golfer\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nSimulated scoring distributions for two hypothetical golfers.\n\n\n\n\nThe graph shows that Golfer A has a narrower scoring distribution centered around 78 strokes, while Golfer B has a wider distribution centered around 80 strokes. Golfer A is more consistent, but Golfer B has a greater chance of producing unusually high or low scores. The overlapping distributions demonstrate that Golfer B can still outperform Golfer A in individual rounds."
   },
   {
-    "objectID": "traffic-stops.html#search-rates-across-cities",
-    "href": "traffic-stops.html#search-rates-across-cities",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "Search Rates Across Cities",
-    "text": "Search Rates Across Cities\n\n\nCode\nlibrary(ggplot2)\n\nggplot(traffic_summary,\n       aes(x = subject_race,\n           y = search_rate,\n           fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and City\",\n    subtitle = \"January 2014 - June 2016\",\n    x = \"Racial Group\",\n    y = \"Search Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nThe graph shows that search rates differ across racial groups and cities. In Oakland, Black drivers had a search rate of 25.08%, compared to 5.69% for White drivers. A similar difference can be seen in San Diego, where Black drivers had a search rate of 9.14%, compared to 2.77% for White drivers. In San Francisco, Black drivers had a search rate of 15.14%, compared to 1.24% for Asian/Pacific Islander drivers. Oakland also had higher search rates than San Diego across all four racial groups. These results suggest that both race and location are associated with differences in search rates."
+    "objectID": "golf-simulation.html#tournament-simulation",
+    "href": "golf-simulation.html#tournament-simulation",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Tournament Simulation",
+    "text": "Tournament Simulation\nTo investigate how consistency affects tournament outcomes, I will create a function that simulates a tournament between two golfers. The function generates scores for each golfer across a specified number of rounds and compares their total scores. The golfer with the lower total score wins, while equal scores result in a tie.\n\n\nCode\nsimulate_tournament &lt;- function(rounds, mean_a, sd_a,\n                                mean_b, sd_b) {\n\n  # Simulate total scores for Golfer A\n  score_a &lt;- sum(round(rnorm(rounds, mean_a, sd_a)))\n\n  # Simulate total scores for Golfer B\n  score_b &lt;- sum(round(rnorm(rounds, mean_b, sd_b)))\n\n  # Return the tournament outcome\n  if (score_a &lt; score_b) {\n    return(1)\n  } else if (score_a == score_b) {\n    return(0.5)\n  } else {\n    return(0)\n  }\n}\n\n\n\n\nCode\nsimulate_tournament(\n  rounds = 4,\n  mean_a = 78,\n  sd_a = 3,\n  mean_b = 80,\n  sd_b = 6\n)\n\n\n[1] 0\n\n\nThe function returns 1 if Golfer A wins, 0 if Golfer B wins, and 0.5 if the tournament ends in a tie. The rnorm() function generates random scores, round() converts them into whole numbers, and sum() calculates each golfer’s total score. This function allows me to repeat the same simulation with different parameters."
   },
   {
-    "objectID": "traffic-stops.html#arrest-rates-across-cities",
-    "href": "traffic-stops.html#arrest-rates-across-cities",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "Arrest Rates Across Cities",
-    "text": "Arrest Rates Across Cities\n\n\nCode\nggplot(traffic_summary,\n       aes(x = subject_race,\n           y = arrest_rate,\n           fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Arrest Rates by Race and City\",\n    subtitle = \"January 2014 - June 2016\",\n    x = \"Racial Group\",\n    y = \"Arrest Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nSimilar patterns can be seen in arrest rates. In Oakland, Black drivers had an arrest rate of 6.20%, while White drivers had an arrest rate of 2.13%. Hispanic drivers also had a relatively high arrest rate of 4.70%. In San Francisco and San Diego, Black drivers had lower arrest rates of 2.29% and 1.99%, respectively, compared to Oakland. These results show that differences in policing outcomes can be observed across both racial groups and cities."
+    "objectID": "golf-simulation.html#repeated-tournament-simulations",
+    "href": "golf-simulation.html#repeated-tournament-simulations",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Repeated Tournament Simulations",
+    "text": "Repeated Tournament Simulations\nA single tournament is not enough to determine which golfer is more likely to win. To obtain a more reliable estimate, I will repeat the tournament simulation 10,000 times using map_dbl(). Each simulation returns a numerical outcome, allowing me to calculate the winning rates for both golfers.\n\n\nCode\n# Repeat the tournament 10,000 times\ntournament_results &lt;- map_dbl(1:10000, function(i) {\n  simulate_tournament(\n    rounds = 4,\n    mean_a = 78,\n    sd_a = 3,\n    mean_b = 80,\n    sd_b = 6\n  )\n})\n\n# Summarize tournament outcomes\ntournament_summary &lt;- tibble(\n  outcome = c(\"Golfer A Wins\", \"Golfer B Wins\", \"Tie\"),\n  probability = c(\n    mean(tournament_results == 1),\n    mean(tournament_results == 0),\n    mean(tournament_results == 0.5)\n  )\n)\n\ntournament_summary\n\n\n# A tibble: 3 × 2\n  outcome       probability\n  &lt;chr&gt;               &lt;dbl&gt;\n1 Golfer A Wins       0.716\n2 Golfer B Wins       0.258\n3 Tie                 0.026\n\n\n\n\nCode\nggplot(tournament_summary,\n       aes(x = outcome, y = probability, fill = outcome)) +\n  geom_col() +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(\n    title = \"Who Is More Likely to Win?\",\n    subtitle = \"10,000 simulated four-round tournaments\",\n    x = \"Tournament Outcome\",\n    y = \"Estimated Probability\"\n  ) +\n  guides(fill = \"none\") +\n  theme_minimal()\n\n\n\n\n\nTournament outcome probabilities based on 10,000 simulations.\n\n\n\n\nThe results show that Golfer A wins approximately 71.9% of the simulated tournaments, while Golfer B wins approximately 25.7%. About 2.4% of tournaments end in a tie. Although Golfer A is more likely to win, Golfer B still has a reasonable chance of winning. Since both average score and consistency differ between the golfers, further analysis is necessary to isolate the effect of scoring variability."
   },
   {
-    "objectID": "traffic-stops.html#conclusion",
-    "href": "traffic-stops.html#conclusion",
-    "title": "Racial Disparities in Traffic Stops",
+    "objectID": "golf-simulation.html#sensitivity-analysis",
+    "href": "golf-simulation.html#sensitivity-analysis",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Sensitivity Analysis",
+    "text": "Sensitivity Analysis\nTo better understand the effect of consistency, I will change Golfer B’s standard deviation while keeping both golfers’ average scores fixed. I will also compare tournaments consisting of one, two, and four rounds. This allows me to investigate whether scoring variability and tournament length influence Golfer B’s chances of winning against a golfer with a better average score. I used expand_grid() to create 30 combinations of scoring variability and tournament length. I then used map2_dbl() to evaluate both parameters simultaneously and map_dbl() to repeat each scenario 5,000 times. In total, this produced 150,000 simulated tournaments for the sensitivity analysis. The proportion of outcomes equal to zero represents Golfer B’s estimated winning probability.\n\n\nCode\n# Create combinations of variability and tournament length\nscenarios &lt;- expand_grid(\n  variability = 1:10,\n  rounds = c(1, 2, 4)\n)\n\nscenarios\n\n\n# A tibble: 30 × 2\n   variability rounds\n         &lt;int&gt;  &lt;dbl&gt;\n 1           1      1\n 2           1      2\n 3           1      4\n 4           2      1\n 5           2      2\n 6           2      4\n 7           3      1\n 8           3      2\n 9           3      4\n10           4      1\n# ℹ 20 more rows\n\n\n\n\nCode\n# Estimate Golfer B's winning probability for each scenario\nsensitivity_results &lt;- scenarios |&gt;\n  mutate(\n    win_probability = map2_dbl(\n      variability, rounds,\n      function(v, r) {\n\n        results &lt;- map_dbl(1:5000, function(i) {\n          simulate_tournament(\n            rounds = r,\n            mean_a = 78,\n            sd_a = 3,\n            mean_b = 80,\n            sd_b = v\n          )\n        })\n\n        mean(results == 0)\n      }\n    )\n  )\n\nsensitivity_results\n\n\n# A tibble: 30 × 3\n   variability rounds win_probability\n         &lt;int&gt;  &lt;dbl&gt;           &lt;dbl&gt;\n 1           1      1           0.213\n 2           1      2           0.148\n 3           1      4           0.095\n 4           2      1           0.249\n 5           2      2           0.198\n 6           2      4           0.120\n 7           3      1           0.285\n 8           3      2           0.225\n 9           3      4           0.155\n10           4      1           0.313\n# ℹ 20 more rows\n\n\n\n\nCode\nggplot(sensitivity_results,\n       aes(x = variability,\n           y = win_probability,\n           color = factor(rounds))) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 2) +\n  scale_x_continuous(breaks = 1:10) +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(\n    title = \"How Does Consistency Affect Winning?\",\n    subtitle = \"5,000 simulated tournaments per scenario\",\n    x = \"Golfer B's Standard Deviation\",\n    y = \"Golfer B's Winning Probability\",\n    color = \"Number of Rounds\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nEffect of scoring variability and tournament length on Golfer B’s winning probability.\n\n\n\n\n\nInterpretation\nThe graph shows that Golfer B’s probability of winning generally increases as their scoring variability increases. In a one-round tournament, Golfer B’s winning probability increases from approximately 21% to 40% as the standard deviation increases from 1 to 10. In a four-round tournament, the probability increases from approximately 9% to 34%. These results suggest that greater variability can benefit a golfer with a worse average score by increasing the chance of an exceptionally good performance. However, longer tournaments tend to favor the golfer with the better average score because individual fluctuations become less influential over multiple rounds."
+  },
+  {
+    "objectID": "golf-simulation.html#limitations",
+    "href": "golf-simulation.html#limitations",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Limitations",
+    "text": "Limitations\nThis simulation uses hypothetical golfers rather than actual golf performance data. It assumes that scores follow a normal distribution and that each round is independent. However, real golf performance can be influenced by weather, course difficulty, fatigue, and psychological pressure. Therefore, these results illustrate the behavior of the simulation model rather than predict the outcomes of actual golf tournaments."
+  },
+  {
+    "objectID": "golf-simulation.html#conclusion",
+    "href": "golf-simulation.html#conclusion",
+    "title": "Does Consistency Matter in Golf?",
     "section": "Conclusion",
-    "text": "Conclusion\nOverall, this project shows that search and arrest rates differ across racial groups and cities. Black and Hispanic drivers experienced higher search and arrest rates than White drivers in Oakland and San Diego. These findings raise important questions about racial disparities in policing. However, the data alone cannot determine whether racial bias directly caused these differences. Further research could consider other factors, such as the reasons for traffic stops and differences in policing practices across cities."
+    "text": "Conclusion\nIn this project, I used simulations to investigate how scoring consistency and tournament length affect a golfer’s probability of winning. I found that greater scoring variability can improve the chances of winning for a golfer with a worse average score under the assumptions of my model. However, longer tournaments generally favor the golfer with better average scoring ability. Through this project, I learned how to use custom functions and mapping functions to repeat simulations and investigate how changing model parameters influences outcomes."
   },
   {
-    "objectID": "traffic-stops.html#references",
-    "href": "traffic-stops.html#references",
-    "title": "Racial Disparities in Traffic Stops",
+    "objectID": "data-ethics.html",
+    "href": "data-ethics.html",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "",
+    "text": "Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?"
+  },
+  {
+    "objectID": "data-ethics.html#introduction",
+    "href": "data-ethics.html#introduction",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "",
+    "text": "Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?"
+  },
+  {
+    "objectID": "data-ethics.html#representation-in-training-data",
+    "href": "data-ethics.html#representation-in-training-data",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Representation in Training Data",
+    "text": "Representation in Training Data\nOne major ethical issue in Amazon’s hiring algorithm was whether the training data adequately represented the population of potential job candidates. According to Dastin (2018), Amazon trained its algorithm using resumes submitted over a ten-year period, the majority of which came from men. Although these data reflected the historical demographics of the technology industry, they did not necessarily represent the qualifications of all potential applicants. As a result, the algorithm learned patterns that favored male candidates. This shows that having a large amount of data does not necessarily mean that the data are representative or fair. Amazon could have evaluated the demographic distribution of its training data before developing the algorithm and considered alternative methods to reduce the effects of historical inequality."
+  },
+  {
+    "objectID": "data-ethics.html#gender-as-an-indirect-variable",
+    "href": "data-ethics.html#gender-as-an-indirect-variable",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Gender as an Indirect Variable",
+    "text": "Gender as an Indirect Variable\nAnother ethical concern is whether gender should influence an algorithm’s hiring decisions, either directly or indirectly. Goodman (2018) explains that Amazon’s algorithm disadvantaged applicants who attended certain women’s colleges or included references to women’s organizations in their resumes. These characteristics acted as indirect indicators of gender rather than meaningful measures of professional qualifications. Even if gender is not explicitly included as a variable, other variables can serve as proxies for gender. For example, participation in a women’s organization does not make someone less qualified for a technical position. This demonstrates that removing sensitive demographic variables from a dataset is not enough to guarantee fairness because an algorithm can still identify patterns associated with those characteristics."
+  },
+  {
+    "objectID": "data-ethics.html#recognizing-and-mitigating-bias",
+    "href": "data-ethics.html#recognizing-and-mitigating-bias",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Recognizing and Mitigating Bias",
+    "text": "Recognizing and Mitigating Bias\nThe seventh principle of the Data Values and Principles manifesto emphasizes the importance of recognizing and mitigating bias in data and in ourselves. Amazon took a positive step by attempting to correct the discriminatory behavior of its algorithm. However, removing individual problematic terms could not guarantee that the algorithm would stop identifying other gender-related patterns (Dastin, 2018). In my opinion, companies should regularly evaluate their algorithms by comparing outcomes across demographic groups rather than assuming that technological improvements automatically eliminate discrimination. Amazon’s decision to abandon the project was responsible, but identifying these problems earlier could have prevented the development of an unreliable system. This example demonstrates that addressing bias should be a continuous process rather than something companies only consider after problems arise."
+  },
+  {
+    "objectID": "data-ethics.html#transparency-and-accountability",
+    "href": "data-ethics.html#transparency-and-accountability",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Transparency and Accountability",
+    "text": "Transparency and Accountability\nTransparency and accountability are also important ethical concerns when artificial intelligence is used in hiring. Goodman (2018) argues that automated hiring tools can reproduce human prejudice rather than eliminate it. When applicants are evaluated by an algorithm, they may have difficulty understanding why they received a lower ranking or whether discrimination influenced the outcome. This creates an imbalance of power between employers and job applicants. Companies control the algorithms, while applicants have limited ability to question their decisions. Although the articles do not establish how many applicants were actually harmed by Amazon’s experimental tool, they demonstrate the potential risks of relying on automated recommendations. Companies should provide meaningful explanations of their evaluation processes and establish opportunities for human review when applicants believe they have been treated unfairly."
+  },
+  {
+    "objectID": "data-ethics.html#conclusion",
+    "href": "data-ethics.html#conclusion",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Conclusion",
+    "text": "Conclusion\nAmazon’s hiring algorithm demonstrates how data science can reinforce existing inequalities when efficiency is prioritized without sufficient attention to ethics. Amazon stood to benefit from automation through reduced hiring costs and a more efficient recruitment process. However, qualified female applicants risked being disadvantaged because the algorithm reproduced historical patterns of male dominance in the technology industry. The ethical dilemma was therefore connected to both economic interests and institutional power. Employers have the authority to determine how applicants are evaluated, while applicants have relatively little influence over these systems. Although artificial intelligence has the potential to improve hiring, companies must ensure that efficiency does not come at the expense of fairness. In conclusion, data scientists and companies should be responsible not only for the accuracy of their algorithms but also for their broader consequences on individuals and society."
+  },
+  {
+    "objectID": "data-ethics.html#references",
+    "href": "data-ethics.html#references",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
     "section": "References",
-    "text": "References\nPierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.\n\n\nCode\nDBI::dbDisconnect(con_traffic)"
-  },
-  {
-    "objectID": "birthday-paradox.html",
-    "href": "birthday-paradox.html",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "",
-    "text": "Have you ever wondered how likely it is that two people in the same classroom share a birthday? Even though there are 365 possible birthdays, the chance of a match can be surprisingly high. In this project, I will use a simulation in R to estimate the probability that at least two people in a group share the same birthday. I will compare different group sizes to see how the probability changes, assuming that birthdays are equally likely on all 365 days of the year.\n\n\nCode\nlibrary(tidyverse)"
-  },
-  {
-    "objectID": "birthday-paradox.html#introduction",
-    "href": "birthday-paradox.html#introduction",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "",
-    "text": "Have you ever wondered how likely it is that two people in the same classroom share a birthday? Even though there are 365 possible birthdays, the chance of a match can be surprisingly high. In this project, I will use a simulation in R to estimate the probability that at least two people in a group share the same birthday. I will compare different group sizes to see how the probability changes, assuming that birthdays are equally likely on all 365 days of the year.\n\n\nCode\nlibrary(tidyverse)"
-  },
-  {
-    "objectID": "birthday-paradox.html#creating-the-simulation",
-    "href": "birthday-paradox.html#creating-the-simulation",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Creating the Simulation",
-    "text": "Creating the Simulation\nI created a function that randomly assigns birthdays to a group of people. Each birthday is represented by a number from 1 to 365, assuming every day is equally likely. The function checks if at least two people share the same birthday. It returns 1 if there is a match and 0 if there is no match.\n\n\nCode\nbirthday_sim &lt;- function(n_people) {\n  birthdays &lt;- sample(1:365, size = n_people, replace = TRUE)\n\n  if (any(duplicated(birthdays))) {\n    return(1)\n  } else {\n    return(0)\n  }\n}"
-  },
-  {
-    "objectID": "birthday-paradox.html#running-the-simulation",
-    "href": "birthday-paradox.html#running-the-simulation",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Running the Simulation",
-    "text": "Running the Simulation\nI used map_int() because my function returns either 1 or 0, depending on whether a birthday match occurs. This allows me to repeat the simulation 1,000 times and store the results as integers. I then used mean() to calculate the proportion of simulations that had a match. I used map_dbl() to repeat this process for different group sizes and store the estimated probabilities.\n\n\nCode\nset.seed(123)\n\ngroup_sizes &lt;- seq(5, 60, by = 5)\n\nresults &lt;- tibble(\n  group_size = group_sizes,\n  probability = map_dbl(group_sizes, function(n) {\n    simulations &lt;- map_int(1:1000, function(x) {\n      birthday_sim(n)\n    })\n    mean(simulations)\n  })\n)\n\nresults\n\n\n# A tibble: 12 × 2\n   group_size probability\n        &lt;dbl&gt;       &lt;dbl&gt;\n 1          5       0.033\n 2         10       0.123\n 3         15       0.225\n 4         20       0.411\n 5         25       0.573\n 6         30       0.682\n 7         35       0.819\n 8         40       0.891\n 9         45       0.946\n10         50       0.971\n11         55       0.988\n12         60       0.991"
-  },
-  {
-    "objectID": "birthday-paradox.html#results",
-    "href": "birthday-paradox.html#results",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Results",
-    "text": "Results\nThe table shows the estimated probability of at least two people sharing a birthday for different group sizes. For a group of 5 people, the probability was only 3.3%, but it increased to 57.3% for a group of 25 people. For a group of 60 people, the probability reached 99.1%. These results show that the chance of a shared birthday increases quickly as the group gets larger."
-  },
-  {
-    "objectID": "birthday-paradox.html#visualizing-the-results",
-    "href": "birthday-paradox.html#visualizing-the-results",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Visualizing the Results",
-    "text": "Visualizing the Results\n\n\nCode\nggplot(results, aes(x = group_size, y = probability)) +\n  geom_line(color = \"steelblue\", linewidth = 1) +\n  geom_point(color = \"steelblue\", size = 2.5) +\n  labs(\n    title = \"Probability of Sharing a Birthday\",\n    subtitle = \"Based on 1,000 simulations per group size\",\n    x = \"Number of People in the Group\",\n    y = \"Estimated Probability of a Match\"\n  ) +\n  scale_y_continuous(\n    labels = scales::percent,\n    limits = c(0, 1)\n  ) +\n  theme_minimal()"
-  },
-  {
-    "objectID": "birthday-paradox.html#discussion",
-    "href": "birthday-paradox.html#discussion",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Discussion",
-    "text": "Discussion\nThe graph shows that the probability of sharing a birthday increases as the number of people in a group gets larger. For small groups, the probability is relatively low, but it increases quickly as more people are added. For example, my simulation found that a group of 25 people had a 57.3% chance of having at least one shared birthday. This is surprising because there are 365 possible birthdays, but a group of only 25 people already has a greater than 50% chance of a match. One reason is that we are checking whether any two people share a birthday, rather than whether someone shares one specific person’s birthday. As the group gets larger, there are more possible pairs of people who could share a birthday.\nThese results are based on simulated groups in which birthdays are independently and equally likely across 365 days."
-  },
-  {
-    "objectID": "birthday-paradox.html#conclusion",
-    "href": "birthday-paradox.html#conclusion",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Conclusion",
-    "text": "Conclusion\nIn this project, I used a simulation to study the birthday paradox. I created a function that randomly assigned birthdays and checked whether at least two people shared the same birthday. By repeating the simulation 1,000 times for different group sizes, I found that the probability of a match increases quickly as the group gets larger. These results show that shared birthdays are more common than we might expect, assuming birthdays are equally likely across 365 days."
-  },
-  {
-    "objectID": "analysis2.html",
-    "href": "analysis2.html",
-    "title": "Palmer Penguins",
-    "section": "",
-    "text": "This project explores data about penguins. I will compare the flipper lengths of different penguin species using a visualization.\n\n\n\npenguins &lt;- readr::read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv\"\n)\n\n\n\n\nThis boxplot compares the flipper lengths of Adelie, Chinstrap, and Gentoo penguins.\n\nggplot2::ggplot(\n  penguins,\n  ggplot2::aes(x = species, y = flipper_length_mm)\n) +\n  ggplot2::geom_boxplot() +\n  ggplot2::labs(\n    title = \"Flipper Length by Penguin Species\",\n    x = \"Penguin Species\",\n    y = \"Flipper Length (mm)\"\n  )\n\n\n\n\n\n\n\n\n\n\n\n\nTidyTuesday dataset and README\nOriginal Palmer Penguins project"
-  },
-  {
-    "objectID": "analysis2.html#load-the-data",
-    "href": "analysis2.html#load-the-data",
-    "title": "Palmer Penguins",
-    "section": "",
-    "text": "penguins &lt;- readr::read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv\"\n)"
-  },
-  {
-    "objectID": "analysis2.html#visualize-the-data",
-    "href": "analysis2.html#visualize-the-data",
-    "title": "Palmer Penguins",
-    "section": "",
-    "text": "This boxplot compares the flipper lengths of Adelie, Chinstrap, and Gentoo penguins.\n\nggplot2::ggplot(\n  penguins,\n  ggplot2::aes(x = species, y = flipper_length_mm)\n) +\n  ggplot2::geom_boxplot() +\n  ggplot2::labs(\n    title = \"Flipper Length by Penguin Species\",\n    x = \"Penguin Species\",\n    y = \"Flipper Length (mm)\"\n  )"
-  },
-  {
-    "objectID": "analysis2.html#sources",
-    "href": "analysis2.html#sources",
-    "title": "Palmer Penguins",
-    "section": "",
-    "text": "TidyTuesday dataset and README\nOriginal Palmer Penguins project"
-  },
-  {
-    "objectID": "analysis1.html#load-the-data",
-    "href": "analysis1.html#load-the-data",
-    "title": "Palm Trees",
-    "section": "Load the data",
-    "text": "Load the data\n\npalmtrees &lt;- readr::read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv\"\n)"
-  },
-  {
-    "objectID": "analysis1.html#check-the-data",
-    "href": "analysis1.html#check-the-data",
-    "title": "Palm Trees",
-    "section": "Check the data",
-    "text": "Check the data\n\nnames(palmtrees)\n\n [1] \"spec_name\"               \"acc_genus\"              \n [3] \"acc_species\"             \"palm_tribe\"             \n [5] \"palm_subfamily\"          \"climbing\"               \n [7] \"acaulescent\"             \"erect\"                  \n [9] \"stem_solitary\"           \"stem_armed\"             \n[11] \"leaves_armed\"            \"max_stem_height_m\"      \n[13] \"max_stem_dia_cm\"         \"understorey_canopy\"     \n[15] \"max_leaf_number\"         \"max__blade__length_m\"   \n[17] \"max__rachis__length_m\"   \"max__petiole_length_m\"  \n[19] \"average_fruit_length_cm\" \"min_fruit_length_cm\"    \n[21] \"max_fruit_length_cm\"     \"average_fruit_width_cm\" \n[23] \"min_fruit_width_cm\"      \"max_fruit_width_cm\"     \n[25] \"fruit_size_categorical\"  \"fruit_shape\"            \n[27] \"fruit_color_description\" \"main_fruit_colors\"      \n[29] \"conspicuousness\""
-  },
-  {
-    "objectID": "analysis1.html#visualize-the-data",
-    "href": "analysis1.html#visualize-the-data",
-    "title": "Palm Trees",
-    "section": "Visualize the data",
-    "text": "Visualize the data\nThis graph shows the 10 most common palm tree genera in the dataset.\n\ntop_genera &lt;- palmtrees |&gt;\n  dplyr::filter(!is.na(acc_genus)) |&gt;\n  dplyr::count(acc_genus, sort = TRUE) |&gt;\n  dplyr::slice_head(n = 10)\n\nggplot2::ggplot(\n  top_genera,\n  ggplot2::aes(x = reorder(acc_genus, n), y = n)\n) +\n  ggplot2::geom_col() +\n  ggplot2::coord_flip() +\n  ggplot2::labs(\n    title = \"10 Most Common Palm Tree Genera\",\n    x = \"Genus\",\n    y = \"Number of Records\"\n  )"
-  },
-  {
-    "objectID": "analysis1.html#sources",
-    "href": "analysis1.html#sources",
-    "title": "Palm Trees",
-    "section": "Sources",
-    "text": "Sources\n\nTidyTuesday Palm Trees dataset and README\nTidyTuesday project"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "about",
-    "section": "",
-    "text": "Hi, my name is Tyler Rhee. I am a student learning data science and R programming.\nThis website showcases some of my data visualization projects using data from TidyTuesday.\n\n\nExplore the Data Viz menu to see my two data analysis projects.\n\n\n\nYou can find the code for this website in my GitHub repository.\n\n\n\nPalm trees"
-  },
-  {
-    "objectID": "about.html#my-projects",
-    "href": "about.html#my-projects",
-    "title": "about",
-    "section": "",
-    "text": "Explore the Data Viz menu to see my two data analysis projects."
-  },
-  {
-    "objectID": "about.html#my-code",
-    "href": "about.html#my-code",
-    "title": "about",
-    "section": "",
-    "text": "You can find the code for this website in my GitHub repository.\n\n\n\nPalm trees"
+    "text": "References\nDastin, J. (2018, October 10). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters. Article\nGoodman, R. (2018, October 12). Why Amazon’s automated hiring tool discriminated against women. American Civil Liberties Union. Article\nData Practices. (n.d.). Data Values and Principles Manifesto. Website"
   },
   {
     "objectID": "netflix-text-analysis.html",
@@ -238,59 +168,185 @@
     "text": "TidyTuesday Dataset\nR for Data Science. (2021, April 20). Netflix titles. TidyTuesday GitHub repository.\nhttps://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-04-20\nOriginal Data Source\nFlixable. (n.d.). Netflix catalog data. https://flixable.com/\nThe Netflix Titles dataset was made available through the TidyTuesday project and was originally collected from Flixable, a third-party Netflix search engine. The dataset represents a historical snapshot of Netflix titles rather than Netflix’s current catalog."
   },
   {
-    "objectID": "data-ethics.html",
-    "href": "data-ethics.html",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "about",
     "section": "",
-    "text": "Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?"
+    "text": "Hi, my name is Tyler Rhee. I am a student learning data science and R programming.\nThis website showcases some of my data visualization projects using data from TidyTuesday.\n\n\nExplore the Data Viz menu to see my two data analysis projects.\n\n\n\nYou can find the code for this website in my GitHub repository.\n\n\n\nPalm trees"
   },
   {
-    "objectID": "data-ethics.html#introduction",
-    "href": "data-ethics.html#introduction",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "objectID": "about.html#my-projects",
+    "href": "about.html#my-projects",
+    "title": "about",
     "section": "",
-    "text": "Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?"
+    "text": "Explore the Data Viz menu to see my two data analysis projects."
   },
   {
-    "objectID": "data-ethics.html#representation-in-training-data",
-    "href": "data-ethics.html#representation-in-training-data",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "Representation in Training Data",
-    "text": "Representation in Training Data\nOne major ethical issue in Amazon’s hiring algorithm was whether the training data adequately represented the population of potential job candidates. According to Dastin (2018), Amazon trained its algorithm using resumes submitted over a ten-year period, the majority of which came from men. Although these data reflected the historical demographics of the technology industry, they did not necessarily represent the qualifications of all potential applicants. As a result, the algorithm learned patterns that favored male candidates. This shows that having a large amount of data does not necessarily mean that the data are representative or fair. Amazon could have evaluated the demographic distribution of its training data before developing the algorithm and considered alternative methods to reduce the effects of historical inequality."
+    "objectID": "about.html#my-code",
+    "href": "about.html#my-code",
+    "title": "about",
+    "section": "",
+    "text": "You can find the code for this website in my GitHub repository.\n\n\n\nPalm trees"
   },
   {
-    "objectID": "data-ethics.html#gender-as-an-indirect-variable",
-    "href": "data-ethics.html#gender-as-an-indirect-variable",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "Gender as an Indirect Variable",
-    "text": "Gender as an Indirect Variable\nAnother ethical concern is whether gender should influence an algorithm’s hiring decisions, either directly or indirectly. Goodman (2018) explains that Amazon’s algorithm disadvantaged applicants who attended certain women’s colleges or included references to women’s organizations in their resumes. These characteristics acted as indirect indicators of gender rather than meaningful measures of professional qualifications. Even if gender is not explicitly included as a variable, other variables can serve as proxies for gender. For example, participation in a women’s organization does not make someone less qualified for a technical position. This demonstrates that removing sensitive demographic variables from a dataset is not enough to guarantee fairness because an algorithm can still identify patterns associated with those characteristics."
+    "objectID": "analysis1.html#load-the-data",
+    "href": "analysis1.html#load-the-data",
+    "title": "Palm Trees",
+    "section": "Load the data",
+    "text": "Load the data\n\npalmtrees &lt;- readr::read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-03-18/palmtrees.csv\"\n)"
   },
   {
-    "objectID": "data-ethics.html#recognizing-and-mitigating-bias",
-    "href": "data-ethics.html#recognizing-and-mitigating-bias",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "Recognizing and Mitigating Bias",
-    "text": "Recognizing and Mitigating Bias\nThe seventh principle of the Data Values and Principles manifesto emphasizes the importance of recognizing and mitigating bias in data and in ourselves. Amazon took a positive step by attempting to correct the discriminatory behavior of its algorithm. However, removing individual problematic terms could not guarantee that the algorithm would stop identifying other gender-related patterns (Dastin, 2018). In my opinion, companies should regularly evaluate their algorithms by comparing outcomes across demographic groups rather than assuming that technological improvements automatically eliminate discrimination. Amazon’s decision to abandon the project was responsible, but identifying these problems earlier could have prevented the development of an unreliable system. This example demonstrates that addressing bias should be a continuous process rather than something companies only consider after problems arise."
+    "objectID": "analysis1.html#check-the-data",
+    "href": "analysis1.html#check-the-data",
+    "title": "Palm Trees",
+    "section": "Check the data",
+    "text": "Check the data\n\nnames(palmtrees)\n\n [1] \"spec_name\"               \"acc_genus\"              \n [3] \"acc_species\"             \"palm_tribe\"             \n [5] \"palm_subfamily\"          \"climbing\"               \n [7] \"acaulescent\"             \"erect\"                  \n [9] \"stem_solitary\"           \"stem_armed\"             \n[11] \"leaves_armed\"            \"max_stem_height_m\"      \n[13] \"max_stem_dia_cm\"         \"understorey_canopy\"     \n[15] \"max_leaf_number\"         \"max__blade__length_m\"   \n[17] \"max__rachis__length_m\"   \"max__petiole_length_m\"  \n[19] \"average_fruit_length_cm\" \"min_fruit_length_cm\"    \n[21] \"max_fruit_length_cm\"     \"average_fruit_width_cm\" \n[23] \"min_fruit_width_cm\"      \"max_fruit_width_cm\"     \n[25] \"fruit_size_categorical\"  \"fruit_shape\"            \n[27] \"fruit_color_description\" \"main_fruit_colors\"      \n[29] \"conspicuousness\""
   },
   {
-    "objectID": "data-ethics.html#transparency-and-accountability",
-    "href": "data-ethics.html#transparency-and-accountability",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "Transparency and Accountability",
-    "text": "Transparency and Accountability\nTransparency and accountability are also important ethical concerns when artificial intelligence is used in hiring. Goodman (2018) argues that automated hiring tools can reproduce human prejudice rather than eliminate it. When applicants are evaluated by an algorithm, they may have difficulty understanding why they received a lower ranking or whether discrimination influenced the outcome. This creates an imbalance of power between employers and job applicants. Companies control the algorithms, while applicants have limited ability to question their decisions. Although the articles do not establish how many applicants were actually harmed by Amazon’s experimental tool, they demonstrate the potential risks of relying on automated recommendations. Companies should provide meaningful explanations of their evaluation processes and establish opportunities for human review when applicants believe they have been treated unfairly."
+    "objectID": "analysis1.html#visualize-the-data",
+    "href": "analysis1.html#visualize-the-data",
+    "title": "Palm Trees",
+    "section": "Visualize the data",
+    "text": "Visualize the data\nThis graph shows the 10 most common palm tree genera in the dataset.\n\ntop_genera &lt;- palmtrees |&gt;\n  dplyr::filter(!is.na(acc_genus)) |&gt;\n  dplyr::count(acc_genus, sort = TRUE) |&gt;\n  dplyr::slice_head(n = 10)\n\nggplot2::ggplot(\n  top_genera,\n  ggplot2::aes(x = reorder(acc_genus, n), y = n)\n) +\n  ggplot2::geom_col() +\n  ggplot2::coord_flip() +\n  ggplot2::labs(\n    title = \"10 Most Common Palm Tree Genera\",\n    x = \"Genus\",\n    y = \"Number of Records\"\n  )"
   },
   {
-    "objectID": "data-ethics.html#conclusion",
-    "href": "data-ethics.html#conclusion",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "objectID": "analysis1.html#sources",
+    "href": "analysis1.html#sources",
+    "title": "Palm Trees",
+    "section": "Sources",
+    "text": "Sources\n\nTidyTuesday Palm Trees dataset and README\nTidyTuesday project"
+  },
+  {
+    "objectID": "analysis2.html",
+    "href": "analysis2.html",
+    "title": "Palmer Penguins",
+    "section": "",
+    "text": "This project explores data about penguins. I will compare the flipper lengths of different penguin species using a visualization.\n\n\n\npenguins &lt;- readr::read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv\"\n)\n\n\n\n\nThis boxplot compares the flipper lengths of Adelie, Chinstrap, and Gentoo penguins.\n\nggplot2::ggplot(\n  penguins,\n  ggplot2::aes(x = species, y = flipper_length_mm)\n) +\n  ggplot2::geom_boxplot() +\n  ggplot2::labs(\n    title = \"Flipper Length by Penguin Species\",\n    x = \"Penguin Species\",\n    y = \"Flipper Length (mm)\"\n  )\n\n\n\n\n\n\n\n\n\n\n\n\nTidyTuesday dataset and README\nOriginal Palmer Penguins project"
+  },
+  {
+    "objectID": "analysis2.html#load-the-data",
+    "href": "analysis2.html#load-the-data",
+    "title": "Palmer Penguins",
+    "section": "",
+    "text": "penguins &lt;- readr::read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv\"\n)"
+  },
+  {
+    "objectID": "analysis2.html#visualize-the-data",
+    "href": "analysis2.html#visualize-the-data",
+    "title": "Palmer Penguins",
+    "section": "",
+    "text": "This boxplot compares the flipper lengths of Adelie, Chinstrap, and Gentoo penguins.\n\nggplot2::ggplot(\n  penguins,\n  ggplot2::aes(x = species, y = flipper_length_mm)\n) +\n  ggplot2::geom_boxplot() +\n  ggplot2::labs(\n    title = \"Flipper Length by Penguin Species\",\n    x = \"Penguin Species\",\n    y = \"Flipper Length (mm)\"\n  )"
+  },
+  {
+    "objectID": "analysis2.html#sources",
+    "href": "analysis2.html#sources",
+    "title": "Palmer Penguins",
+    "section": "",
+    "text": "TidyTuesday dataset and README\nOriginal Palmer Penguins project"
+  },
+  {
+    "objectID": "birthday-paradox.html",
+    "href": "birthday-paradox.html",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "",
+    "text": "Have you ever wondered how likely it is that two people in the same classroom share a birthday? Even though there are 365 possible birthdays, the chance of a match can be surprisingly high. In this project, I will use a simulation in R to estimate the probability that at least two people in a group share the same birthday. I will compare different group sizes to see how the probability changes, assuming that birthdays are equally likely on all 365 days of the year.\n\n\nCode\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "birthday-paradox.html#introduction",
+    "href": "birthday-paradox.html#introduction",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "",
+    "text": "Have you ever wondered how likely it is that two people in the same classroom share a birthday? Even though there are 365 possible birthdays, the chance of a match can be surprisingly high. In this project, I will use a simulation in R to estimate the probability that at least two people in a group share the same birthday. I will compare different group sizes to see how the probability changes, assuming that birthdays are equally likely on all 365 days of the year.\n\n\nCode\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "birthday-paradox.html#creating-the-simulation",
+    "href": "birthday-paradox.html#creating-the-simulation",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Creating the Simulation",
+    "text": "Creating the Simulation\nI created a function that randomly assigns birthdays to a group of people. Each birthday is represented by a number from 1 to 365, assuming every day is equally likely. The function checks if at least two people share the same birthday. It returns 1 if there is a match and 0 if there is no match.\n\n\nCode\nbirthday_sim &lt;- function(n_people) {\n  birthdays &lt;- sample(1:365, size = n_people, replace = TRUE)\n\n  if (any(duplicated(birthdays))) {\n    return(1)\n  } else {\n    return(0)\n  }\n}"
+  },
+  {
+    "objectID": "birthday-paradox.html#running-the-simulation",
+    "href": "birthday-paradox.html#running-the-simulation",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Running the Simulation",
+    "text": "Running the Simulation\nI used map_int() because my function returns either 1 or 0, depending on whether a birthday match occurs. This allows me to repeat the simulation 1,000 times and store the results as integers. I then used mean() to calculate the proportion of simulations that had a match. I used map_dbl() to repeat this process for different group sizes and store the estimated probabilities.\n\n\nCode\nset.seed(123)\n\ngroup_sizes &lt;- seq(5, 60, by = 5)\n\nresults &lt;- tibble(\n  group_size = group_sizes,\n  probability = map_dbl(group_sizes, function(n) {\n    simulations &lt;- map_int(1:1000, function(x) {\n      birthday_sim(n)\n    })\n    mean(simulations)\n  })\n)\n\nresults\n\n\n# A tibble: 12 × 2\n   group_size probability\n        &lt;dbl&gt;       &lt;dbl&gt;\n 1          5       0.033\n 2         10       0.123\n 3         15       0.225\n 4         20       0.411\n 5         25       0.573\n 6         30       0.682\n 7         35       0.819\n 8         40       0.891\n 9         45       0.946\n10         50       0.971\n11         55       0.988\n12         60       0.991"
+  },
+  {
+    "objectID": "birthday-paradox.html#results",
+    "href": "birthday-paradox.html#results",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Results",
+    "text": "Results\nThe table shows the estimated probability of at least two people sharing a birthday for different group sizes. For a group of 5 people, the probability was only 3.3%, but it increased to 57.3% for a group of 25 people. For a group of 60 people, the probability reached 99.1%. These results show that the chance of a shared birthday increases quickly as the group gets larger."
+  },
+  {
+    "objectID": "birthday-paradox.html#visualizing-the-results",
+    "href": "birthday-paradox.html#visualizing-the-results",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Visualizing the Results",
+    "text": "Visualizing the Results\n\n\nCode\nggplot(results, aes(x = group_size, y = probability)) +\n  geom_line(color = \"steelblue\", linewidth = 1) +\n  geom_point(color = \"steelblue\", size = 2.5) +\n  labs(\n    title = \"Probability of Sharing a Birthday\",\n    subtitle = \"Based on 1,000 simulations per group size\",\n    x = \"Number of People in the Group\",\n    y = \"Estimated Probability of a Match\"\n  ) +\n  scale_y_continuous(\n    labels = scales::percent,\n    limits = c(0, 1)\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "birthday-paradox.html#discussion",
+    "href": "birthday-paradox.html#discussion",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Discussion",
+    "text": "Discussion\nThe graph shows that the probability of sharing a birthday increases as the number of people in a group gets larger. For small groups, the probability is relatively low, but it increases quickly as more people are added. For example, my simulation found that a group of 25 people had a 57.3% chance of having at least one shared birthday. This is surprising because there are 365 possible birthdays, but a group of only 25 people already has a greater than 50% chance of a match. One reason is that we are checking whether any two people share a birthday, rather than whether someone shares one specific person’s birthday. As the group gets larger, there are more possible pairs of people who could share a birthday.\nThese results are based on simulated groups in which birthdays are independently and equally likely across 365 days."
+  },
+  {
+    "objectID": "birthday-paradox.html#conclusion",
+    "href": "birthday-paradox.html#conclusion",
+    "title": "The Birthday Paradox: A Simulation Study",
     "section": "Conclusion",
-    "text": "Conclusion\nAmazon’s hiring algorithm demonstrates how data science can reinforce existing inequalities when efficiency is prioritized without sufficient attention to ethics. Amazon stood to benefit from automation through reduced hiring costs and a more efficient recruitment process. However, qualified female applicants risked being disadvantaged because the algorithm reproduced historical patterns of male dominance in the technology industry. The ethical dilemma was therefore connected to both economic interests and institutional power. Employers have the authority to determine how applicants are evaluated, while applicants have relatively little influence over these systems. Although artificial intelligence has the potential to improve hiring, companies must ensure that efficiency does not come at the expense of fairness. In conclusion, data scientists and companies should be responsible not only for the accuracy of their algorithms but also for their broader consequences on individuals and society."
+    "text": "Conclusion\nIn this project, I used a simulation to study the birthday paradox. I created a function that randomly assigned birthdays and checked whether at least two people shared the same birthday. By repeating the simulation 1,000 times for different group sizes, I found that the probability of a match increases quickly as the group gets larger. These results show that shared birthdays are more common than we might expect, assuming birthdays are equally likely across 365 days."
   },
   {
-    "objectID": "data-ethics.html#references",
-    "href": "data-ethics.html#references",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "objectID": "traffic-stops.html",
+    "href": "traffic-stops.html",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "",
+    "text": "Code\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic &lt;- DBI::dbConnect(\n  RMariaDB::MariaDB(),\n  dbname = \"traffic\",\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n)"
+  },
+  {
+    "objectID": "traffic-stops.html#introduction",
+    "href": "traffic-stops.html#introduction",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Introduction",
+    "text": "Introduction\nTraffic stops are a common interaction between police officers and the public. In this project, I will explore how search and arrest rates differ across racial groups in Oakland, San Francisco, and San Diego. Using data from the Stanford Open Policing Project, I will use SQL to analyze traffic stop records. The goal of this project is to identify similarities and differences in policing outcomes across cities and racial groups."
+  },
+  {
+    "objectID": "traffic-stops.html#data-source",
+    "href": "traffic-stops.html#data-source",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Data Source",
+    "text": "Data Source\nThe data used in this project come from the Stanford Open Policing Project, which collects and standardizes police stop records across the United States. This analysis focuses on Oakland, San Francisco, and San Diego between January 1, 2014, and June 30, 2016. I selected this time period because all three cities have data available during these dates. I also filtered the data to include only vehicular stops.\nI used SQL to combine the three datasets and group traffic stops by city and racial group. Search and arrest rates were calculated by taking the average of the corresponding binary variables and multiplying by 100 to obtain percentages. Missing values were excluded from each rate calculation. The analysis focuses on four racial groups: Asian/Pacific Islander, Black, Hispanic, and White.\n\n\nCode\nSELECT city,\n       subject_race,\n       COUNT(*) AS total_stops,\n       ROUND(100 * AVG(search_conducted), 2) AS search_rate,\n       ROUND(100 * AVG(arrest_made), 2) AS arrest_rate\nFROM (\n    SELECT 'Oakland' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_oakland_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Francisco' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_san_francisco_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Diego' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_san_diego_2020_04_01\n) AS combined_stops\nWHERE type = 'vehicular'\n  AND date BETWEEN '2014-01-01' AND '2016-06-30'\n  AND subject_race IN ('asian/pacific islander',\n                       'black', 'white', 'hispanic')\nGROUP BY city, subject_race\nORDER BY city, subject_race;\n\n\n\n\nCode\nprint(traffic_summary)\n\n\n            city           subject_race total_stops search_rate arrest_rate\n1        Oakland asian/pacific islander        4266        6.05        2.09\n2        Oakland                  black       32332       25.08        6.20\n3        Oakland               hispanic       11968       15.74        4.70\n4        Oakland                  white        8061        5.69        2.13\n5      San Diego asian/pacific islander       26697        2.85        1.06\n6      San Diego                  black       34054        9.14        1.99\n7      San Diego               hispanic       93042        5.63        1.61\n8      San Diego                  white      131255        2.77        1.23\n9  San Francisco asian/pacific islander       39745        1.24        0.39\n10 San Francisco                  black       36182       15.14        2.29\n11 San Francisco               hispanic       30345        6.07        1.43\n12 San Francisco                  white       77716        2.03        0.68"
+  },
+  {
+    "objectID": "traffic-stops.html#search-rates-across-cities",
+    "href": "traffic-stops.html#search-rates-across-cities",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Search Rates Across Cities",
+    "text": "Search Rates Across Cities\n\n\nCode\nlibrary(ggplot2)\n\nggplot(traffic_summary,\n       aes(x = subject_race,\n           y = search_rate,\n           fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and City\",\n    subtitle = \"January 2014 - June 2016\",\n    x = \"Racial Group\",\n    y = \"Search Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nThe graph shows that search rates differ across racial groups and cities. In Oakland, Black drivers had a search rate of 25.08%, compared to 5.69% for White drivers. A similar difference can be seen in San Diego, where Black drivers had a search rate of 9.14%, compared to 2.77% for White drivers. In San Francisco, Black drivers had a search rate of 15.14%, compared to 1.24% for Asian/Pacific Islander drivers. Oakland also had higher search rates than San Diego across all four racial groups. These results suggest that both race and location are associated with differences in search rates."
+  },
+  {
+    "objectID": "traffic-stops.html#arrest-rates-across-cities",
+    "href": "traffic-stops.html#arrest-rates-across-cities",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Arrest Rates Across Cities",
+    "text": "Arrest Rates Across Cities\n\n\nCode\nggplot(traffic_summary,\n       aes(x = subject_race,\n           y = arrest_rate,\n           fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Arrest Rates by Race and City\",\n    subtitle = \"January 2014 - June 2016\",\n    x = \"Racial Group\",\n    y = \"Arrest Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nSimilar patterns can be seen in arrest rates. In Oakland, Black drivers had an arrest rate of 6.20%, while White drivers had an arrest rate of 2.13%. Hispanic drivers also had a relatively high arrest rate of 4.70%. In San Francisco and San Diego, Black drivers had lower arrest rates of 2.29% and 1.99%, respectively, compared to Oakland. These results show that differences in policing outcomes can be observed across both racial groups and cities."
+  },
+  {
+    "objectID": "traffic-stops.html#conclusion",
+    "href": "traffic-stops.html#conclusion",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Conclusion",
+    "text": "Conclusion\nOverall, this project shows that search and arrest rates differ across racial groups and cities. Black and Hispanic drivers experienced higher search and arrest rates than White drivers in Oakland and San Diego. These findings raise important questions about racial disparities in policing. However, the data alone cannot determine whether racial bias directly caused these differences. Further research could consider other factors, such as the reasons for traffic stops and differences in policing practices across cities."
+  },
+  {
+    "objectID": "traffic-stops.html#references",
+    "href": "traffic-stops.html#references",
+    "title": "Racial Disparities in Traffic Stops",
     "section": "References",
-    "text": "References\nDastin, J. (2018, October 10). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters. Article\nGoodman, R. (2018, October 12). Why Amazon’s automated hiring tool discriminated against women. American Civil Liberties Union. Article\nData Practices. (n.d.). Data Values and Principles Manifesto. Website"
+    "text": "References\nPierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.\n\n\nCode\nDBI::dbDisconnect(con_traffic)"
   }
 ]
