@@ -1,5 +1,6 @@
 ---
 title: "Racial Disparities in Traffic Stops"
+author: "Tyler Rhee"
 format:
   html:
     code-fold: true
@@ -73,11 +74,18 @@ ORDER BY city, subject_race;
 print(traffic_summary)
 ```
 
+
 ## Search Rates Across Cities
 
+I first examine whether search rates differ across racial groups and cities. Comparing these rates helps identify disparities in how frequently drivers are searched after being stopped by police.
+
 ```{r}
+#| fig-cap: "Percentage of recorded vehicular stops involving a search by racial group and city, January 2014 through June 2016."
+#| fig-alt: "Grouped bar chart comparing search rates across four racial groups in Oakland, San Francisco, and San Diego."
+
 library(ggplot2)
 
+# Compare search rates by racial group and city
 ggplot(traffic_summary,
        aes(x = subject_race,
            y = search_rate,
@@ -98,7 +106,13 @@ The graph shows that search rates differ across racial groups and cities. In Oak
 
 ## Arrest Rates Across Cities
 
+After examining search rates, I turn to arrest rates to investigate whether similar disparities appear in another policing outcome. This comparison helps determine whether differences across racial groups and cities extend beyond searches.
+
 ```{r}
+#| fig-cap: "Percentage of recorded vehicular stops involving an arrest by racial group and city, January 2014 through June 2016."
+#| fig-alt: "Grouped bar chart comparing arrest rates across four racial groups in Oakland, San Francisco, and San Diego."
+
+# Compare arrest rates by racial group and city
 ggplot(traffic_summary,
        aes(x = subject_race,
            y = arrest_rate,
@@ -119,11 +133,33 @@ Similar patterns can be seen in arrest rates. In Oakland, Black drivers had an a
 
 ## Conclusion
 
-Overall, this project shows that search and arrest rates differ across racial groups and cities. Black and Hispanic drivers experienced higher search and arrest rates than White drivers in Oakland and San Diego. These findings raise important questions about racial disparities in policing. However, the data alone cannot determine whether racial bias directly caused these differences. Further research could consider other factors, such as the reasons for traffic stops and differences in policing practices across cities.
+Overall, this project shows that search and arrest rates differ across racial groups and cities. Black and Hispanic drivers experienced higher search and arrest rates than White drivers in Oakland and San Diego. These findings raise important questions about racial disparities in policing. However, the data alone cannot determine whether racial bias directly caused these differences. Further research could consider other factors, such as the reasons for traffic stops and differences in policing practices across cities. These results describe outcomes among recorded traffic stops rather than the likelihood of being stopped in the general population. Differences in missing data, reporting practices, and the circumstances of traffic stops may also affect comparisons across cities.
 
-## References
+## Data Sources and References
 
-Pierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. "A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States." *Nature Human Behaviour*, 1–10.
+**Datasets**
+
+Stanford Open Policing Project. (2020). Standardized police stop records for Oakland, San Francisco, and San Diego, California.
+
+https://openpolicing.stanford.edu/data/
+
+The original records were collected from local law enforcement agencies and standardized by the Stanford Open Policing Project. This analysis accesses the April 1, 2020 release through a MariaDB database using the following tables:
+
+- `ca_oakland_2020_04_01`
+- `ca_san_francisco_2020_04_01`
+- `ca_san_diego_2020_04_01`
+
+**Data Documentation**
+
+Stanford Open Policing Project. Data README and documentation.
+
+https://github.com/stanford-policylab/opp/blob/master/data_readme.md
+
+**Research Manuscript**
+
+Pierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. *Nature Human Behaviour, 4*, 736–745.
+
+https://doi.org/10.1038/s41562-020-0858-1
 
 ```{r}
 DBI::dbDisconnect(con_traffic)
