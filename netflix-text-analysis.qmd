@@ -13,17 +13,17 @@ execute:
   message: false
 ---
 
-# Introduction
+## Introduction
 
-Netflix offers a variety of movies and tv shows, each describes using a short summary intented to introduce viewers to the content. These description provide an opportunity to examine how language is used to communiate different genres.
+Netflix offers many different kinds of movies and Tv shows, each accompanied by a short description that introduces viewers to its content. These descriptions provide an opportunity to examine how language is used to communicate storytelling themes, introduce characters, and summarize different types of entertainment.
 
-In this project, I will analyze the text of Neflix descriptions to explore three questions:
+This analysis explores three main questions:
 
-1. What words and themes appear more frequently in netflix descriptions?
-2. How do descriptions differ movies and tv shows?
-3. What kinds of storytelling themes appear most often?
+1. How do description lengths differ between movies and TV shows?
+2. How frequently do selected storytelling themes appear in these descriptions?
+3. Which words most commonly appear immediately after the word "young"?
 
-Using string function, expressions, and data visualizations in R, I will investigate the patterns in how Netflix content is described. 
+Using string functions, regular expressions, and data visualizations in R, I examine patterns in the descriptions available in the Netflix catalog. Although the dataset does not identify who wrote each description, it allows us to investigate the language presented to viewers.
 
 
 
@@ -52,11 +52,18 @@ glimpse(netflix)
 Before analyzing the descriptions, I first clean the text and calculate the number of words in each description which allows me to compare how Netflix describes movies and television shows.
 
 ```{r}
+# Clean descriptions and calculate word counts
 netflix_clean <- netflix |>
   filter(!is.na(description)) |>
   mutate(
-    description_clean = str_to_lower(description),
-    word_count = str_count(description_clean, "\\b[a-z]+\\b")
+    description_clean = str_squish(str_to_lower(description))
+  ) |>
+  filter(description_clean != "") |>
+  mutate(
+    word_count = str_count(
+      description_clean,
+      "\\b[[:alpha:]]+(?:['’][[:alpha:]]+)?\\b"
+    )
   )
 
 netflix_clean |>
@@ -65,12 +72,15 @@ netflix_clean |>
 ```
 
 
-
 ## Visualization 1: Description Lengths of Movies and TV Shows
 
 This visualization compares the number of words used in Netflix descriptions for movies and television shows.
 
 ```{r}
+#| fig-cap: "Distribution of description lengths for movies and TV shows in the historical Netflix catalog."
+#| fig-alt: "Two boxplots comparing the number of words in movie and TV show descriptions."
+
+# Compare description lengths by content type
 ggplot(netflix_clean, aes(x = type, y = word_count, fill = type)) +
   geom_boxplot(alpha = 0.8) +
   labs(
@@ -87,33 +97,47 @@ ggplot(netflix_clean, aes(x = type, y = word_count, fill = type)) +
   )
 ```
 
-### Interpretation
+```{r}
+# Calculate summary statistics by content type
+netflix_clean |>
+  group_by(type) |>
+  summarize(
+    titles = n(),
+    mean_words = mean(word_count),
+    median_words = median(word_count),
+    .groups = "drop"
+  )
+```
 
-The boxplot compares the number of words that is used in Netflix descriptions for movies and TV shows. Based on the visualization, both types of content have very similar description legnth, with the median being around 24 to 25 words. However, it seems that the movie description have more outliers with higher word counts compared to TV shows. This shows that Neflix generally uses a similar amount of text to describe both movies and television shows.
- 
-
+### Interpretation  
+The boxplots show that movies and TV shows have very similar description lengths, with both having a median of approximately 24 words. However, movie descriptions show greater variation and contain more unusually long descriptions than TV shows. These findings suggest that descriptions in the Netflix catalog generally follow a similar length across both content types, although some movies have considerably longer summaries.
 
 ## Visualization 2: Common Themes in Netflix Descriptions
 
-To understand how Netflix describes its content, I examine three common storytelling themes: love and relationships, crime and mystery, and family and friendship. I use regular expressions to identify descriptions that contain words associated with each theme.
+To explore storytelling themes in Netflix descriptions, I examine three categories: love and relationships, crime and mystery, and family and friendship. I use regular expressions to identify keywords associated with each theme, including different word forms such as "love," "loved," and "loving." This provides a more comprehensive comparison between movie and TV show descriptions.
 
 ```{r}
+#| fig-cap: "Percentage of movie and TV show descriptions containing selected storytelling keywords."
+#| fig-alt: "Grouped bar chart comparing love, crime, and family-related keywords across movies and TV shows."
+
+# Identify storytelling themes using different word forms
 netflix_themes <- netflix_clean |>
   mutate(
     love = str_detect(
       description_clean,
-      "\\b(love|romance|marriage|dating)\\b"
+      "\\b(lov(e[ds]?|ing|ers?)|romances?|romantic|marriage|married|dating)\\b"
     ),
     crime = str_detect(
       description_clean,
-      "\\b(crime|murder|detective|mystery)\\b"
+      "\\b(crimes?|criminals?|murder(s|ed|er|ers|ing)?|detectives?|myster(y|ies|ious))\\b"
     ),
     family = str_detect(
       description_clean,
-      "\\b(family|friendship|friends|parents)\\b"
+      "\\b(famil(y|ies)|friends?|friendships?|parents?|siblings?)\\b"
     )
   )
 
+# Calculate the percentage of descriptions mentioning each theme
 theme_summary <- netflix_themes |>
   group_by(type) |>
   summarize(
@@ -128,6 +152,7 @@ theme_summary <- netflix_themes |>
     values_to = "percentage"
   )
 
+# Compare theme frequencies across movies and TV shows
 ggplot(
   theme_summary,
   aes(x = theme, y = percentage, fill = type)
@@ -147,57 +172,67 @@ ggplot(
   )
 ```
 
+```{r}
+# Display exact percentages for interpretation
+theme_summary
+```
+
 ### Interpretation
+Family and friendship is the most frequently mentioned theme among the three categories examined, appearing in approximately 18.5% of TV show descriptions and 16% of movie descriptions. TV show descriptions contain keywords associated with all three themes more frequently than movie descriptions. The largest difference appears in crime and mystery, while love and relationships shows a relatively small difference between the two content types. However, these findings depend on the selected keywords and do not necessarily represent all the themes present in the actual content.
 
-The bar chart compares how frequently three storytelling themes appear in Netflix movie and TV show descriptions. Family and friendship is the most common theme among the three categories, appearing in approximately 15% of TV show descriptions and 12.5% of movie descriptions. Crime and mystery appears less frequently than the other themes, especially in movies. Overall, TV show descriptions mention all three themes more often than movie descriptions. However, these results only reflect the specific keywords used in this analysis and do not necessarily represent every theme in the actual content.
+## Visualization 3: Words Following "Young"
 
-
-
-
-## Visualization 3: Young Characters in Netflix Descriptions
-
-This analysis examines how often Netflix descriptions use the word "young" before words such as woman, man, girl, and boy.
+This analysis explores which words most frequently appear immediately after the word "young" in Netflix descriptions. Rather than searching for predetermined character descriptions, I use a positive lookbehind to extract the following words directly from the text. This allows me to discover patterns without limiting the analysis to specific character categories.
 
 ```{r}
-young_characters <- netflix_clean |>
+#| fig-cap: "The ten most frequently occurring words immediately following young in Netflix descriptions."
+#| fig-alt: "Horizontal bar chart ranking the ten most common words appearing after young."
+
+# Extract words immediately following "young"
+young_words <- netflix_clean |>
   mutate(
-    character_type = case_when(
-      str_detect(description_clean, "\\byoung\\s+(?=woman\\b)") ~ "Young Woman",
-      str_detect(description_clean, "\\byoung\\s+(?=man\\b)") ~ "Young Man",
-      str_detect(description_clean, "\\byoung\\s+(?=girl\\b)") ~ "Young Girl",
-      str_detect(description_clean, "\\byoung\\s+(?=boy\\b)") ~ "Young Boy",
-      TRUE ~ "Other"
+    following_word = str_extract_all(
+      description_clean,
+      "(?<=\\byoung )[[:alpha:]]+"
     )
   ) |>
-  filter(character_type != "Other") |>
-  count(character_type) |>
-  mutate(character_type = fct_reorder(character_type, n))
+  unnest_longer(following_word) |>
+  count(following_word, sort = TRUE) |>
+  slice_head(n = 10) |>
+  mutate(following_word = fct_reorder(following_word, n))
 
-ggplot(young_characters, aes(x = character_type, y = n, fill = character_type)) +
-  geom_col(show.legend = FALSE) +
+# Visualize the ten most frequent words
+ggplot(young_words, aes(x = following_word, y = n)) +
+  geom_col(fill = "steelblue") +
+  coord_flip() +
   labs(
-    title = "Young Characters in Netflix Descriptions",
-    x = "Character Description",
-    y = "Number of Netflix Titles"
+    title = "Most Common Words Following 'Young'",
+    subtitle = "Top ten words in Netflix descriptions",
+    x = "Word Following Young",
+    y = "Number of Occurrences"
   ) +
   theme_minimal()
 ```
 
+```{r}
+# Display the frequency of each extracted word
+young_words
+```
 
 
 ### Interpretation
 
-The bar chart shows how frequently Netflix descriptions use the word "young" before different character descriptions. "Young man" appears most frequently, followed closely by "young woman." In comparison, "young boy" and "young girl" appear much less frequently. This suggests that Netflix descriptions are more likely to introduce young adult characters using these specific phrases than younger characters. However, these results only reflect the phrases included in the analysis and do not represent all characters appearing in Netflix content.
+The bar chart shows that "man" and "woman" are the most frequently occurring words immediately following "young," with approximately 100 occurrences each. These are followed by "boy" and "girl," which appear considerably less frequently. The analysis also reveals additional words such as "couple," "women," "men," "son," and "daughter." Unlike searching for predetermined phrases, using a positive lookbehind allows the data to reveal unexpected patterns. However, these frequencies represent word occurrences rather than the number of unique titles or characters.
 
 ## Conclusion
 
-Through this project, I explored how Netflix uses language to describe movies and television shows. The first visualization showed that movie and TV show descriptions generally have similar word counts, suggesting that Netflix uses a consistent description length across both types of content.
+This analysis examined how language is used in movie and TV show descriptions available in the Netflix catalog. The first visualization showed that both content types generally have similar description lengths, although movies contain more unusually long descriptions.
 
-The second visualization showed that family and friendship was the most frequently mentioned of the three themes examined, while crime and mystery appeared less frequently. TV show descriptions also mentioned all three themes more often than movie descriptions.
+The second visualization revealed that family and friendship was the most frequently mentioned of the three storytelling themes examined. Expanding the regular expressions to include different word forms allowed for a broader analysis of these themes.
 
-Finally, the third visualization showed that phrases such as "young man" and "young woman" appeared more frequently than "young boy" and "young girl." This suggests that certain character descriptions are more common than others.
+The third visualization demonstrated how a positive lookbehind can be used to discover patterns in text without selecting specific words beforehand. Words such as "man" and "woman" appeared most frequently after "young," while several additional character descriptions were also identified.
 
-Overall, this analysis demonstrates how string functions and regular expressions can reveal patterns in text data. Although the results are limited to the keywords and phrases selected, they provide insight into how Netflix descriptions introduce stories, themes, and characters.
+Overall, this analysis demonstrates the usefulness of string functions, regular expressions, and data visualization for exploring text data. However, keyword matching cannot fully capture the context or meaning of a description, and the dataset represents a historical snapshot rather than the current Netflix catalog.
 
 
 

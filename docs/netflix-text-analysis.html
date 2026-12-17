@@ -178,8 +178,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
-  <ul class="collapse">
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
   <li><a href="#preparing-the-text" id="toc-preparing-the-text" class="nav-link" data-scroll-target="#preparing-the-text">Preparing the Text</a></li>
   <li><a href="#visualization-1-description-lengths-of-movies-and-tv-shows" id="toc-visualization-1-description-lengths-of-movies-and-tv-shows" class="nav-link" data-scroll-target="#visualization-1-description-lengths-of-movies-and-tv-shows">Visualization 1: Description Lengths of Movies and TV Shows</a>
@@ -190,13 +189,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#interpretation-1" id="toc-interpretation-1" class="nav-link" data-scroll-target="#interpretation-1">Interpretation</a></li>
   </ul></li>
-  <li><a href="#visualization-3-young-characters-in-netflix-descriptions" id="toc-visualization-3-young-characters-in-netflix-descriptions" class="nav-link" data-scroll-target="#visualization-3-young-characters-in-netflix-descriptions">Visualization 3: Young Characters in Netflix Descriptions</a>
+  <li><a href="#visualization-3-words-following-young" id="toc-visualization-3-words-following-young" class="nav-link" data-scroll-target="#visualization-3-words-following-young">Visualization 3: Words Following “Young”</a>
   <ul class="collapse">
   <li><a href="#interpretation-2" id="toc-interpretation-2" class="nav-link" data-scroll-target="#interpretation-2">Interpretation</a></li>
   </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   <li><a href="#data-sources-and-references" id="toc-data-sources-and-references" class="nav-link" data-scroll-target="#data-sources-and-references">Data Sources and References</a></li>
-  </ul></li>
   </ul>
 </nav>
     </div>
@@ -228,16 +226,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="introduction" class="level1">
-<h1>Introduction</h1>
-<p>Netflix offers a variety of movies and tv shows, each describes using a short summary intented to introduce viewers to the content. These description provide an opportunity to examine how language is used to communiate different genres.</p>
-<p>In this project, I will analyze the text of Neflix descriptions to explore three questions:</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>Netflix offers many different kinds of movies and Tv shows, each accompanied by a short description that introduces viewers to its content. These descriptions provide an opportunity to examine how language is used to communicate storytelling themes, introduce characters, and summarize different types of entertainment.</p>
+<p>This analysis explores three main questions:</p>
 <ol type="1">
-<li>What words and themes appear more frequently in netflix descriptions?</li>
-<li>How do descriptions differ movies and tv shows?</li>
-<li>What kinds of storytelling themes appear most often?</li>
+<li>How do description lengths differ between movies and TV shows?</li>
+<li>How frequently do selected storytelling themes appear in these descriptions?</li>
+<li>Which words most commonly appear immediately after the word “young”?</li>
 </ol>
-<p>Using string function, expressions, and data visualizations in R, I will investigate the patterns in how Netflix content is described.</p>
+<p>Using string functions, regular expressions, and data visualizations in R, I examine patterns in the descriptions available in the Netflix catalog. Although the dataset does not identify who wrote each description, it allows us to investigate the language presented to viewers.</p>
+</section>
 <section id="data" class="level2">
 <h2 class="anchored" data-anchor-id="data">Data</h2>
 <p>For this project, I use the Netflix Titles dataset from the TidyTuesday collection for April 20, 2021. The dataset contains information about 7,787 movies and TV shows, including their titles, release years, genres, and descriptions. I focus on the descriptions to identify patterns in the language used to introduce different types of content.</p>
@@ -279,16 +278,23 @@ $ description  &lt;chr&gt; "In a future where the elite inhabit an island paradi
 <div class="cell">
 <details class="code-fold">
 <summary>Show R Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>netflix_clean <span class="ot">&lt;-</span> netflix <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(description)) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">description_clean =</span> <span class="fu">str_to_lower</span>(description),</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">word_count =</span> <span class="fu">str_count</span>(description_clean, <span class="st">"</span><span class="sc">\\</span><span class="st">b[a-z]+</span><span class="sc">\\</span><span class="st">b"</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>netflix_clean <span class="sc">|&gt;</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(title, type, word_count) <span class="sc">|&gt;</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean descriptions and calculate word counts</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>netflix_clean <span class="ot">&lt;-</span> netflix <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(description)) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">description_clean =</span> <span class="fu">str_squish</span>(<span class="fu">str_to_lower</span>(description))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(description_clean <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">word_count =</span> <span class="fu">str_count</span>(</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>      description_clean,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="sc">\\</span><span class="st">b[[:alpha:]]+(?:['’][[:alpha:]]+)?</span><span class="sc">\\</span><span class="st">b"</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>netflix_clean <span class="sc">|&gt;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(title, type, word_count) <span class="sc">|&gt;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 3
@@ -296,13 +302,13 @@ $ description  &lt;chr&gt; "In a future where the elite inhabit an island paradi
    &lt;chr&gt; &lt;chr&gt;        &lt;int&gt;
  1 3%    TV Show         25
  2 7:19  Movie           24
- 3 23:59 Movie           25
+ 3 23:59 Movie           24
  4 9     Movie           24
  5 21    Movie           23
  6 46    TV Show         23
  7 122   Movie           24
  8 187   Movie           41
- 9 706   Movie           26
+ 9 706   Movie           25
 10 1920  Movie           26</code></pre>
 </div>
 </div>
@@ -313,149 +319,219 @@ $ description  &lt;chr&gt; "In a future where the elite inhabit an island paradi
 <div class="cell">
 <details class="code-fold">
 <summary>Show R Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(netflix_clean, <span class="fu">aes</span>(<span class="at">x =</span> type, <span class="at">y =</span> word_count, <span class="at">fill =</span> type)) <span class="sc">+</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Netflix Description Lengths by Content Type"</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Comparing word counts for movies and TV shows"</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Content Type"</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Words"</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Content Type"</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare description lengths by content type</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(netflix_clean, <span class="fu">aes</span>(<span class="at">x =</span> type, <span class="at">y =</span> word_count, <span class="at">fill =</span> type)) <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Netflix Description Lengths by Content Type"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Comparing word counts for movies and TV shows"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Content Type"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Words"</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Content Type"</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.position =</span> <span class="st">"none"</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="netflix-text-analysis_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="netflix-text-analysis_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Two boxplots comparing the number of words in movie and TV show descriptions." width="672"></p>
+<figcaption>Distribution of description lengths for movies and TV shows in the historical Netflix catalog.</figcaption>
 </figure>
 </div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate summary statistics by content type</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>netflix_clean <span class="sc">|&gt;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(type) <span class="sc">|&gt;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">titles =</span> <span class="fu">n</span>(),</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">mean_words =</span> <span class="fu">mean</span>(word_count),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">median_words =</span> <span class="fu">median</span>(word_count),</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 4
+  type    titles mean_words median_words
+  &lt;chr&gt;    &lt;int&gt;      &lt;dbl&gt;        &lt;dbl&gt;
+1 Movie     5377       24.2           24
+2 TV Show   2410       23.6           24</code></pre>
 </div>
 </div>
 <section id="interpretation" class="level3">
 <h3 class="anchored" data-anchor-id="interpretation">Interpretation</h3>
-<p>The boxplot compares the number of words that is used in Netflix descriptions for movies and TV shows. Based on the visualization, both types of content have very similar description legnth, with the median being around 24 to 25 words. However, it seems that the movie description have more outliers with higher word counts compared to TV shows. This shows that Neflix generally uses a similar amount of text to describe both movies and television shows.</p>
+<p>The boxplots show that movies and TV shows have very similar description lengths, with both having a median of approximately 24 words. However, movie descriptions show greater variation and contain more unusually long descriptions than TV shows. These findings suggest that descriptions in the Netflix catalog generally follow a similar length across both content types, although some movies have considerably longer summaries.</p>
 </section>
 </section>
 <section id="visualization-2-common-themes-in-netflix-descriptions" class="level2">
 <h2 class="anchored" data-anchor-id="visualization-2-common-themes-in-netflix-descriptions">Visualization 2: Common Themes in Netflix Descriptions</h2>
-<p>To understand how Netflix describes its content, I examine three common storytelling themes: love and relationships, crime and mystery, and family and friendship. I use regular expressions to identify descriptions that contain words associated with each theme.</p>
+<p>To explore storytelling themes in Netflix descriptions, I examine three categories: love and relationships, crime and mystery, and family and friendship. I use regular expressions to identify keywords associated with each theme, including different word forms such as “love,” “loved,” and “loving.” This provides a more comprehensive comparison between movie and TV show descriptions.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show R Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>netflix_themes <span class="ot">&lt;-</span> netflix_clean <span class="sc">|&gt;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">love =</span> <span class="fu">str_detect</span>(</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>      description_clean,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="sc">\\</span><span class="st">b(love|romance|marriage|dating)</span><span class="sc">\\</span><span class="st">b"</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">crime =</span> <span class="fu">str_detect</span>(</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>      description_clean,</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="sc">\\</span><span class="st">b(crime|murder|detective|mystery)</span><span class="sc">\\</span><span class="st">b"</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">str_detect</span>(</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>      description_clean,</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="sc">\\</span><span class="st">b(family|friendship|friends|parents)</span><span class="sc">\\</span><span class="st">b"</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>theme_summary <span class="ot">&lt;-</span> netflix_themes <span class="sc">|&gt;</span></span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(type) <span class="sc">|&gt;</span></span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Love and Relationships</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(love) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Crime and Mystery</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(crime) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Family and Friendship</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(family) <span class="sc">*</span> <span class="dv">100</span>,</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="sc">-</span>type,</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"theme"</span>,</span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"percentage"</span></span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>  theme_summary,</span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> theme, <span class="at">y =</span> percentage, <span class="at">fill =</span> type)</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Common Themes in Netflix Descriptions"</span>,</span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Percentage of descriptions mentioning each theme"</span>,</span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Storytelling Theme"</span>,</span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Descriptions Mentioning Theme (%)"</span>,</span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Content Type"</span></span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">20</span>, <span class="at">hjust =</span> <span class="dv">1</span>)</span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify storytelling themes using different word forms</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>netflix_themes <span class="ot">&lt;-</span> netflix_clean <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">love =</span> <span class="fu">str_detect</span>(</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>      description_clean,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="sc">\\</span><span class="st">b(lov(e[ds]?|ing|ers?)|romances?|romantic|marriage|married|dating)</span><span class="sc">\\</span><span class="st">b"</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">crime =</span> <span class="fu">str_detect</span>(</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>      description_clean,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="sc">\\</span><span class="st">b(crimes?|criminals?|murder(s|ed|er|ers|ing)?|detectives?|myster(y|ies|ious))</span><span class="sc">\\</span><span class="st">b"</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>    ),</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">family =</span> <span class="fu">str_detect</span>(</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>      description_clean,</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>      <span class="st">"</span><span class="sc">\\</span><span class="st">b(famil(y|ies)|friends?|friendships?|parents?|siblings?)</span><span class="sc">\\</span><span class="st">b"</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the percentage of descriptions mentioning each theme</span></span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>theme_summary <span class="ot">&lt;-</span> netflix_themes <span class="sc">|&gt;</span></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(type) <span class="sc">|&gt;</span></span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Love and Relationships</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(love) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Crime and Mystery</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(crime) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">`</span><span class="at">Family and Friendship</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(family) <span class="sc">*</span> <span class="dv">100</span>,</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="sc">-</span>type,</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">"theme"</span>,</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">"percentage"</span></span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Compare theme frequencies across movies and TV shows</span></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>  theme_summary,</span>
+<span id="cb8-36"><a href="#cb8-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> theme, <span class="at">y =</span> percentage, <span class="at">fill =</span> type)</span>
+<span id="cb8-37"><a href="#cb8-37" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb8-38"><a href="#cb8-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">position =</span> <span class="st">"dodge"</span>) <span class="sc">+</span></span>
+<span id="cb8-39"><a href="#cb8-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb8-40"><a href="#cb8-40" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Common Themes in Netflix Descriptions"</span>,</span>
+<span id="cb8-41"><a href="#cb8-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Percentage of descriptions mentioning each theme"</span>,</span>
+<span id="cb8-42"><a href="#cb8-42" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Storytelling Theme"</span>,</span>
+<span id="cb8-43"><a href="#cb8-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Descriptions Mentioning Theme (%)"</span>,</span>
+<span id="cb8-44"><a href="#cb8-44" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"Content Type"</span></span>
+<span id="cb8-45"><a href="#cb8-45" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-46"><a href="#cb8-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb8-47"><a href="#cb8-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(</span>
+<span id="cb8-48"><a href="#cb8-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">face =</span> <span class="st">"bold"</span>),</span>
+<span id="cb8-49"><a href="#cb8-49" aria-hidden="true" tabindex="-1"></a>    <span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">20</span>, <span class="at">hjust =</span> <span class="dv">1</span>)</span>
+<span id="cb8-50"><a href="#cb8-50" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="netflix-text-analysis_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="netflix-text-analysis_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Grouped bar chart comparing love, crime, and family-related keywords across movies and TV shows." width="672"></p>
+<figcaption>Percentage of movie and TV show descriptions containing selected storytelling keywords.</figcaption>
 </figure>
 </div>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display exact percentages for interpretation</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>theme_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 6 × 3
+  type    theme                  percentage
+  &lt;chr&gt;   &lt;chr&gt;                       &lt;dbl&gt;
+1 Movie   Love and Relationships      11.3 
+2 Movie   Crime and Mystery            8.59
+3 Movie   Family and Friendship       15.8 
+4 TV Show Love and Relationships      11.9 
+5 TV Show Crime and Mystery           13.0 
+6 TV Show Family and Friendship       18.5 </code></pre>
 </div>
 </div>
 <section id="interpretation-1" class="level3">
 <h3 class="anchored" data-anchor-id="interpretation-1">Interpretation</h3>
-<p>The bar chart compares how frequently three storytelling themes appear in Netflix movie and TV show descriptions. Family and friendship is the most common theme among the three categories, appearing in approximately 15% of TV show descriptions and 12.5% of movie descriptions. Crime and mystery appears less frequently than the other themes, especially in movies. Overall, TV show descriptions mention all three themes more often than movie descriptions. However, these results only reflect the specific keywords used in this analysis and do not necessarily represent every theme in the actual content.</p>
+<p>Family and friendship is the most frequently mentioned theme among the three categories examined, appearing in approximately 18.5% of TV show descriptions and 16% of movie descriptions. TV show descriptions contain keywords associated with all three themes more frequently than movie descriptions. The largest difference appears in crime and mystery, while love and relationships shows a relatively small difference between the two content types. However, these findings depend on the selected keywords and do not necessarily represent all the themes present in the actual content.</p>
 </section>
 </section>
-<section id="visualization-3-young-characters-in-netflix-descriptions" class="level2">
-<h2 class="anchored" data-anchor-id="visualization-3-young-characters-in-netflix-descriptions">Visualization 3: Young Characters in Netflix Descriptions</h2>
-<p>This analysis examines how often Netflix descriptions use the word “young” before words such as woman, man, girl, and boy.</p>
+<section id="visualization-3-words-following-young" class="level2">
+<h2 class="anchored" data-anchor-id="visualization-3-words-following-young">Visualization 3: Words Following “Young”</h2>
+<p>This analysis explores which words most frequently appear immediately after the word “young” in Netflix descriptions. Rather than searching for predetermined character descriptions, I use a positive lookbehind to extract the following words directly from the text. This allows me to discover patterns without limiting the analysis to specific character categories.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show R Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>young_characters <span class="ot">&lt;-</span> netflix_clean <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">character_type =</span> <span class="fu">case_when</span>(</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(description_clean, <span class="st">"</span><span class="sc">\\</span><span class="st">byoung</span><span class="sc">\\</span><span class="st">s+(?=woman</span><span class="sc">\\</span><span class="st">b)"</span>) <span class="sc">~</span> <span class="st">"Young Woman"</span>,</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(description_clean, <span class="st">"</span><span class="sc">\\</span><span class="st">byoung</span><span class="sc">\\</span><span class="st">s+(?=man</span><span class="sc">\\</span><span class="st">b)"</span>) <span class="sc">~</span> <span class="st">"Young Man"</span>,</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(description_clean, <span class="st">"</span><span class="sc">\\</span><span class="st">byoung</span><span class="sc">\\</span><span class="st">s+(?=girl</span><span class="sc">\\</span><span class="st">b)"</span>) <span class="sc">~</span> <span class="st">"Young Girl"</span>,</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">str_detect</span>(description_clean, <span class="st">"</span><span class="sc">\\</span><span class="st">byoung</span><span class="sc">\\</span><span class="st">s+(?=boy</span><span class="sc">\\</span><span class="st">b)"</span>) <span class="sc">~</span> <span class="st">"Young Boy"</span>,</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>      <span class="cn">TRUE</span> <span class="sc">~</span> <span class="st">"Other"</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(character_type <span class="sc">!=</span> <span class="st">"Other"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(character_type) <span class="sc">|&gt;</span></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">character_type =</span> <span class="fu">fct_reorder</span>(character_type, n))</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(young_characters, <span class="fu">aes</span>(<span class="at">x =</span> character_type, <span class="at">y =</span> n, <span class="at">fill =</span> character_type)) <span class="sc">+</span></span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Young Characters in Netflix Descriptions"</span>,</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Character Description"</span>,</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Netflix Titles"</span></span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extract words immediately following "young"</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>young_words <span class="ot">&lt;-</span> netflix_clean <span class="sc">|&gt;</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">following_word =</span> <span class="fu">str_extract_all</span>(</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>      description_clean,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>      <span class="st">"(?&lt;=</span><span class="sc">\\</span><span class="st">byoung )[[:alpha:]]+"</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">unnest_longer</span>(following_word) <span class="sc">|&gt;</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(following_word, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">10</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">following_word =</span> <span class="fu">fct_reorder</span>(following_word, n))</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualize the ten most frequent words</span></span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(young_words, <span class="fu">aes</span>(<span class="at">x =</span> following_word, <span class="at">y =</span> n)) <span class="sc">+</span></span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span></span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Most Common Words Following 'Young'"</span>,</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Top ten words in Netflix descriptions"</span>,</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Word Following Young"</span>,</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of Occurrences"</span></span>
+<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="netflix-text-analysis_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="netflix-text-analysis_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" alt="Horizontal bar chart ranking the ten most common words appearing after young." width="672"></p>
+<figcaption>The ten most frequently occurring words immediately following young in Netflix descriptions.</figcaption>
 </figure>
 </div>
 </div>
 </div>
+<div class="cell">
+<details class="code-fold">
+<summary>Show R Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the frequency of each extracted word</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>young_words</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 2
+   following_word     n
+   &lt;fct&gt;          &lt;int&gt;
+ 1 man              103
+ 2 woman             98
+ 3 boy               28
+ 4 girl              25
+ 5 couple            16
+ 6 men               15
+ 7 women             15
+ 8 son               13
+ 9 daughter           6
+10 lovers             5</code></pre>
+</div>
+</div>
 <section id="interpretation-2" class="level3">
 <h3 class="anchored" data-anchor-id="interpretation-2">Interpretation</h3>
-<p>The bar chart shows how frequently Netflix descriptions use the word “young” before different character descriptions. “Young man” appears most frequently, followed closely by “young woman.” In comparison, “young boy” and “young girl” appear much less frequently. This suggests that Netflix descriptions are more likely to introduce young adult characters using these specific phrases than younger characters. However, these results only reflect the phrases included in the analysis and do not represent all characters appearing in Netflix content.</p>
+<p>The bar chart shows that “man” and “woman” are the most frequently occurring words immediately following “young,” with approximately 100 occurrences each. These are followed by “boy” and “girl,” which appear considerably less frequently. The analysis also reveals additional words such as “couple,” “women,” “men,” “son,” and “daughter.” Unlike searching for predetermined phrases, using a positive lookbehind allows the data to reveal unexpected patterns. However, these frequencies represent word occurrences rather than the number of unique titles or characters.</p>
 </section>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>Through this project, I explored how Netflix uses language to describe movies and television shows. The first visualization showed that movie and TV show descriptions generally have similar word counts, suggesting that Netflix uses a consistent description length across both types of content.</p>
-<p>The second visualization showed that family and friendship was the most frequently mentioned of the three themes examined, while crime and mystery appeared less frequently. TV show descriptions also mentioned all three themes more often than movie descriptions.</p>
-<p>Finally, the third visualization showed that phrases such as “young man” and “young woman” appeared more frequently than “young boy” and “young girl.” This suggests that certain character descriptions are more common than others.</p>
-<p>Overall, this analysis demonstrates how string functions and regular expressions can reveal patterns in text data. Although the results are limited to the keywords and phrases selected, they provide insight into how Netflix descriptions introduce stories, themes, and characters.</p>
+<p>This analysis examined how language is used in movie and TV show descriptions available in the Netflix catalog. The first visualization showed that both content types generally have similar description lengths, although movies contain more unusually long descriptions.</p>
+<p>The second visualization revealed that family and friendship was the most frequently mentioned of the three storytelling themes examined. Expanding the regular expressions to include different word forms allowed for a broader analysis of these themes.</p>
+<p>The third visualization demonstrated how a positive lookbehind can be used to discover patterns in text without selecting specific words beforehand. Words such as “man” and “woman” appeared most frequently after “young,” while several additional character descriptions were also identified.</p>
+<p>Overall, this analysis demonstrates the usefulness of string functions, regular expressions, and data visualization for exploring text data. However, keyword matching cannot fully capture the context or meaning of a description, and the dataset represents a historical snapshot rather than the current Netflix catalog.</p>
 </section>
 <section id="data-sources-and-references" class="level2">
 <h2 class="anchored" data-anchor-id="data-sources-and-references">Data Sources and References</h2>
@@ -467,7 +543,6 @@ $ description  &lt;chr&gt; "In a future where the elite inhabit an island paradi
 <p>The Netflix Titles dataset was made available through the TidyTuesday project and was originally collected from Flixable, a third-party Netflix search engine. The dataset represents a historical snapshot of Netflix titles rather than Netflix’s current catalog.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
