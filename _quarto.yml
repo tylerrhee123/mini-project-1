@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "*.qmd"
+    - "!birthday-paradox.qmd"
 
 website:
   title: "Tyler Rhee"
@@ -8,6 +11,10 @@ website:
     right:
       - text: "About Me"
         href: index.qmd
+      - text: "Résumé"
+        href: resume.qmd
+      - text: "Technical Skills"
+        href: skills.qmd
       - text: "Presentation"
         href: presentation.qmd
       - text: "Data Science Projects"
@@ -27,7 +34,10 @@ website:
 
 format:
   html:
-    theme: cosmo
+    theme: flatly
+    mainfont: "Georgia"
+    fontsize: 1.05em
+    toc: true
 
 execute:
   warning: false
