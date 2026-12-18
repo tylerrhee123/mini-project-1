@@ -1,0 +1,45 @@
+---
+title: "Technical Skills"
+---
+
+## Data Analysis
+
+- Data cleaning using dplyr
+- Data visualization using ggplot2
+- Exploratory data analysis
+- Grouped statistical summaries
+
+[View Penguin Analysis](analysis2.qmd)
+
+## Statistical Simulation
+
+- Probability distributions
+- Custom R functions
+- Mapping with purrr
+- Sensitivity analysis
+
+[View Golf Simulation](golf-simulation.qmd)
+
+## SQL and Databases
+
+- SQL queries
+- UNION ALL
+- Filtering and aggregation
+
+[View Traffic Stops Analysis](traffic-stops.qmd)
+
+## Text Analysis
+
+- Regular expressions
+- Pattern matching
+- Positive lookbehind
+- Word frequency analysis
+
+[View Netflix Analysis](netflix-text-analysis.qmd)
+
+## Website Development
+
+- Quarto
+- Reveal.js presentations
+- Git version control
+- GitHub Pages

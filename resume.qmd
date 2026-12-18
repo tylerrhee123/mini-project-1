@@ -1,0 +1,39 @@
+---
+title: "Resume"
+---
+
+## Tyler Rhee
+
+Pomona College | Undergraduate Student | Junior
+
+## Education
+
+**Pomona College**
+
+Claremont, California
+
+## Academic Interests
+
+- Economics
+- Data Science
+- Economic Development
+- Statistical Analysis
+
+## Technical Skills
+
+- R and Tidyverse
+- SQL and MariaDB
+- Data Visualization
+- Statistical Simulation
+- Regular Expressions
+- Quarto and GitHub
+
+## Selected Projects
+
+- [Golf Tournament Simulation](golf-simulation.qmd)
+- [Racial Disparities in Traffic Stops](traffic-stops.qmd)
+- [Netflix Text Analysis](netflix-text-analysis.qmd)
+
+## Professional Links
+
+[GitHub Profile](https://github.com/tylerrhee123)

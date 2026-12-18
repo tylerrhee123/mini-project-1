@@ -49,6 +49,55 @@
     "text": "Data Sources and References\nDatasets\nStanford Open Policing Project. (2020). Standardized police stop records for Oakland, San Francisco, and San Diego, California.\nhttps://openpolicing.stanford.edu/data/\nThe original records were collected from local law enforcement agencies and standardized by the Stanford Open Policing Project. This analysis accesses the April 1, 2020 release through a MariaDB database using the following tables:\n\nca_oakland_2020_04_01\nca_san_francisco_2020_04_01\nca_san_diego_2020_04_01\n\nData Documentation\nStanford Open Policing Project. Data README and documentation.\nhttps://github.com/stanford-policylab/opp/blob/master/data_readme.md\nResearch Manuscript\nPierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4, 736–745.\nhttps://doi.org/10.1038/s41562-020-0858-1\n\n\nCode\nDBI::dbDisconnect(con_traffic)"
   },
   {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Pomona College | Undergraduate Student | Junior"
+  },
+  {
+    "objectID": "resume.html#tyler-rhee",
+    "href": "resume.html#tyler-rhee",
+    "title": "Resume",
+    "section": "",
+    "text": "Pomona College | Undergraduate Student | Junior"
+  },
+  {
+    "objectID": "resume.html#education",
+    "href": "resume.html#education",
+    "title": "Resume",
+    "section": "Education",
+    "text": "Education\nPomona College\nClaremont, California"
+  },
+  {
+    "objectID": "resume.html#academic-interests",
+    "href": "resume.html#academic-interests",
+    "title": "Resume",
+    "section": "Academic Interests",
+    "text": "Academic Interests\n\nEconomics\nData Science\nEconomic Development\nStatistical Analysis"
+  },
+  {
+    "objectID": "resume.html#technical-skills",
+    "href": "resume.html#technical-skills",
+    "title": "Resume",
+    "section": "Technical Skills",
+    "text": "Technical Skills\n\nR and Tidyverse\nSQL and MariaDB\nData Visualization\nStatistical Simulation\nRegular Expressions\nQuarto and GitHub"
+  },
+  {
+    "objectID": "resume.html#selected-projects",
+    "href": "resume.html#selected-projects",
+    "title": "Resume",
+    "section": "Selected Projects",
+    "text": "Selected Projects\n\nGolf Tournament Simulation\nRacial Disparities in Traffic Stops\nNetflix Text Analysis"
+  },
+  {
+    "objectID": "resume.html#professional-links",
+    "href": "resume.html#professional-links",
+    "title": "Resume",
+    "section": "Professional Links",
+    "text": "Professional Links\nGitHub Profile"
+  },
+  {
     "objectID": "netflix-text-analysis.html",
     "href": "netflix-text-analysis.html",
     "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
@@ -425,5 +474,47 @@
     "title": "Does Consistency Matter in Golf?",
     "section": "Limitations and Conclusion",
     "text": "Limitations and Conclusion\n\nGolfers and scoring distributions are hypothetical.\nReal-world conditions are not included.\nResults depend on the simulation assumptions.\n\nTakeaway: Consistency, average performance, and tournament length all influence the probability of winning.\nView the full golf simulation\n\nAlthough the simulation simplifies real-world golf, it demonstrates how statistical modeling can help us understand uncertainty and competitive outcomes."
+  },
+  {
+    "objectID": "skills.html",
+    "href": "skills.html",
+    "title": "Technical Skills",
+    "section": "",
+    "text": "Data cleaning using dplyr\nData visualization using ggplot2\nExploratory data analysis\nGrouped statistical summaries\n\nView Penguin Analysis"
+  },
+  {
+    "objectID": "skills.html#data-analysis",
+    "href": "skills.html#data-analysis",
+    "title": "Technical Skills",
+    "section": "",
+    "text": "Data cleaning using dplyr\nData visualization using ggplot2\nExploratory data analysis\nGrouped statistical summaries\n\nView Penguin Analysis"
+  },
+  {
+    "objectID": "skills.html#statistical-simulation",
+    "href": "skills.html#statistical-simulation",
+    "title": "Technical Skills",
+    "section": "Statistical Simulation",
+    "text": "Statistical Simulation\n\nProbability distributions\nCustom R functions\nMapping with purrr\nSensitivity analysis\n\nView Golf Simulation"
+  },
+  {
+    "objectID": "skills.html#sql-and-databases",
+    "href": "skills.html#sql-and-databases",
+    "title": "Technical Skills",
+    "section": "SQL and Databases",
+    "text": "SQL and Databases\n\nSQL queries\nUNION ALL\nFiltering and aggregation\n\nView Traffic Stops Analysis"
+  },
+  {
+    "objectID": "skills.html#text-analysis",
+    "href": "skills.html#text-analysis",
+    "title": "Technical Skills",
+    "section": "Text Analysis",
+    "text": "Text Analysis\n\nRegular expressions\nPattern matching\nPositive lookbehind\nWord frequency analysis\n\nView Netflix Analysis"
+  },
+  {
+    "objectID": "skills.html#website-development",
+    "href": "skills.html#website-development",
+    "title": "Technical Skills",
+    "section": "Website Development",
+    "text": "Website Development\n\nQuarto\nReveal.js presentations\nGit version control\nGitHub Pages"
   }
 ]
