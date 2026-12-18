@@ -1,0 +1,100 @@
+---
+title: "Does Consistency Matter in Golf?"
+subtitle: "A Statistical Simulation of Tournament Performance"
+author: "Tyler Rhee"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    transition: slide
+    center: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+
+## Does Consistency Matter?
+
+- Golfers differ in average performance and consistency.
+- Lower scores lead to better tournament results.
+- Can a less consistent golfer outperform a better golfer?
+
+**Research question:** How do scoring variability and tournament length affect the probability of winning?
+
+
+::: {.notes}
+I chose this topic because I enjoy playing golf and wanted to understand how consistency affects tournament performance.
+:::
+
+## Simulation Design
+
+| Player | Average score | Standard deviation |
+|---|---:|---:|
+| Golfer A | 78 | 3 |
+| Golfer B | 80 | 6 |
+
+- Simulated scores using normal distributions.
+- Lower total score wins.
+- Assumed independent rounds.
+- Simulated 10,000 four-round tournaments for the baseline comparison.
+
+![Simulated golf score distributions](images/golf-distribution.png){width=60%}
+
+::: {.notes}
+Golfer A has a better average score and is more consistent. Golfer B has a higher average score but greater variability, meaning that B can sometimes have exceptionally good rounds.
+:::
+
+## Baseline Tournament Results
+
+- Golfer A wins approximately 72%.
+- Golfer B wins approximately 26%.
+- Approximately 2% of tournaments end in a tie.
+
+**The golfer with the better average score is favored, but the underdog still has a meaningful chance of winning.**
+
+![Simulated tournament outcomes](images/golf-results.png){width=65%}
+
+::: {.notes}
+The baseline simulation shows that Golfer A wins most tournaments. However, Golfer B still wins approximately one-quarter of the simulated tournaments.
+:::
+
+## Sensitivity Analysis
+
+- Compared tournaments lasting 1, 2, and 4 rounds.
+- Varied Golfer B's standard deviation from 1 to 10.
+- Simulated 5,000 tournaments per scenario.
+- Evaluated 150,000 tournaments across 30 scenarios.
+
+![Effect of scoring variability and tournament length](images/golf-sensitivity.png){width=65%}
+
+::: {.notes}
+I used a custom simulation function and mapping functions to repeat the experiment under different conditions. This allowed me to investigate how changing the assumptions affected the results.
+:::
+
+## Key Findings
+
+- Greater variability can benefit the underdog.
+- Longer tournaments favor the golfer with the better average score.
+- Shorter tournaments allow random variation to have a greater influence on outcomes.
+
+**Tournament format matters.**
+
+::: {.notes}
+The results suggest that a less skilled golfer has a better opportunity to win in a shorter tournament. Over more rounds, average performance becomes more influential.
+:::
+
+## Limitations and Conclusion
+
+- Golfers and scoring distributions are hypothetical.
+- Real-world conditions are not included.
+- Results depend on the simulation assumptions.
+
+**Takeaway:** Consistency, average performance, and tournament length all influence the probability of winning.
+
+[View the full golf simulation](golf-simulation.html)
+
+::: {.notes}
+Although the simulation simplifies real-world golf, it demonstrates how statistical modeling can help us understand uncertainty and competitive outcomes.
+:::

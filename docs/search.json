@@ -1,206 +1,220 @@
 [
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "About Me",
+    "objectID": "presentation.html#does-consistency-matter",
+    "href": "presentation.html#does-consistency-matter",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Does Consistency Matter?",
+    "text": "Does Consistency Matter?\n\nGolfers differ in average performance and consistency.\nLower scores lead to better tournament results.\nCan a less consistent golfer outperform a better golfer?\n\nResearch question: How do scoring variability and tournament length affect the probability of winning?\n\nI chose this topic because I enjoy playing golf and wanted to understand how consistency affects tournament performance."
+  },
+  {
+    "objectID": "presentation.html#simulation-design",
+    "href": "presentation.html#simulation-design",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Simulation Design",
+    "text": "Simulation Design\n\n\n\nPlayer\nAverage score\nStandard deviation\n\n\n\n\nGolfer A\n78\n3\n\n\nGolfer B\n80\n6\n\n\n\n\nSimulated scores using normal distributions.\nLower total score wins.\nAssumed independent rounds.\nSimulated 10,000 four-round tournaments for the baseline comparison.\n\n\nSimulated golf score distributions\nGolfer A has a better average score and is more consistent. Golfer B has a higher average score but greater variability, meaning that B can sometimes have exceptionally good rounds."
+  },
+  {
+    "objectID": "presentation.html#baseline-tournament-results",
+    "href": "presentation.html#baseline-tournament-results",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Baseline Tournament Results",
+    "text": "Baseline Tournament Results\n\nGolfer A wins approximately 72%.\nGolfer B wins approximately 26%.\nApproximately 2% of tournaments end in a tie.\n\nThe golfer with the better average score is favored, but the underdog still has a meaningful chance of winning.\n\nSimulated tournament outcomes\nThe baseline simulation shows that Golfer A wins most tournaments. However, Golfer B still wins approximately one-quarter of the simulated tournaments."
+  },
+  {
+    "objectID": "presentation.html#sensitivity-analysis",
+    "href": "presentation.html#sensitivity-analysis",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Sensitivity Analysis",
+    "text": "Sensitivity Analysis\n\nCompared tournaments lasting 1, 2, and 4 rounds.\nVaried Golfer B’s standard deviation from 1 to 10.\nSimulated 5,000 tournaments per scenario.\nEvaluated 150,000 tournaments across 30 scenarios.\n\n\nEffect of scoring variability and tournament length\nI used a custom simulation function and mapping functions to repeat the experiment under different conditions. This allowed me to investigate how changing the assumptions affected the results."
+  },
+  {
+    "objectID": "presentation.html#key-findings",
+    "href": "presentation.html#key-findings",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Key Findings",
+    "text": "Key Findings\n\nGreater variability can benefit the underdog.\nLonger tournaments favor the golfer with the better average score.\nShorter tournaments allow random variation to have a greater influence on outcomes.\n\nTournament format matters.\n\nThe results suggest that a less skilled golfer has a better opportunity to win in a shorter tournament. Over more rounds, average performance becomes more influential."
+  },
+  {
+    "objectID": "presentation.html#limitations-and-conclusion",
+    "href": "presentation.html#limitations-and-conclusion",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Limitations and Conclusion",
+    "text": "Limitations and Conclusion\n\nGolfers and scoring distributions are hypothetical.\nReal-world conditions are not included.\nResults depend on the simulation assumptions.\n\nTakeaway: Consistency, average performance, and tournament length all influence the probability of winning.\nView the full golf simulation\n\nAlthough the simulation simplifies real-world golf, it demonstrates how statistical modeling can help us understand uncertainty and competitive outcomes."
+  },
+  {
+    "objectID": "golf-simulation.html",
+    "href": "golf-simulation.html",
+    "title": "Does Consistency Matter in Golf?",
     "section": "",
-    "text": "Hi, my name is Tyler Rhee, and I am a student at Pomona College interested in economics, data science, and statistical analysis.\nI enjoy exploring how data can help us understand real-world questions. Through this portfolio, I demonstrate my experience with R programming, data visualization, statistical simulation, text analysis, and SQL."
+    "text": "As someone who enjoys playing golf, I am interested in understanding how consistency affects a golfer’s chances of winning a tournament. Although having a lower average score is important, golfers can also vary in how consistently they perform across rounds. In this project, I will use simulations to investigate how average scores, scoring variability, and the number of rounds affect the probability of winning a golf tournament. My goal is to better understand the importance of consistency compared to overall scoring ability.\n\n\nCode\nlibrary(tidyverse)\nset.seed(123)"
   },
   {
-    "objectID": "index.html#welcome-to-my-portfolio",
-    "href": "index.html#welcome-to-my-portfolio",
-    "title": "About Me",
+    "objectID": "golf-simulation.html#introduction",
+    "href": "golf-simulation.html#introduction",
+    "title": "Does Consistency Matter in Golf?",
     "section": "",
-    "text": "Hi, my name is Tyler Rhee, and I am a student at Pomona College interested in economics, data science, and statistical analysis.\nI enjoy exploring how data can help us understand real-world questions. Through this portfolio, I demonstrate my experience with R programming, data visualization, statistical simulation, text analysis, and SQL."
+    "text": "As someone who enjoys playing golf, I am interested in understanding how consistency affects a golfer’s chances of winning a tournament. Although having a lower average score is important, golfers can also vary in how consistently they perform across rounds. In this project, I will use simulations to investigate how average scores, scoring variability, and the number of rounds affect the probability of winning a golf tournament. My goal is to better understand the importance of consistency compared to overall scoring ability.\n\n\nCode\nlibrary(tidyverse)\nset.seed(123)"
   },
   {
-    "objectID": "index.html#my-data-science-projects",
-    "href": "index.html#my-data-science-projects",
-    "title": "About Me",
-    "section": "My Data Science Projects",
-    "text": "My Data Science Projects\nThis portfolio features several analyses across different areas of interest:\n\nPalm Tree Diversity: Exploring the distribution of palm tree genera.\nPenguin Flipper Lengths: Comparing physical characteristics across penguin species.\nGolf Tournament Simulation: Investigating how scoring consistency affects tournament outcomes.\nNetflix Text Analysis: Exploring language and storytelling patterns.\nData Ethics: Examining ethical considerations in data science.\nRacial Disparities in Traffic Stops: Analyzing search and arrest rates across California cities.\n\nExplore the Data Science Projects menu to view my analyses."
+    "objectID": "golf-simulation.html#simulation-design",
+    "href": "golf-simulation.html#simulation-design",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Simulation Design",
+    "text": "Simulation Design\nFor this simulation, I will compare two hypothetical golfers with different scoring abilities and levels of consistency. Golfer A averages 78 strokes per round with a standard deviation of 3, while Golfer B averages 80 strokes with a standard deviation of 6. A smaller standard deviation represents a more consistent golfer. Since lower scores are better in golf, the golfer with the lowest total score wins the tournament. This simulation assumes that scores follow a normal distribution and that each round is independent. The scores are simulated rather than collected from actual golfers.\n\n\nCode\n# Generate hypothetical scores for both golfers\ngolf_scores &lt;- tibble(\n  golfer = rep(c(\"Golfer A\", \"Golfer B\"), each = 1000),\n  score = c(\n    rnorm(1000, mean = 78, sd = 3),\n    rnorm(1000, mean = 80, sd = 6)\n  )\n)\n\n# Compare scoring distributions\nggplot(golf_scores, aes(x = score, fill = golfer)) +\n  geom_density(alpha = 0.4) +\n  labs(\n    title = \"Comparing Golf Scoring Distributions\",\n    x = \"Strokes per Round\",\n    y = \"Density\",\n    fill = \"Golfer\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nSimulated scoring distributions for two hypothetical golfers.\n\n\n\n\nThe graph shows that Golfer A has a narrower scoring distribution centered around 78 strokes, while Golfer B has a wider distribution centered around 80 strokes. Golfer A is more consistent, but Golfer B has a greater chance of producing unusually high or low scores. The overlapping distributions demonstrate that Golfer B can still outperform Golfer A in individual rounds."
   },
   {
-    "objectID": "index.html#technical-skills",
-    "href": "index.html#technical-skills",
-    "title": "About Me",
-    "section": "Technical Skills",
-    "text": "Technical Skills\n\nR Programming\nTidyverse and ggplot2\nStatistical Simulation\nSQL and Database Management\nText Analysis and Regular Expressions\nQuarto and GitHub"
+    "objectID": "golf-simulation.html#tournament-simulation",
+    "href": "golf-simulation.html#tournament-simulation",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Tournament Simulation",
+    "text": "Tournament Simulation\nTo investigate how consistency affects tournament outcomes, I will create a function that simulates a tournament between two golfers. The function generates scores for each golfer across a specified number of rounds and compares their total scores. The golfer with the lower total score wins, while equal scores result in a tie.\n\n\nCode\nsimulate_tournament &lt;- function(rounds, mean_a, sd_a,\n                                mean_b, sd_b) {\n\n  # Simulate total scores for Golfer A\n  score_a &lt;- sum(round(rnorm(rounds, mean_a, sd_a)))\n\n  # Simulate total scores for Golfer B\n  score_b &lt;- sum(round(rnorm(rounds, mean_b, sd_b)))\n\n  # Return the tournament outcome\n  if (score_a &lt; score_b) {\n    return(1)\n  } else if (score_a == score_b) {\n    return(0.5)\n  } else {\n    return(0)\n  }\n}\n\n\n\n\nCode\nsimulate_tournament(\n  rounds = 4,\n  mean_a = 78,\n  sd_a = 3,\n  mean_b = 80,\n  sd_b = 6\n)\n\n\n[1] 0\n\n\nThe function returns 1 if Golfer A wins, 0 if Golfer B wins, and 0.5 if the tournament ends in a tie. The rnorm() function generates random scores, round() converts them into whole numbers, and sum() calculates each golfer’s total score. This function allows me to repeat the same simulation with different parameters."
   },
   {
-    "objectID": "index.html#github-repository",
-    "href": "index.html#github-repository",
-    "title": "About Me",
-    "section": "GitHub Repository",
-    "text": "GitHub Repository\nThe source code for this website and its analyses is available in my GitHub repository."
+    "objectID": "golf-simulation.html#repeated-tournament-simulations",
+    "href": "golf-simulation.html#repeated-tournament-simulations",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Repeated Tournament Simulations",
+    "text": "Repeated Tournament Simulations\nA single tournament is not enough to determine which golfer is more likely to win. To obtain a more reliable estimate, I will repeat the tournament simulation 10,000 times using map_dbl(). Each simulation returns a numerical outcome, allowing me to calculate the winning rates for both golfers.\n\n\nCode\n# Repeat the tournament 10,000 times\ntournament_results &lt;- map_dbl(1:10000, function(i) {\n  simulate_tournament(\n    rounds = 4,\n    mean_a = 78,\n    sd_a = 3,\n    mean_b = 80,\n    sd_b = 6\n  )\n})\n\n# Summarize tournament outcomes\ntournament_summary &lt;- tibble(\n  outcome = c(\"Golfer A Wins\", \"Golfer B Wins\", \"Tie\"),\n  probability = c(\n    mean(tournament_results == 1),\n    mean(tournament_results == 0),\n    mean(tournament_results == 0.5)\n  )\n)\n\ntournament_summary\n\n\n# A tibble: 3 × 2\n  outcome       probability\n  &lt;chr&gt;               &lt;dbl&gt;\n1 Golfer A Wins       0.716\n2 Golfer B Wins       0.258\n3 Tie                 0.026\n\n\n\n\nCode\nggplot(tournament_summary,\n       aes(x = outcome, y = probability, fill = outcome)) +\n  geom_col() +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(\n    title = \"Who Is More Likely to Win?\",\n    subtitle = \"10,000 simulated four-round tournaments\",\n    x = \"Tournament Outcome\",\n    y = \"Estimated Probability\"\n  ) +\n  guides(fill = \"none\") +\n  theme_minimal()\n\n\n\n\n\nTournament outcome probabilities based on 10,000 simulations.\n\n\n\n\nThe results show that Golfer A wins approximately 71.9% of the simulated tournaments, while Golfer B wins approximately 25.7%. About 2.4% of tournaments end in a tie. Although Golfer A is more likely to win, Golfer B still has a reasonable chance of winning. Since both average score and consistency differ between the golfers, further analysis is necessary to isolate the effect of scoring variability."
   },
   {
-    "objectID": "index.html#my-code",
-    "href": "index.html#my-code",
-    "title": "About Me",
-    "section": "My Code",
-    "text": "My Code\nYou can find the code for this website in my GitHub repository.\n\n\n\nPalm trees"
+    "objectID": "golf-simulation.html#sensitivity-analysis",
+    "href": "golf-simulation.html#sensitivity-analysis",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Sensitivity Analysis",
+    "text": "Sensitivity Analysis\nTo better understand the effect of consistency, I will change Golfer B’s standard deviation while keeping both golfers’ average scores fixed. I will also compare tournaments consisting of one, two, and four rounds. This allows me to investigate whether scoring variability and tournament length influence Golfer B’s chances of winning against a golfer with a better average score. I used expand_grid() to create 30 combinations of scoring variability and tournament length. I then used map2_dbl() to evaluate both parameters simultaneously and map_dbl() to repeat each scenario 5,000 times. In total, this produced 150,000 simulated tournaments for the sensitivity analysis. The proportion of outcomes equal to zero represents Golfer B’s estimated winning probability.\n\n\nCode\n# Create combinations of variability and tournament length\nscenarios &lt;- expand_grid(\n  variability = 1:10,\n  rounds = c(1, 2, 4)\n)\n\nscenarios\n\n\n# A tibble: 30 × 2\n   variability rounds\n         &lt;int&gt;  &lt;dbl&gt;\n 1           1      1\n 2           1      2\n 3           1      4\n 4           2      1\n 5           2      2\n 6           2      4\n 7           3      1\n 8           3      2\n 9           3      4\n10           4      1\n# ℹ 20 more rows\n\n\n\n\nCode\n# Estimate Golfer B's winning probability for each scenario\nsensitivity_results &lt;- scenarios |&gt;\n  mutate(\n    win_probability = map2_dbl(\n      variability, rounds,\n      function(v, r) {\n\n        results &lt;- map_dbl(1:5000, function(i) {\n          simulate_tournament(\n            rounds = r,\n            mean_a = 78,\n            sd_a = 3,\n            mean_b = 80,\n            sd_b = v\n          )\n        })\n\n        mean(results == 0)\n      }\n    )\n  )\n\nsensitivity_results\n\n\n# A tibble: 30 × 3\n   variability rounds win_probability\n         &lt;int&gt;  &lt;dbl&gt;           &lt;dbl&gt;\n 1           1      1           0.213\n 2           1      2           0.148\n 3           1      4           0.095\n 4           2      1           0.249\n 5           2      2           0.198\n 6           2      4           0.120\n 7           3      1           0.285\n 8           3      2           0.225\n 9           3      4           0.155\n10           4      1           0.313\n# ℹ 20 more rows\n\n\n\n\nCode\nggplot(sensitivity_results,\n       aes(x = variability,\n           y = win_probability,\n           color = factor(rounds))) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 2) +\n  scale_x_continuous(breaks = 1:10) +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(\n    title = \"How Does Consistency Affect Winning?\",\n    subtitle = \"5,000 simulated tournaments per scenario\",\n    x = \"Golfer B's Standard Deviation\",\n    y = \"Golfer B's Winning Probability\",\n    color = \"Number of Rounds\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nEffect of scoring variability and tournament length on Golfer B’s winning probability.\n\n\n\n\n\nInterpretation\nThe graph shows that Golfer B’s probability of winning generally increases as their scoring variability increases. In a one-round tournament, Golfer B’s winning probability increases from approximately 21% to 40% as the standard deviation increases from 1 to 10. In a four-round tournament, the probability increases from approximately 9% to 34%. These results suggest that greater variability can benefit a golfer with a worse average score by increasing the chance of an exceptionally good performance. However, longer tournaments tend to favor the golfer with the better average score because individual fluctuations become less influential over multiple rounds."
   },
   {
-    "objectID": "traffic-stops.html",
-    "href": "traffic-stops.html",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "",
-    "text": "Code\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic &lt;- DBI::dbConnect(\n  RMariaDB::MariaDB(),\n  dbname = \"traffic\",\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n)"
+    "objectID": "golf-simulation.html#limitations",
+    "href": "golf-simulation.html#limitations",
+    "title": "Does Consistency Matter in Golf?",
+    "section": "Limitations",
+    "text": "Limitations\nThis simulation uses hypothetical golfers rather than actual golf performance data. It assumes that scores follow a normal distribution and that each round is independent. However, real golf performance can be influenced by weather, course difficulty, fatigue, and psychological pressure. Therefore, these results illustrate the behavior of the simulation model rather than predict the outcomes of actual golf tournaments."
   },
   {
-    "objectID": "traffic-stops.html#introduction",
-    "href": "traffic-stops.html#introduction",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "Introduction",
-    "text": "Introduction\nTraffic stops are a common interaction between police officers and the public. In this project, I will explore how search and arrest rates differ across racial groups in Oakland, San Francisco, and San Diego. Using data from the Stanford Open Policing Project, I will use SQL to analyze traffic stop records. The goal of this project is to identify similarities and differences in policing outcomes across cities and racial groups."
-  },
-  {
-    "objectID": "traffic-stops.html#data-source",
-    "href": "traffic-stops.html#data-source",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "Data Source",
-    "text": "Data Source\nThe data used in this project come from the Stanford Open Policing Project, which collects and standardizes police stop records across the United States. This analysis focuses on Oakland, San Francisco, and San Diego between January 1, 2014, and June 30, 2016. I selected this time period because all three cities have data available during these dates. I also filtered the data to include only vehicular stops.\nI used SQL to combine the three datasets and group traffic stops by city and racial group. Search and arrest rates were calculated by taking the average of the corresponding binary variables and multiplying by 100 to obtain percentages. Missing values were excluded from each rate calculation. The analysis focuses on four racial groups: Asian/Pacific Islander, Black, Hispanic, and White.\n\n\nCode\nSELECT city,\n       subject_race,\n       COUNT(*) AS total_stops,\n       ROUND(100 * AVG(search_conducted), 2) AS search_rate,\n       ROUND(100 * AVG(arrest_made), 2) AS arrest_rate\nFROM (\n    SELECT 'Oakland' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_oakland_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Francisco' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_san_francisco_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Diego' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_san_diego_2020_04_01\n) AS combined_stops\nWHERE type = 'vehicular'\n  AND date BETWEEN '2014-01-01' AND '2016-06-30'\n  AND subject_race IN ('asian/pacific islander',\n                       'black', 'white', 'hispanic')\nGROUP BY city, subject_race\nORDER BY city, subject_race;\n\n\n\n\nCode\nprint(traffic_summary)\n\n\n            city           subject_race total_stops search_rate arrest_rate\n1        Oakland asian/pacific islander        4266        6.05        2.09\n2        Oakland                  black       32332       25.08        6.20\n3        Oakland               hispanic       11968       15.74        4.70\n4        Oakland                  white        8061        5.69        2.13\n5      San Diego asian/pacific islander       26697        2.85        1.06\n6      San Diego                  black       34054        9.14        1.99\n7      San Diego               hispanic       93042        5.63        1.61\n8      San Diego                  white      131255        2.77        1.23\n9  San Francisco asian/pacific islander       39745        1.24        0.39\n10 San Francisco                  black       36182       15.14        2.29\n11 San Francisco               hispanic       30345        6.07        1.43\n12 San Francisco                  white       77716        2.03        0.68"
-  },
-  {
-    "objectID": "traffic-stops.html#search-rates-across-cities",
-    "href": "traffic-stops.html#search-rates-across-cities",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "Search Rates Across Cities",
-    "text": "Search Rates Across Cities\nI first examine whether search rates differ across racial groups and cities. Comparing these rates helps identify disparities in how frequently drivers are searched after being stopped by police.\n\n\nCode\nlibrary(ggplot2)\n\n# Compare search rates by racial group and city\nggplot(traffic_summary,\n       aes(x = subject_race,\n           y = search_rate,\n           fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and City\",\n    subtitle = \"January 2014 - June 2016\",\n    x = \"Racial Group\",\n    y = \"Search Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nPercentage of recorded vehicular stops involving a search by racial group and city, January 2014 through June 2016.\n\n\n\n\nThe graph shows that search rates differ across racial groups and cities. In Oakland, Black drivers had a search rate of 25.08%, compared to 5.69% for White drivers. A similar difference can be seen in San Diego, where Black drivers had a search rate of 9.14%, compared to 2.77% for White drivers. In San Francisco, Black drivers had a search rate of 15.14%, compared to 1.24% for Asian/Pacific Islander drivers. Oakland also had higher search rates than San Diego across all four racial groups. These results suggest that both race and location are associated with differences in search rates."
-  },
-  {
-    "objectID": "traffic-stops.html#arrest-rates-across-cities",
-    "href": "traffic-stops.html#arrest-rates-across-cities",
-    "title": "Racial Disparities in Traffic Stops",
-    "section": "Arrest Rates Across Cities",
-    "text": "Arrest Rates Across Cities\nAfter examining search rates, I turn to arrest rates to investigate whether similar disparities appear in another policing outcome. This comparison helps determine whether differences across racial groups and cities extend beyond searches.\n\n\nCode\n# Compare arrest rates by racial group and city\nggplot(traffic_summary,\n       aes(x = subject_race,\n           y = arrest_rate,\n           fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Arrest Rates by Race and City\",\n    subtitle = \"January 2014 - June 2016\",\n    x = \"Racial Group\",\n    y = \"Arrest Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nPercentage of recorded vehicular stops involving an arrest by racial group and city, January 2014 through June 2016.\n\n\n\n\nSimilar patterns can be seen in arrest rates. In Oakland, Black drivers had an arrest rate of 6.20%, while White drivers had an arrest rate of 2.13%. Hispanic drivers also had a relatively high arrest rate of 4.70%. In San Francisco and San Diego, Black drivers had lower arrest rates of 2.29% and 1.99%, respectively, compared to Oakland. These results show that differences in policing outcomes can be observed across both racial groups and cities."
-  },
-  {
-    "objectID": "traffic-stops.html#conclusion",
-    "href": "traffic-stops.html#conclusion",
-    "title": "Racial Disparities in Traffic Stops",
+    "objectID": "golf-simulation.html#conclusion",
+    "href": "golf-simulation.html#conclusion",
+    "title": "Does Consistency Matter in Golf?",
     "section": "Conclusion",
-    "text": "Conclusion\nOverall, this project shows that search and arrest rates differ across racial groups and cities. Black and Hispanic drivers experienced higher search and arrest rates than White drivers in Oakland and San Diego. These findings raise important questions about racial disparities in policing. However, the data alone cannot determine whether racial bias directly caused these differences. Further research could consider other factors, such as the reasons for traffic stops and differences in policing practices across cities. These results describe outcomes among recorded traffic stops rather than the likelihood of being stopped in the general population. Differences in missing data, reporting practices, and the circumstances of traffic stops may also affect comparisons across cities."
+    "text": "Conclusion\nIn this project, I used simulations to investigate how scoring consistency and tournament length affect a golfer’s probability of winning. I found that greater scoring variability can improve the chances of winning for a golfer with a worse average score under the assumptions of my model. However, longer tournaments generally favor the golfer with better average scoring ability. Through this project, I learned how to use custom functions and mapping functions to repeat simulations and investigate how changing model parameters influences outcomes."
   },
   {
-    "objectID": "traffic-stops.html#references",
-    "href": "traffic-stops.html#references",
-    "title": "Racial Disparities in Traffic Stops",
+    "objectID": "data-ethics.html",
+    "href": "data-ethics.html",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "",
+    "text": "Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?"
+  },
+  {
+    "objectID": "data-ethics.html#introduction",
+    "href": "data-ethics.html#introduction",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "",
+    "text": "Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?"
+  },
+  {
+    "objectID": "data-ethics.html#representation-in-training-data",
+    "href": "data-ethics.html#representation-in-training-data",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Representation in Training Data",
+    "text": "Representation in Training Data\nOne major ethical issue in Amazon’s hiring algorithm was whether the training data adequately represented the population of potential job candidates. According to Dastin (2018), Amazon trained its algorithm using resumes submitted over a ten-year period, the majority of which came from men. Although these data reflected the historical demographics of the technology industry, they did not necessarily represent the qualifications of all potential applicants. As a result, the algorithm learned patterns that favored male candidates. This shows that having a large amount of data does not necessarily mean that the data are representative or fair. Amazon could have evaluated the demographic distribution of its training data before developing the algorithm and considered alternative methods to reduce the effects of historical inequality."
+  },
+  {
+    "objectID": "data-ethics.html#gender-as-an-indirect-variable",
+    "href": "data-ethics.html#gender-as-an-indirect-variable",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Gender as an Indirect Variable",
+    "text": "Gender as an Indirect Variable\nAnother ethical concern is whether gender should influence an algorithm’s hiring decisions, either directly or indirectly. Goodman (2018) explains that Amazon’s algorithm disadvantaged applicants who attended certain women’s colleges or included references to women’s organizations in their resumes. These characteristics acted as indirect indicators of gender rather than meaningful measures of professional qualifications. Even if gender is not explicitly included as a variable, other variables can serve as proxies for gender. For example, participation in a women’s organization does not make someone less qualified for a technical position. This demonstrates that removing sensitive demographic variables from a dataset is not enough to guarantee fairness because an algorithm can still identify patterns associated with those characteristics."
+  },
+  {
+    "objectID": "data-ethics.html#recognizing-and-mitigating-bias",
+    "href": "data-ethics.html#recognizing-and-mitigating-bias",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Recognizing and Mitigating Bias",
+    "text": "Recognizing and Mitigating Bias\nThe seventh principle of the Data Values and Principles manifesto emphasizes the importance of recognizing and mitigating bias in data and in ourselves. Amazon took a positive step by attempting to correct the discriminatory behavior of its algorithm. However, removing individual problematic terms could not guarantee that the algorithm would stop identifying other gender-related patterns (Dastin, 2018). In my opinion, companies should regularly evaluate their algorithms by comparing outcomes across demographic groups rather than assuming that technological improvements automatically eliminate discrimination. Amazon’s decision to abandon the project was responsible, but identifying these problems earlier could have prevented the development of an unreliable system. This example demonstrates that addressing bias should be a continuous process rather than something companies only consider after problems arise."
+  },
+  {
+    "objectID": "data-ethics.html#transparency-and-accountability",
+    "href": "data-ethics.html#transparency-and-accountability",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Transparency and Accountability",
+    "text": "Transparency and Accountability\nTransparency and accountability are also important ethical concerns when artificial intelligence is used in hiring. Goodman (2018) argues that automated hiring tools can reproduce human prejudice rather than eliminate it. When applicants are evaluated by an algorithm, they may have difficulty understanding why they received a lower ranking or whether discrimination influenced the outcome. This creates an imbalance of power between employers and job applicants. Companies control the algorithms, while applicants have limited ability to question their decisions. Although the articles do not establish how many applicants were actually harmed by Amazon’s experimental tool, they demonstrate the potential risks of relying on automated recommendations. Companies should provide meaningful explanations of their evaluation processes and establish opportunities for human review when applicants believe they have been treated unfairly."
+  },
+  {
+    "objectID": "data-ethics.html#conclusion",
+    "href": "data-ethics.html#conclusion",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "section": "Conclusion",
+    "text": "Conclusion\nAmazon’s hiring algorithm demonstrates how data science can reinforce existing inequalities when efficiency is prioritized without sufficient attention to ethics. Amazon stood to benefit from automation through reduced hiring costs and a more efficient recruitment process. However, qualified female applicants risked being disadvantaged because the algorithm reproduced historical patterns of male dominance in the technology industry. The ethical dilemma was therefore connected to both economic interests and institutional power. Employers have the authority to determine how applicants are evaluated, while applicants have relatively little influence over these systems. Although artificial intelligence has the potential to improve hiring, companies must ensure that efficiency does not come at the expense of fairness. In conclusion, data scientists and companies should be responsible not only for the accuracy of their algorithms but also for their broader consequences on individuals and society."
+  },
+  {
+    "objectID": "data-ethics.html#references",
+    "href": "data-ethics.html#references",
+    "title": "When Artificial Intelligence Reinforces Gender Bias",
     "section": "References",
-    "text": "References\nPierson, Emma, Camelia Simoiu, Jan Overgoor, et al. 2020. “A Large-Scale Analysis of Racial Disparities in Police Stops Across the United States.” Nature Human Behaviour, 1–10.\n\n\nCode\nDBI::dbDisconnect(con_traffic)"
+    "text": "References\nDastin, J. (2018, October 10). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters. Article\nGoodman, R. (2018, October 12). Why Amazon’s automated hiring tool discriminated against women. American Civil Liberties Union. Article\nData Practices. (n.d.). Data Values and Principles Manifesto. Website"
   },
   {
-    "objectID": "birthday-paradox.html",
-    "href": "birthday-paradox.html",
-    "title": "The Birthday Paradox: A Simulation Study",
+    "objectID": "netflix-text-analysis.html",
+    "href": "netflix-text-analysis.html",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
     "section": "",
-    "text": "Have you ever wondered how likely it is that two people in the same classroom share a birthday? Even though there are 365 possible birthdays, the chance of a match can be surprisingly high. In this project, I will use a simulation in R to estimate the probability that at least two people in a group share the same birthday. I will compare different group sizes to see how the probability changes, assuming that birthdays are equally likely on all 365 days of the year.\n\n\nCode\nlibrary(tidyverse)"
+    "text": "Netflix offers many different kinds of movies and Tv shows, each accompanied by a short description that introduces viewers to its content. These descriptions provide an opportunity to examine how language is used to communicate storytelling themes, introduce characters, and summarize different types of entertainment.\nThis analysis explores three main questions:\n\nHow do description lengths differ between movies and TV shows?\nHow frequently do selected storytelling themes appear in these descriptions?\nWhich words most commonly appear immediately after the word “young”?\n\nUsing string functions, regular expressions, and data visualizations in R, I examine patterns in the descriptions available in the Netflix catalog. Although the dataset does not identify who wrote each description, it allows us to investigate the language presented to viewers."
   },
   {
-    "objectID": "birthday-paradox.html#introduction",
-    "href": "birthday-paradox.html#introduction",
-    "title": "The Birthday Paradox: A Simulation Study",
+    "objectID": "netflix-text-analysis.html#introduction",
+    "href": "netflix-text-analysis.html#introduction",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
     "section": "",
-    "text": "Have you ever wondered how likely it is that two people in the same classroom share a birthday? Even though there are 365 possible birthdays, the chance of a match can be surprisingly high. In this project, I will use a simulation in R to estimate the probability that at least two people in a group share the same birthday. I will compare different group sizes to see how the probability changes, assuming that birthdays are equally likely on all 365 days of the year.\n\n\nCode\nlibrary(tidyverse)"
+    "text": "Netflix offers many different kinds of movies and Tv shows, each accompanied by a short description that introduces viewers to its content. These descriptions provide an opportunity to examine how language is used to communicate storytelling themes, introduce characters, and summarize different types of entertainment.\nThis analysis explores three main questions:\n\nHow do description lengths differ between movies and TV shows?\nHow frequently do selected storytelling themes appear in these descriptions?\nWhich words most commonly appear immediately after the word “young”?\n\nUsing string functions, regular expressions, and data visualizations in R, I examine patterns in the descriptions available in the Netflix catalog. Although the dataset does not identify who wrote each description, it allows us to investigate the language presented to viewers."
   },
   {
-    "objectID": "birthday-paradox.html#creating-the-simulation",
-    "href": "birthday-paradox.html#creating-the-simulation",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Creating the Simulation",
-    "text": "Creating the Simulation\nI created a function that randomly assigns birthdays to a group of people. Each birthday is represented by a number from 1 to 365, assuming every day is equally likely. The function checks if at least two people share the same birthday. It returns 1 if there is a match and 0 if there is no match.\n\n\nCode\nbirthday_sim &lt;- function(n_people) {\n  birthdays &lt;- sample(1:365, size = n_people, replace = TRUE)\n\n  if (any(duplicated(birthdays))) {\n    return(1)\n  } else {\n    return(0)\n  }\n}"
+    "objectID": "netflix-text-analysis.html#data",
+    "href": "netflix-text-analysis.html#data",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "section": "Data",
+    "text": "Data\nFor this project, I use the Netflix Titles dataset from the TidyTuesday collection for April 20, 2021. The dataset contains information about 7,787 movies and TV shows, including their titles, release years, genres, and descriptions. I focus on the descriptions to identify patterns in the language used to introduce different types of content.\n\n\nShow R Code\n# Load packages\nlibrary(tidyverse)\n\n# Load Netflix dataset\nnetflix &lt;- read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2021/2021-04-20/netflix_titles.csv\"\n)\n\n# Examine the dataset\nglimpse(netflix)\n\n\nRows: 7,787\nColumns: 12\n$ show_id      &lt;chr&gt; \"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\", \"s7\", \"s8\", \"s9\", \"s1…\n$ type         &lt;chr&gt; \"TV Show\", \"Movie\", \"Movie\", \"Movie\", \"Movie\", \"TV Show\",…\n$ title        &lt;chr&gt; \"3%\", \"7:19\", \"23:59\", \"9\", \"21\", \"46\", \"122\", \"187\", \"70…\n$ director     &lt;chr&gt; NA, \"Jorge Michel Grau\", \"Gilbert Chan\", \"Shane Acker\", \"…\n$ cast         &lt;chr&gt; \"João Miguel, Bianca Comparato, Michel Gomes, Rodolfo Val…\n$ country      &lt;chr&gt; \"Brazil\", \"Mexico\", \"Singapore\", \"United States\", \"United…\n$ date_added   &lt;chr&gt; \"August 14, 2020\", \"December 23, 2016\", \"December 20, 201…\n$ release_year &lt;dbl&gt; 2020, 2016, 2011, 2009, 2008, 2016, 2019, 1997, 2019, 200…\n$ rating       &lt;chr&gt; \"TV-MA\", \"TV-MA\", \"R\", \"PG-13\", \"PG-13\", \"TV-MA\", \"TV-MA\"…\n$ duration     &lt;chr&gt; \"4 Seasons\", \"93 min\", \"78 min\", \"80 min\", \"123 min\", \"1 …\n$ listed_in    &lt;chr&gt; \"International TV Shows, TV Dramas, TV Sci-Fi & Fantasy\",…\n$ description  &lt;chr&gt; \"In a future where the elite inhabit an island paradise f…"
   },
   {
-    "objectID": "birthday-paradox.html#running-the-simulation",
-    "href": "birthday-paradox.html#running-the-simulation",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Running the Simulation",
-    "text": "Running the Simulation\nI used map_int() because my function returns either 1 or 0, depending on whether a birthday match occurs. This allows me to repeat the simulation 1,000 times and store the results as integers. I then used mean() to calculate the proportion of simulations that had a match. I used map_dbl() to repeat this process for different group sizes and store the estimated probabilities.\n\n\nCode\nset.seed(123)\n\ngroup_sizes &lt;- seq(5, 60, by = 5)\n\nresults &lt;- tibble(\n  group_size = group_sizes,\n  probability = map_dbl(group_sizes, function(n) {\n    simulations &lt;- map_int(1:1000, function(x) {\n      birthday_sim(n)\n    })\n    mean(simulations)\n  })\n)\n\nresults\n\n\n# A tibble: 12 × 2\n   group_size probability\n        &lt;dbl&gt;       &lt;dbl&gt;\n 1          5       0.033\n 2         10       0.123\n 3         15       0.225\n 4         20       0.411\n 5         25       0.573\n 6         30       0.682\n 7         35       0.819\n 8         40       0.891\n 9         45       0.946\n10         50       0.971\n11         55       0.988\n12         60       0.991"
+    "objectID": "netflix-text-analysis.html#preparing-the-text",
+    "href": "netflix-text-analysis.html#preparing-the-text",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "section": "Preparing the Text",
+    "text": "Preparing the Text\nBefore analyzing the descriptions, I first clean the text and calculate the number of words in each description which allows me to compare how Netflix describes movies and television shows.\n\n\nShow R Code\n# Clean descriptions and calculate word counts\nnetflix_clean &lt;- netflix |&gt;\n  filter(!is.na(description)) |&gt;\n  mutate(\n    description_clean = str_squish(str_to_lower(description))\n  ) |&gt;\n  filter(description_clean != \"\") |&gt;\n  mutate(\n    word_count = str_count(\n      description_clean,\n      \"\\\\b[[:alpha:]]+(?:['’][[:alpha:]]+)?\\\\b\"\n    )\n  )\n\nnetflix_clean |&gt;\n  select(title, type, word_count) |&gt;\n  head(10)\n\n\n# A tibble: 10 × 3\n   title type    word_count\n   &lt;chr&gt; &lt;chr&gt;        &lt;int&gt;\n 1 3%    TV Show         25\n 2 7:19  Movie           24\n 3 23:59 Movie           24\n 4 9     Movie           24\n 5 21    Movie           23\n 6 46    TV Show         23\n 7 122   Movie           24\n 8 187   Movie           41\n 9 706   Movie           25\n10 1920  Movie           26"
   },
   {
-    "objectID": "birthday-paradox.html#results",
-    "href": "birthday-paradox.html#results",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Results",
-    "text": "Results\nThe table shows the estimated probability of at least two people sharing a birthday for different group sizes. For a group of 5 people, the probability was only 3.3%, but it increased to 57.3% for a group of 25 people. For a group of 60 people, the probability reached 99.1%. These results show that the chance of a shared birthday increases quickly as the group gets larger."
+    "objectID": "netflix-text-analysis.html#visualization-1-description-lengths-of-movies-and-tv-shows",
+    "href": "netflix-text-analysis.html#visualization-1-description-lengths-of-movies-and-tv-shows",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "section": "Visualization 1: Description Lengths of Movies and TV Shows",
+    "text": "Visualization 1: Description Lengths of Movies and TV Shows\nThis visualization compares the number of words used in Netflix descriptions for movies and television shows.\n\n\nShow R Code\n# Compare description lengths by content type\nggplot(netflix_clean, aes(x = type, y = word_count, fill = type)) +\n  geom_boxplot(alpha = 0.8) +\n  labs(\n    title = \"Netflix Description Lengths by Content Type\",\n    subtitle = \"Comparing word counts for movies and TV shows\",\n    x = \"Content Type\",\n    y = \"Number of Words\",\n    fill = \"Content Type\"\n  ) +\n  theme_minimal() +\n  theme(\n    plot.title = element_text(face = \"bold\"),\n    legend.position = \"none\"\n  )\n\n\n\n\n\nDistribution of description lengths for movies and TV shows in the historical Netflix catalog.\n\n\n\n\n\n\nShow R Code\n# Calculate summary statistics by content type\nnetflix_clean |&gt;\n  group_by(type) |&gt;\n  summarize(\n    titles = n(),\n    mean_words = mean(word_count),\n    median_words = median(word_count),\n    .groups = \"drop\"\n  )\n\n\n# A tibble: 2 × 4\n  type    titles mean_words median_words\n  &lt;chr&gt;    &lt;int&gt;      &lt;dbl&gt;        &lt;dbl&gt;\n1 Movie     5377       24.2           24\n2 TV Show   2410       23.6           24\n\n\n\nInterpretation\nThe boxplots show that movies and TV shows have very similar description lengths, with both having a median of approximately 24 words. However, movie descriptions show greater variation and contain more unusually long descriptions than TV shows. These findings suggest that descriptions in the Netflix catalog generally follow a similar length across both content types, although some movies have considerably longer summaries."
   },
   {
-    "objectID": "birthday-paradox.html#visualizing-the-results",
-    "href": "birthday-paradox.html#visualizing-the-results",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Visualizing the Results",
-    "text": "Visualizing the Results\n\n\nCode\nggplot(results, aes(x = group_size, y = probability)) +\n  geom_line(color = \"steelblue\", linewidth = 1) +\n  geom_point(color = \"steelblue\", size = 2.5) +\n  labs(\n    title = \"Probability of Sharing a Birthday\",\n    subtitle = \"Based on 1,000 simulations per group size\",\n    x = \"Number of People in the Group\",\n    y = \"Estimated Probability of a Match\"\n  ) +\n  scale_y_continuous(\n    labels = scales::percent,\n    limits = c(0, 1)\n  ) +\n  theme_minimal()"
+    "objectID": "netflix-text-analysis.html#visualization-2-common-themes-in-netflix-descriptions",
+    "href": "netflix-text-analysis.html#visualization-2-common-themes-in-netflix-descriptions",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "section": "Visualization 2: Common Themes in Netflix Descriptions",
+    "text": "Visualization 2: Common Themes in Netflix Descriptions\nTo explore storytelling themes in Netflix descriptions, I examine three categories: love and relationships, crime and mystery, and family and friendship. I use regular expressions to identify keywords associated with each theme, including different word forms such as “love,” “loved,” and “loving.” This provides a more comprehensive comparison between movie and TV show descriptions.\n\n\nShow R Code\n# Identify storytelling themes using different word forms\nnetflix_themes &lt;- netflix_clean |&gt;\n  mutate(\n    love = str_detect(\n      description_clean,\n      \"\\\\b(lov(e[ds]?|ing|ers?)|romances?|romantic|marriage|married|dating)\\\\b\"\n    ),\n    crime = str_detect(\n      description_clean,\n      \"\\\\b(crimes?|criminals?|murder(s|ed|er|ers|ing)?|detectives?|myster(y|ies|ious))\\\\b\"\n    ),\n    family = str_detect(\n      description_clean,\n      \"\\\\b(famil(y|ies)|friends?|friendships?|parents?|siblings?)\\\\b\"\n    )\n  )\n\n# Calculate the percentage of descriptions mentioning each theme\ntheme_summary &lt;- netflix_themes |&gt;\n  group_by(type) |&gt;\n  summarize(\n    `Love and Relationships` = mean(love) * 100,\n    `Crime and Mystery` = mean(crime) * 100,\n    `Family and Friendship` = mean(family) * 100,\n    .groups = \"drop\"\n  ) |&gt;\n  pivot_longer(\n    cols = -type,\n    names_to = \"theme\",\n    values_to = \"percentage\"\n  )\n\n# Compare theme frequencies across movies and TV shows\nggplot(\n  theme_summary,\n  aes(x = theme, y = percentage, fill = type)\n) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Common Themes in Netflix Descriptions\",\n    subtitle = \"Percentage of descriptions mentioning each theme\",\n    x = \"Storytelling Theme\",\n    y = \"Descriptions Mentioning Theme (%)\",\n    fill = \"Content Type\"\n  ) +\n  theme_minimal() +\n  theme(\n    plot.title = element_text(face = \"bold\"),\n    axis.text.x = element_text(angle = 20, hjust = 1)\n  )\n\n\n\n\n\nPercentage of movie and TV show descriptions containing selected storytelling keywords.\n\n\n\n\n\n\nShow R Code\n# Display exact percentages for interpretation\ntheme_summary\n\n\n# A tibble: 6 × 3\n  type    theme                  percentage\n  &lt;chr&gt;   &lt;chr&gt;                       &lt;dbl&gt;\n1 Movie   Love and Relationships      11.3 \n2 Movie   Crime and Mystery            8.59\n3 Movie   Family and Friendship       15.8 \n4 TV Show Love and Relationships      11.9 \n5 TV Show Crime and Mystery           13.0 \n6 TV Show Family and Friendship       18.5 \n\n\n\nInterpretation\nFamily and friendship is the most frequently mentioned theme among the three categories examined, appearing in approximately 18.5% of TV show descriptions and 16% of movie descriptions. TV show descriptions contain keywords associated with all three themes more frequently than movie descriptions. The largest difference appears in crime and mystery, while love and relationships shows a relatively small difference between the two content types. However, these findings depend on the selected keywords and do not necessarily represent all the themes present in the actual content."
   },
   {
-    "objectID": "birthday-paradox.html#discussion",
-    "href": "birthday-paradox.html#discussion",
-    "title": "The Birthday Paradox: A Simulation Study",
-    "section": "Discussion",
-    "text": "Discussion\nThe graph shows that the probability of sharing a birthday increases as the number of people in a group gets larger. For small groups, the probability is relatively low, but it increases quickly as more people are added. For example, my simulation found that a group of 25 people had a 57.3% chance of having at least one shared birthday. This is surprising because there are 365 possible birthdays, but a group of only 25 people already has a greater than 50% chance of a match. One reason is that we are checking whether any two people share a birthday, rather than whether someone shares one specific person’s birthday. As the group gets larger, there are more possible pairs of people who could share a birthday.\nThese results are based on simulated groups in which birthdays are independently and equally likely across 365 days."
+    "objectID": "netflix-text-analysis.html#visualization-3-words-following-young",
+    "href": "netflix-text-analysis.html#visualization-3-words-following-young",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "section": "Visualization 3: Words Following “Young”",
+    "text": "Visualization 3: Words Following “Young”\nThis analysis explores which words most frequently appear immediately after the word “young” in Netflix descriptions. Rather than searching for predetermined character descriptions, I use a positive lookbehind to extract the following words directly from the text. This allows me to discover patterns without limiting the analysis to specific character categories.\n\n\nShow R Code\n# Extract words immediately following \"young\"\nyoung_words &lt;- netflix_clean |&gt;\n  mutate(\n    following_word = str_extract_all(\n      description_clean,\n      \"(?&lt;=\\\\byoung )[[:alpha:]]+\"\n    )\n  ) |&gt;\n  unnest_longer(following_word) |&gt;\n  count(following_word, sort = TRUE) |&gt;\n  slice_head(n = 10) |&gt;\n  mutate(following_word = fct_reorder(following_word, n))\n\n# Visualize the ten most frequent words\nggplot(young_words, aes(x = following_word, y = n)) +\n  geom_col(fill = \"steelblue\") +\n  coord_flip() +\n  labs(\n    title = \"Most Common Words Following 'Young'\",\n    subtitle = \"Top ten words in Netflix descriptions\",\n    x = \"Word Following Young\",\n    y = \"Number of Occurrences\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nThe ten most frequently occurring words immediately following young in Netflix descriptions.\n\n\n\n\n\n\nShow R Code\n# Display the frequency of each extracted word\nyoung_words\n\n\n# A tibble: 10 × 2\n   following_word     n\n   &lt;fct&gt;          &lt;int&gt;\n 1 man              103\n 2 woman             98\n 3 boy               28\n 4 girl              25\n 5 couple            16\n 6 men               15\n 7 women             15\n 8 son               13\n 9 daughter           6\n10 lovers             5\n\n\n\nInterpretation\nThe bar chart shows that “man” and “woman” are the most frequently occurring words immediately following “young,” with approximately 100 occurrences each. These are followed by “boy” and “girl,” which appear considerably less frequently. The analysis also reveals additional words such as “couple,” “women,” “men,” “son,” and “daughter.” Unlike searching for predetermined phrases, using a positive lookbehind allows the data to reveal unexpected patterns. However, these frequencies represent word occurrences rather than the number of unique titles or characters."
   },
   {
-    "objectID": "birthday-paradox.html#conclusion",
-    "href": "birthday-paradox.html#conclusion",
-    "title": "The Birthday Paradox: A Simulation Study",
+    "objectID": "netflix-text-analysis.html#conclusion",
+    "href": "netflix-text-analysis.html#conclusion",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
     "section": "Conclusion",
-    "text": "Conclusion\nIn this project, I used a simulation to study the birthday paradox. I created a function that randomly assigned birthdays and checked whether at least two people shared the same birthday. By repeating the simulation 1,000 times for different group sizes, I found that the probability of a match increases quickly as the group gets larger. These results show that shared birthdays are more common than we might expect, assuming birthdays are equally likely across 365 days."
+    "text": "Conclusion\nThis analysis examined how language is used in movie and TV show descriptions available in the Netflix catalog. The first visualization showed that both content types generally have similar description lengths, although movies contain more unusually long descriptions.\nThe second visualization revealed that family and friendship was the most frequently mentioned of the three storytelling themes examined. Expanding the regular expressions to include different word forms allowed for a broader analysis of these themes.\nThe third visualization demonstrated how a positive lookbehind can be used to discover patterns in text without selecting specific words beforehand. Words such as “man” and “woman” appeared most frequently after “young,” while several additional character descriptions were also identified.\nOverall, this analysis demonstrates the usefulness of string functions, regular expressions, and data visualization for exploring text data. However, keyword matching cannot fully capture the context or meaning of a description, and the dataset represents a historical snapshot rather than the current Netflix catalog."
   },
   {
-    "objectID": "analysis2.html",
-    "href": "analysis2.html",
-    "title": "Penguin Flipper Lengths",
-    "section": "",
-    "text": "Penguins have different physical characteristics depending on their species. This analysis explores the flipper lengths of Adelie, Chinstrap, and Gentoo penguins using data collected in the Palmer Archipelago, Antarctica. My goal is to compare the distribution of flipper lengths across these three species and identify similarities and differences."
-  },
-  {
-    "objectID": "analysis2.html#introduction",
-    "href": "analysis2.html#introduction",
-    "title": "Penguin Flipper Lengths",
-    "section": "",
-    "text": "Penguins have different physical characteristics depending on their species. This analysis explores the flipper lengths of Adelie, Chinstrap, and Gentoo penguins using data collected in the Palmer Archipelago, Antarctica. My goal is to compare the distribution of flipper lengths across these three species and identify similarities and differences."
-  },
-  {
-    "objectID": "analysis2.html#load-the-data",
-    "href": "analysis2.html#load-the-data",
-    "title": "Penguin Flipper Lengths",
-    "section": "Load the data",
-    "text": "Load the data\n\n\nCode\npenguins &lt;- readr::read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv\"\n)"
-  },
-  {
-    "objectID": "analysis2.html#exploring-the-data",
-    "href": "analysis2.html#exploring-the-data",
-    "title": "Penguin Flipper Lengths",
-    "section": "Exploring the Data",
-    "text": "Exploring the Data\nBefore creating the visualization, I compare the number of observations and typical flipper length for each penguin species.\n\n\nCode\npenguins |&gt;\n  dplyr::filter(!is.na(flipper_length_mm)) |&gt;\n  dplyr::group_by(species) |&gt;\n  dplyr::summarise(\n    observations = dplyr::n(),\n    median_flipper_length = median(flipper_length_mm),\n    mean_flipper_length = mean(flipper_length_mm)\n  )\n\n\n# A tibble: 3 × 4\n  species   observations median_flipper_length mean_flipper_length\n  &lt;chr&gt;            &lt;int&gt;                 &lt;dbl&gt;               &lt;dbl&gt;\n1 Adelie             151                   190                190.\n2 Chinstrap           68                   196                196.\n3 Gentoo             123                   216                217."
-  },
-  {
-    "objectID": "analysis2.html#visualize-the-data",
-    "href": "analysis2.html#visualize-the-data",
-    "title": "Penguin Flipper Lengths",
-    "section": "Visualize the data",
-    "text": "Visualize the data\nThis boxplot compares the flipper lengths of Adelie, Chinstrap, and Gentoo penguins."
-  },
-  {
-    "objectID": "analysis2.html#visualizing-flipper-lengths",
-    "href": "analysis2.html#visualizing-flipper-lengths",
-    "title": "Penguin Flipper Lengths",
-    "section": "Visualizing Flipper Lengths",
-    "text": "Visualizing Flipper Lengths\nThe following boxplot compares the distribution of flipper lengths across the three penguin species.\n\n\nCode\n# Remove observations with missing flipper lengths\npenguins_clean &lt;- penguins |&gt;\n  dplyr::filter(!is.na(flipper_length_mm))\n\n# Compare flipper lengths across species\nggplot2::ggplot(\n  penguins_clean,\n  ggplot2::aes(\n    x = species,\n    y = flipper_length_mm,\n    fill = species\n  )\n) +\n  ggplot2::geom_boxplot(alpha = 0.8) +\n  ggplot2::labs(\n    title = \"Flipper Length by Penguin Species\",\n    x = \"Penguin Species\",\n    y = \"Flipper Length (mm)\"\n  ) +\n  ggplot2::theme_minimal() +\n  ggplot2::theme(legend.position = \"none\")\n\n\n\n\n\nDistribution of flipper lengths across three penguin species."
-  },
-  {
-    "objectID": "analysis2.html#findings",
-    "href": "analysis2.html#findings",
-    "title": "Penguin Flipper Lengths",
-    "section": "Findings",
-    "text": "Findings\nThe visualization shows noticeable differences in flipper length across the three penguin species. Gentoo penguins generally have the longest flippers, followed by Chinstrap and Adelie penguins. Although some measurements overlap, Gentoo penguins have a higher typical flipper length. These results demonstrate differences in physical characteristics among the penguin species in the dataset."
-  },
-  {
-    "objectID": "analysis2.html#data-sources",
-    "href": "analysis2.html#data-sources",
-    "title": "Penguin Flipper Lengths",
-    "section": "Data Sources",
-    "text": "Data Sources\n\nR for Data Science Community. (2020, July 28). Palmer Penguins — TidyTuesday.\nHorst, A. M., Hill, A. P., & Gorman, K. B. (2020). palmerpenguins: Palmer Archipelago (Antarctica) penguin data. https://doi.org/10.5281/zenodo.3960218\nGorman, K. B., Williams, T. D., & Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus Pygoscelis). https://doi.org/10.1371/journal.pone.0090081"
+    "objectID": "netflix-text-analysis.html#data-sources-and-references",
+    "href": "netflix-text-analysis.html#data-sources-and-references",
+    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "section": "Data Sources and References",
+    "text": "Data Sources and References\nTidyTuesday Dataset\nR for Data Science. (2021, April 20). Netflix titles. TidyTuesday GitHub repository.\nhttps://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-04-20\nOriginal Data Source\nFlixable. (n.d.). Netflix catalog data. https://flixable.com/\nThe Netflix Titles dataset was made available through the TidyTuesday project and was originally collected from Flixable, a third-party Netflix search engine. The dataset represents a historical snapshot of Netflix titles rather than Netflix’s current catalog."
   },
   {
     "objectID": "analysis1.html",
@@ -266,186 +280,158 @@
     "text": "Sources\n\nTidyTuesday Palm Trees dataset and README\nTidyTuesday project"
   },
   {
-    "objectID": "netflix-text-analysis.html",
-    "href": "netflix-text-analysis.html",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "objectID": "analysis2.html",
+    "href": "analysis2.html",
+    "title": "Penguin Flipper Lengths",
     "section": "",
-    "text": "Netflix offers many different kinds of movies and Tv shows, each accompanied by a short description that introduces viewers to its content. These descriptions provide an opportunity to examine how language is used to communicate storytelling themes, introduce characters, and summarize different types of entertainment.\nThis analysis explores three main questions:\n\nHow do description lengths differ between movies and TV shows?\nHow frequently do selected storytelling themes appear in these descriptions?\nWhich words most commonly appear immediately after the word “young”?\n\nUsing string functions, regular expressions, and data visualizations in R, I examine patterns in the descriptions available in the Netflix catalog. Although the dataset does not identify who wrote each description, it allows us to investigate the language presented to viewers."
+    "text": "Penguins have different physical characteristics depending on their species. This analysis explores the flipper lengths of Adelie, Chinstrap, and Gentoo penguins using data collected in the Palmer Archipelago, Antarctica. My goal is to compare the distribution of flipper lengths across these three species and identify similarities and differences."
   },
   {
-    "objectID": "netflix-text-analysis.html#data",
-    "href": "netflix-text-analysis.html#data",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
-    "section": "Data",
-    "text": "Data\nFor this project, I use the Netflix Titles dataset from the TidyTuesday collection for April 20, 2021. The dataset contains information about 7,787 movies and TV shows, including their titles, release years, genres, and descriptions. I focus on the descriptions to identify patterns in the language used to introduce different types of content.\n\n\nShow R Code\n# Load packages\nlibrary(tidyverse)\n\n# Load Netflix dataset\nnetflix &lt;- read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2021/2021-04-20/netflix_titles.csv\"\n)\n\n# Examine the dataset\nglimpse(netflix)\n\n\nRows: 7,787\nColumns: 12\n$ show_id      &lt;chr&gt; \"s1\", \"s2\", \"s3\", \"s4\", \"s5\", \"s6\", \"s7\", \"s8\", \"s9\", \"s1…\n$ type         &lt;chr&gt; \"TV Show\", \"Movie\", \"Movie\", \"Movie\", \"Movie\", \"TV Show\",…\n$ title        &lt;chr&gt; \"3%\", \"7:19\", \"23:59\", \"9\", \"21\", \"46\", \"122\", \"187\", \"70…\n$ director     &lt;chr&gt; NA, \"Jorge Michel Grau\", \"Gilbert Chan\", \"Shane Acker\", \"…\n$ cast         &lt;chr&gt; \"João Miguel, Bianca Comparato, Michel Gomes, Rodolfo Val…\n$ country      &lt;chr&gt; \"Brazil\", \"Mexico\", \"Singapore\", \"United States\", \"United…\n$ date_added   &lt;chr&gt; \"August 14, 2020\", \"December 23, 2016\", \"December 20, 201…\n$ release_year &lt;dbl&gt; 2020, 2016, 2011, 2009, 2008, 2016, 2019, 1997, 2019, 200…\n$ rating       &lt;chr&gt; \"TV-MA\", \"TV-MA\", \"R\", \"PG-13\", \"PG-13\", \"TV-MA\", \"TV-MA\"…\n$ duration     &lt;chr&gt; \"4 Seasons\", \"93 min\", \"78 min\", \"80 min\", \"123 min\", \"1 …\n$ listed_in    &lt;chr&gt; \"International TV Shows, TV Dramas, TV Sci-Fi & Fantasy\",…\n$ description  &lt;chr&gt; \"In a future where the elite inhabit an island paradise f…"
-  },
-  {
-    "objectID": "netflix-text-analysis.html#preparing-the-text",
-    "href": "netflix-text-analysis.html#preparing-the-text",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
-    "section": "Preparing the Text",
-    "text": "Preparing the Text\nBefore analyzing the descriptions, I first clean the text and calculate the number of words in each description which allows me to compare how Netflix describes movies and television shows.\n\n\nShow R Code\n# Clean descriptions and calculate word counts\nnetflix_clean &lt;- netflix |&gt;\n  filter(!is.na(description)) |&gt;\n  mutate(\n    description_clean = str_squish(str_to_lower(description))\n  ) |&gt;\n  filter(description_clean != \"\") |&gt;\n  mutate(\n    word_count = str_count(\n      description_clean,\n      \"\\\\b[[:alpha:]]+(?:['’][[:alpha:]]+)?\\\\b\"\n    )\n  )\n\nnetflix_clean |&gt;\n  select(title, type, word_count) |&gt;\n  head(10)\n\n\n# A tibble: 10 × 3\n   title type    word_count\n   &lt;chr&gt; &lt;chr&gt;        &lt;int&gt;\n 1 3%    TV Show         25\n 2 7:19  Movie           24\n 3 23:59 Movie           24\n 4 9     Movie           24\n 5 21    Movie           23\n 6 46    TV Show         23\n 7 122   Movie           24\n 8 187   Movie           41\n 9 706   Movie           25\n10 1920  Movie           26"
-  },
-  {
-    "objectID": "netflix-text-analysis.html#visualization-1-description-lengths-of-movies-and-tv-shows",
-    "href": "netflix-text-analysis.html#visualization-1-description-lengths-of-movies-and-tv-shows",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
-    "section": "Visualization 1: Description Lengths of Movies and TV Shows",
-    "text": "Visualization 1: Description Lengths of Movies and TV Shows\nThis visualization compares the number of words used in Netflix descriptions for movies and television shows.\n\n\nShow R Code\n# Compare description lengths by content type\nggplot(netflix_clean, aes(x = type, y = word_count, fill = type)) +\n  geom_boxplot(alpha = 0.8) +\n  labs(\n    title = \"Netflix Description Lengths by Content Type\",\n    subtitle = \"Comparing word counts for movies and TV shows\",\n    x = \"Content Type\",\n    y = \"Number of Words\",\n    fill = \"Content Type\"\n  ) +\n  theme_minimal() +\n  theme(\n    plot.title = element_text(face = \"bold\"),\n    legend.position = \"none\"\n  )\n\n\n\n\n\nDistribution of description lengths for movies and TV shows in the historical Netflix catalog.\n\n\n\n\n\n\nShow R Code\n# Calculate summary statistics by content type\nnetflix_clean |&gt;\n  group_by(type) |&gt;\n  summarize(\n    titles = n(),\n    mean_words = mean(word_count),\n    median_words = median(word_count),\n    .groups = \"drop\"\n  )\n\n\n# A tibble: 2 × 4\n  type    titles mean_words median_words\n  &lt;chr&gt;    &lt;int&gt;      &lt;dbl&gt;        &lt;dbl&gt;\n1 Movie     5377       24.2           24\n2 TV Show   2410       23.6           24\n\n\n\nInterpretation\nThe boxplots show that movies and TV shows have very similar description lengths, with both having a median of approximately 24 words. However, movie descriptions show greater variation and contain more unusually long descriptions than TV shows. These findings suggest that descriptions in the Netflix catalog generally follow a similar length across both content types, although some movies have considerably longer summaries."
-  },
-  {
-    "objectID": "netflix-text-analysis.html#visualization-2-common-themes-in-netflix-descriptions",
-    "href": "netflix-text-analysis.html#visualization-2-common-themes-in-netflix-descriptions",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
-    "section": "Visualization 2: Common Themes in Netflix Descriptions",
-    "text": "Visualization 2: Common Themes in Netflix Descriptions\nTo explore storytelling themes in Netflix descriptions, I examine three categories: love and relationships, crime and mystery, and family and friendship. I use regular expressions to identify keywords associated with each theme, including different word forms such as “love,” “loved,” and “loving.” This provides a more comprehensive comparison between movie and TV show descriptions.\n\n\nShow R Code\n# Identify storytelling themes using different word forms\nnetflix_themes &lt;- netflix_clean |&gt;\n  mutate(\n    love = str_detect(\n      description_clean,\n      \"\\\\b(lov(e[ds]?|ing|ers?)|romances?|romantic|marriage|married|dating)\\\\b\"\n    ),\n    crime = str_detect(\n      description_clean,\n      \"\\\\b(crimes?|criminals?|murder(s|ed|er|ers|ing)?|detectives?|myster(y|ies|ious))\\\\b\"\n    ),\n    family = str_detect(\n      description_clean,\n      \"\\\\b(famil(y|ies)|friends?|friendships?|parents?|siblings?)\\\\b\"\n    )\n  )\n\n# Calculate the percentage of descriptions mentioning each theme\ntheme_summary &lt;- netflix_themes |&gt;\n  group_by(type) |&gt;\n  summarize(\n    `Love and Relationships` = mean(love) * 100,\n    `Crime and Mystery` = mean(crime) * 100,\n    `Family and Friendship` = mean(family) * 100,\n    .groups = \"drop\"\n  ) |&gt;\n  pivot_longer(\n    cols = -type,\n    names_to = \"theme\",\n    values_to = \"percentage\"\n  )\n\n# Compare theme frequencies across movies and TV shows\nggplot(\n  theme_summary,\n  aes(x = theme, y = percentage, fill = type)\n) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Common Themes in Netflix Descriptions\",\n    subtitle = \"Percentage of descriptions mentioning each theme\",\n    x = \"Storytelling Theme\",\n    y = \"Descriptions Mentioning Theme (%)\",\n    fill = \"Content Type\"\n  ) +\n  theme_minimal() +\n  theme(\n    plot.title = element_text(face = \"bold\"),\n    axis.text.x = element_text(angle = 20, hjust = 1)\n  )\n\n\n\n\n\nPercentage of movie and TV show descriptions containing selected storytelling keywords.\n\n\n\n\n\n\nShow R Code\n# Display exact percentages for interpretation\ntheme_summary\n\n\n# A tibble: 6 × 3\n  type    theme                  percentage\n  &lt;chr&gt;   &lt;chr&gt;                       &lt;dbl&gt;\n1 Movie   Love and Relationships      11.3 \n2 Movie   Crime and Mystery            8.59\n3 Movie   Family and Friendship       15.8 \n4 TV Show Love and Relationships      11.9 \n5 TV Show Crime and Mystery           13.0 \n6 TV Show Family and Friendship       18.5 \n\n\n\nInterpretation\nFamily and friendship is the most frequently mentioned theme among the three categories examined, appearing in approximately 18.5% of TV show descriptions and 16% of movie descriptions. TV show descriptions contain keywords associated with all three themes more frequently than movie descriptions. The largest difference appears in crime and mystery, while love and relationships shows a relatively small difference between the two content types. However, these findings depend on the selected keywords and do not necessarily represent all the themes present in the actual content."
-  },
-  {
-    "objectID": "netflix-text-analysis.html#visualization-3-young-characters-in-netflix-descriptions",
-    "href": "netflix-text-analysis.html#visualization-3-young-characters-in-netflix-descriptions",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "objectID": "analysis2.html#introduction",
+    "href": "analysis2.html#introduction",
+    "title": "Penguin Flipper Lengths",
     "section": "",
-    "text": "This analysis examines how often Netflix descriptions use the word “young” before words such as woman, man, girl, and boy.\n\n\nShow R Code\nyoung_characters &lt;- netflix_clean |&gt;\n  mutate(\n    character_type = case_when(\n      str_detect(description_clean, \"\\\\byoung\\\\s+(?=woman\\\\b)\") ~ \"Young Woman\",\n      str_detect(description_clean, \"\\\\byoung\\\\s+(?=man\\\\b)\") ~ \"Young Man\",\n      str_detect(description_clean, \"\\\\byoung\\\\s+(?=girl\\\\b)\") ~ \"Young Girl\",\n      str_detect(description_clean, \"\\\\byoung\\\\s+(?=boy\\\\b)\") ~ \"Young Boy\",\n      TRUE ~ \"Other\"\n    )\n  ) |&gt;\n  filter(character_type != \"Other\") |&gt;\n  count(character_type) |&gt;\n  mutate(character_type = fct_reorder(character_type, n))\n\nggplot(young_characters, aes(x = character_type, y = n, fill = character_type)) +\n  geom_col(show.legend = FALSE) +\n  labs(\n    title = \"Young Characters in Netflix Descriptions\",\n    x = \"Character Description\",\n    y = \"Number of Netflix Titles\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\n\n\nThe bar chart shows how frequently Netflix descriptions use the word “young” before different character descriptions. “Young man” appears most frequently, followed closely by “young woman.” In comparison, “young boy” and “young girl” appear much less frequently. This suggests that Netflix descriptions are more likely to introduce young adult characters using these specific phrases than younger characters. However, these results only reflect the phrases included in the analysis and do not represent all characters appearing in Netflix content."
+    "text": "Penguins have different physical characteristics depending on their species. This analysis explores the flipper lengths of Adelie, Chinstrap, and Gentoo penguins using data collected in the Palmer Archipelago, Antarctica. My goal is to compare the distribution of flipper lengths across these three species and identify similarities and differences."
   },
   {
-    "objectID": "netflix-text-analysis.html#conclusion",
-    "href": "netflix-text-analysis.html#conclusion",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
+    "objectID": "analysis2.html#load-the-data",
+    "href": "analysis2.html#load-the-data",
+    "title": "Penguin Flipper Lengths",
+    "section": "Load the data",
+    "text": "Load the data\n\n\nCode\npenguins &lt;- readr::read_csv(\n  \"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-07-28/penguins.csv\"\n)"
+  },
+  {
+    "objectID": "analysis2.html#exploring-the-data",
+    "href": "analysis2.html#exploring-the-data",
+    "title": "Penguin Flipper Lengths",
+    "section": "Exploring the Data",
+    "text": "Exploring the Data\nBefore creating the visualization, I compare the number of observations and typical flipper length for each penguin species.\n\n\nCode\npenguins |&gt;\n  dplyr::filter(!is.na(flipper_length_mm)) |&gt;\n  dplyr::group_by(species) |&gt;\n  dplyr::summarise(\n    observations = dplyr::n(),\n    median_flipper_length = median(flipper_length_mm),\n    mean_flipper_length = mean(flipper_length_mm)\n  )\n\n\n# A tibble: 3 × 4\n  species   observations median_flipper_length mean_flipper_length\n  &lt;chr&gt;            &lt;int&gt;                 &lt;dbl&gt;               &lt;dbl&gt;\n1 Adelie             151                   190                190.\n2 Chinstrap           68                   196                196.\n3 Gentoo             123                   216                217."
+  },
+  {
+    "objectID": "analysis2.html#visualize-the-data",
+    "href": "analysis2.html#visualize-the-data",
+    "title": "Penguin Flipper Lengths",
+    "section": "Visualize the data",
+    "text": "Visualize the data\nThis boxplot compares the flipper lengths of Adelie, Chinstrap, and Gentoo penguins."
+  },
+  {
+    "objectID": "analysis2.html#visualizing-flipper-lengths",
+    "href": "analysis2.html#visualizing-flipper-lengths",
+    "title": "Penguin Flipper Lengths",
+    "section": "Visualizing Flipper Lengths",
+    "text": "Visualizing Flipper Lengths\nThe following boxplot compares the distribution of flipper lengths across the three penguin species.\n\n\nCode\n# Remove observations with missing flipper lengths\npenguins_clean &lt;- penguins |&gt;\n  dplyr::filter(!is.na(flipper_length_mm))\n\n# Compare flipper lengths across species\nggplot2::ggplot(\n  penguins_clean,\n  ggplot2::aes(\n    x = species,\n    y = flipper_length_mm,\n    fill = species\n  )\n) +\n  ggplot2::geom_boxplot(alpha = 0.8) +\n  ggplot2::labs(\n    title = \"Flipper Length by Penguin Species\",\n    x = \"Penguin Species\",\n    y = \"Flipper Length (mm)\"\n  ) +\n  ggplot2::theme_minimal() +\n  ggplot2::theme(legend.position = \"none\")\n\n\n\n\n\nDistribution of flipper lengths across three penguin species."
+  },
+  {
+    "objectID": "analysis2.html#findings",
+    "href": "analysis2.html#findings",
+    "title": "Penguin Flipper Lengths",
+    "section": "Findings",
+    "text": "Findings\nThe visualization shows noticeable differences in flipper length across the three penguin species. Gentoo penguins generally have the longest flippers, followed by Chinstrap and Adelie penguins. Although some measurements overlap, Gentoo penguins have a higher typical flipper length. These results demonstrate differences in physical characteristics among the penguin species in the dataset."
+  },
+  {
+    "objectID": "analysis2.html#data-sources",
+    "href": "analysis2.html#data-sources",
+    "title": "Penguin Flipper Lengths",
+    "section": "Data Sources",
+    "text": "Data Sources\n\nR for Data Science Community. (2020, July 28). Palmer Penguins — TidyTuesday.\nHorst, A. M., Hill, A. P., & Gorman, K. B. (2020). palmerpenguins: Palmer Archipelago (Antarctica) penguin data. https://doi.org/10.5281/zenodo.3960218\nGorman, K. B., Williams, T. D., & Fraser, W. R. (2014). Ecological sexual dimorphism and environmental variability within a community of Antarctic penguins (genus Pygoscelis). https://doi.org/10.1371/journal.pone.0090081"
+  },
+  {
+    "objectID": "birthday-paradox.html",
+    "href": "birthday-paradox.html",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "",
+    "text": "Have you ever wondered how likely it is that two people in the same classroom share a birthday? Even though there are 365 possible birthdays, the chance of a match can be surprisingly high. In this project, I will use a simulation in R to estimate the probability that at least two people in a group share the same birthday. I will compare different group sizes to see how the probability changes, assuming that birthdays are equally likely on all 365 days of the year.\n\n\nCode\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "birthday-paradox.html#introduction",
+    "href": "birthday-paradox.html#introduction",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "",
+    "text": "Have you ever wondered how likely it is that two people in the same classroom share a birthday? Even though there are 365 possible birthdays, the chance of a match can be surprisingly high. In this project, I will use a simulation in R to estimate the probability that at least two people in a group share the same birthday. I will compare different group sizes to see how the probability changes, assuming that birthdays are equally likely on all 365 days of the year.\n\n\nCode\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "birthday-paradox.html#creating-the-simulation",
+    "href": "birthday-paradox.html#creating-the-simulation",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Creating the Simulation",
+    "text": "Creating the Simulation\nI created a function that randomly assigns birthdays to a group of people. Each birthday is represented by a number from 1 to 365, assuming every day is equally likely. The function checks if at least two people share the same birthday. It returns 1 if there is a match and 0 if there is no match.\n\n\nCode\nbirthday_sim &lt;- function(n_people) {\n  birthdays &lt;- sample(1:365, size = n_people, replace = TRUE)\n\n  if (any(duplicated(birthdays))) {\n    return(1)\n  } else {\n    return(0)\n  }\n}"
+  },
+  {
+    "objectID": "birthday-paradox.html#running-the-simulation",
+    "href": "birthday-paradox.html#running-the-simulation",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Running the Simulation",
+    "text": "Running the Simulation\nI used map_int() because my function returns either 1 or 0, depending on whether a birthday match occurs. This allows me to repeat the simulation 1,000 times and store the results as integers. I then used mean() to calculate the proportion of simulations that had a match. I used map_dbl() to repeat this process for different group sizes and store the estimated probabilities.\n\n\nCode\nset.seed(123)\n\ngroup_sizes &lt;- seq(5, 60, by = 5)\n\nresults &lt;- tibble(\n  group_size = group_sizes,\n  probability = map_dbl(group_sizes, function(n) {\n    simulations &lt;- map_int(1:1000, function(x) {\n      birthday_sim(n)\n    })\n    mean(simulations)\n  })\n)\n\nresults\n\n\n# A tibble: 12 × 2\n   group_size probability\n        &lt;dbl&gt;       &lt;dbl&gt;\n 1          5       0.033\n 2         10       0.123\n 3         15       0.225\n 4         20       0.411\n 5         25       0.573\n 6         30       0.682\n 7         35       0.819\n 8         40       0.891\n 9         45       0.946\n10         50       0.971\n11         55       0.988\n12         60       0.991"
+  },
+  {
+    "objectID": "birthday-paradox.html#results",
+    "href": "birthday-paradox.html#results",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Results",
+    "text": "Results\nThe table shows the estimated probability of at least two people sharing a birthday for different group sizes. For a group of 5 people, the probability was only 3.3%, but it increased to 57.3% for a group of 25 people. For a group of 60 people, the probability reached 99.1%. These results show that the chance of a shared birthday increases quickly as the group gets larger."
+  },
+  {
+    "objectID": "birthday-paradox.html#visualizing-the-results",
+    "href": "birthday-paradox.html#visualizing-the-results",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Visualizing the Results",
+    "text": "Visualizing the Results\n\n\nCode\nggplot(results, aes(x = group_size, y = probability)) +\n  geom_line(color = \"steelblue\", linewidth = 1) +\n  geom_point(color = \"steelblue\", size = 2.5) +\n  labs(\n    title = \"Probability of Sharing a Birthday\",\n    subtitle = \"Based on 1,000 simulations per group size\",\n    x = \"Number of People in the Group\",\n    y = \"Estimated Probability of a Match\"\n  ) +\n  scale_y_continuous(\n    labels = scales::percent,\n    limits = c(0, 1)\n  ) +\n  theme_minimal()"
+  },
+  {
+    "objectID": "birthday-paradox.html#discussion",
+    "href": "birthday-paradox.html#discussion",
+    "title": "The Birthday Paradox: A Simulation Study",
+    "section": "Discussion",
+    "text": "Discussion\nThe graph shows that the probability of sharing a birthday increases as the number of people in a group gets larger. For small groups, the probability is relatively low, but it increases quickly as more people are added. For example, my simulation found that a group of 25 people had a 57.3% chance of having at least one shared birthday. This is surprising because there are 365 possible birthdays, but a group of only 25 people already has a greater than 50% chance of a match. One reason is that we are checking whether any two people share a birthday, rather than whether someone shares one specific person’s birthday. As the group gets larger, there are more possible pairs of people who could share a birthday.\nThese results are based on simulated groups in which birthdays are independently and equally likely across 365 days."
+  },
+  {
+    "objectID": "birthday-paradox.html#conclusion",
+    "href": "birthday-paradox.html#conclusion",
+    "title": "The Birthday Paradox: A Simulation Study",
     "section": "Conclusion",
-    "text": "Conclusion\nThis analysis examined how language is used in movie and TV show descriptions available in the Netflix catalog. The first visualization showed that both content types generally have similar description lengths, although movies contain more unusually long descriptions.\nThe second visualization revealed that family and friendship was the most frequently mentioned of the three storytelling themes examined. Expanding the regular expressions to include different word forms allowed for a broader analysis of these themes.\nThe third visualization demonstrated how a positive lookbehind can be used to discover patterns in text without selecting specific words beforehand. Words such as “man” and “woman” appeared most frequently after “young,” while several additional character descriptions were also identified.\nOverall, this analysis demonstrates the usefulness of string functions, regular expressions, and data visualization for exploring text data. However, keyword matching cannot fully capture the context or meaning of a description, and the dataset represents a historical snapshot rather than the current Netflix catalog."
+    "text": "Conclusion\nIn this project, I used a simulation to study the birthday paradox. I created a function that randomly assigned birthdays and checked whether at least two people shared the same birthday. By repeating the simulation 1,000 times for different group sizes, I found that the probability of a match increases quickly as the group gets larger. These results show that shared birthdays are more common than we might expect, assuming birthdays are equally likely across 365 days."
   },
   {
-    "objectID": "netflix-text-analysis.html#data-sources-and-references",
-    "href": "netflix-text-analysis.html#data-sources-and-references",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
-    "section": "Data Sources and References",
-    "text": "Data Sources and References\nTidyTuesday Dataset\nR for Data Science. (2021, April 20). Netflix titles. TidyTuesday GitHub repository.\nhttps://github.com/rfordatascience/tidytuesday/tree/main/data/2021/2021-04-20\nOriginal Data Source\nFlixable. (n.d.). Netflix catalog data. https://flixable.com/\nThe Netflix Titles dataset was made available through the TidyTuesday project and was originally collected from Flixable, a third-party Netflix search engine. The dataset represents a historical snapshot of Netflix titles rather than Netflix’s current catalog."
-  },
-  {
-    "objectID": "data-ethics.html",
-    "href": "data-ethics.html",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "objectID": "traffic-stops.html",
+    "href": "traffic-stops.html",
+    "title": "Racial Disparities in Traffic Stops",
     "section": "",
-    "text": "Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?"
+    "text": "Code\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic &lt;- DBI::dbConnect(\n  RMariaDB::MariaDB(),\n  dbname = \"traffic\",\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n)"
   },
   {
-    "objectID": "data-ethics.html#introduction",
-    "href": "data-ethics.html#introduction",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "",
-    "text": "Artificial intelligence has become an increasingly important tool for companies looking to improve efficiency and reduce human labor. However, using artificial intelligence in decision-making can create ethical problems, especially when the data used to train an algorithm contains existing biases. In 2014, Amazon began developing a machine learning tool to automate its hiring process by analyzing resumes and ranking job applicants on a scale of one to five stars. According to Dastin (2018), Amazon discovered in 2015 that its algorithm favored male applicants over female applicants for technical positions. The company eventually abandoned the project. This raises an important ethical question: How can companies use data science to improve efficiency without reinforcing existing inequalities in society?"
+    "objectID": "traffic-stops.html#introduction",
+    "href": "traffic-stops.html#introduction",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Introduction",
+    "text": "Introduction\nTraffic stops are a common interaction between police officers and the public. In this project, I will explore how search and arrest rates differ across racial groups in Oakland, San Francisco, and San Diego. Using data from the Stanford Open Policing Project, I will use SQL to analyze traffic stop records. The goal of this project is to identify similarities and differences in policing outcomes across cities and racial groups."
   },
   {
-    "objectID": "data-ethics.html#representation-in-training-data",
-    "href": "data-ethics.html#representation-in-training-data",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "Representation in Training Data",
-    "text": "Representation in Training Data\nOne major ethical issue in Amazon’s hiring algorithm was whether the training data adequately represented the population of potential job candidates. According to Dastin (2018), Amazon trained its algorithm using resumes submitted over a ten-year period, the majority of which came from men. Although these data reflected the historical demographics of the technology industry, they did not necessarily represent the qualifications of all potential applicants. As a result, the algorithm learned patterns that favored male candidates. This shows that having a large amount of data does not necessarily mean that the data are representative or fair. Amazon could have evaluated the demographic distribution of its training data before developing the algorithm and considered alternative methods to reduce the effects of historical inequality."
+    "objectID": "traffic-stops.html#data-source",
+    "href": "traffic-stops.html#data-source",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Data Source",
+    "text": "Data Source\nThe data used in this project come from the Stanford Open Policing Project, which collects and standardizes police stop records across the United States. This analysis focuses on Oakland, San Francisco, and San Diego between January 1, 2014, and June 30, 2016. I selected this time period because all three cities have data available during these dates. I also filtered the data to include only vehicular stops.\nI used SQL to combine the three datasets and group traffic stops by city and racial group. Search and arrest rates were calculated by taking the average of the corresponding binary variables and multiplying by 100 to obtain percentages. Missing values were excluded from each rate calculation. The analysis focuses on four racial groups: Asian/Pacific Islander, Black, Hispanic, and White.\n\n\nCode\nSELECT city,\n       subject_race,\n       COUNT(*) AS total_stops,\n       ROUND(100 * AVG(search_conducted), 2) AS search_rate,\n       ROUND(100 * AVG(arrest_made), 2) AS arrest_rate\nFROM (\n    SELECT 'Oakland' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_oakland_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Francisco' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_san_francisco_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Diego' AS city,\n           date, subject_race, type,\n           search_conducted, arrest_made\n    FROM ca_san_diego_2020_04_01\n) AS combined_stops\nWHERE type = 'vehicular'\n  AND date BETWEEN '2014-01-01' AND '2016-06-30'\n  AND subject_race IN ('asian/pacific islander',\n                       'black', 'white', 'hispanic')\nGROUP BY city, subject_race\nORDER BY city, subject_race;\n\n\n\n\nCode\nprint(traffic_summary)\n\n\n            city           subject_race total_stops search_rate arrest_rate\n1        Oakland asian/pacific islander        4266        6.05        2.09\n2        Oakland                  black       32332       25.08        6.20\n3        Oakland               hispanic       11968       15.74        4.70\n4        Oakland                  white        8061        5.69        2.13\n5      San Diego asian/pacific islander       26697        2.85        1.06\n6      San Diego                  black       34054        9.14        1.99\n7      San Diego               hispanic       93042        5.63        1.61\n8      San Diego                  white      131255        2.77        1.23\n9  San Francisco asian/pacific islander       39745        1.24        0.39\n10 San Francisco                  black       36182       15.14        2.29\n11 San Francisco               hispanic       30345        6.07        1.43\n12 San Francisco                  white       77716        2.03        0.68"
   },
   {
-    "objectID": "data-ethics.html#gender-as-an-indirect-variable",
-    "href": "data-ethics.html#gender-as-an-indirect-variable",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "Gender as an Indirect Variable",
-    "text": "Gender as an Indirect Variable\nAnother ethical concern is whether gender should influence an algorithm’s hiring decisions, either directly or indirectly. Goodman (2018) explains that Amazon’s algorithm disadvantaged applicants who attended certain women’s colleges or included references to women’s organizations in their resumes. These characteristics acted as indirect indicators of gender rather than meaningful measures of professional qualifications. Even if gender is not explicitly included as a variable, other variables can serve as proxies for gender. For example, participation in a women’s organization does not make someone less qualified for a technical position. This demonstrates that removing sensitive demographic variables from a dataset is not enough to guarantee fairness because an algorithm can still identify patterns associated with those characteristics."
+    "objectID": "traffic-stops.html#search-rates-across-cities",
+    "href": "traffic-stops.html#search-rates-across-cities",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Search Rates Across Cities",
+    "text": "Search Rates Across Cities\nI first examine whether search rates differ across racial groups and cities. Comparing these rates helps identify disparities in how frequently drivers are searched after being stopped by police.\n\n\nCode\nlibrary(ggplot2)\n\n# Compare search rates by racial group and city\nggplot(traffic_summary,\n       aes(x = subject_race,\n           y = search_rate,\n           fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and City\",\n    subtitle = \"January 2014 - June 2016\",\n    x = \"Racial Group\",\n    y = \"Search Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nPercentage of recorded vehicular stops involving a search by racial group and city, January 2014 through June 2016.\n\n\n\n\nThe graph shows that search rates differ across racial groups and cities. In Oakland, Black drivers had a search rate of 25.08%, compared to 5.69% for White drivers. A similar difference can be seen in San Diego, where Black drivers had a search rate of 9.14%, compared to 2.77% for White drivers. In San Francisco, Black drivers had a search rate of 15.14%, compared to 1.24% for Asian/Pacific Islander drivers. Oakland also had higher search rates than San Diego across all four racial groups. These results suggest that both race and location are associated with differences in search rates."
   },
   {
-    "objectID": "data-ethics.html#recognizing-and-mitigating-bias",
-    "href": "data-ethics.html#recognizing-and-mitigating-bias",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "Recognizing and Mitigating Bias",
-    "text": "Recognizing and Mitigating Bias\nThe seventh principle of the Data Values and Principles manifesto emphasizes the importance of recognizing and mitigating bias in data and in ourselves. Amazon took a positive step by attempting to correct the discriminatory behavior of its algorithm. However, removing individual problematic terms could not guarantee that the algorithm would stop identifying other gender-related patterns (Dastin, 2018). In my opinion, companies should regularly evaluate their algorithms by comparing outcomes across demographic groups rather than assuming that technological improvements automatically eliminate discrimination. Amazon’s decision to abandon the project was responsible, but identifying these problems earlier could have prevented the development of an unreliable system. This example demonstrates that addressing bias should be a continuous process rather than something companies only consider after problems arise."
+    "objectID": "traffic-stops.html#arrest-rates-across-cities",
+    "href": "traffic-stops.html#arrest-rates-across-cities",
+    "title": "Racial Disparities in Traffic Stops",
+    "section": "Arrest Rates Across Cities",
+    "text": "Arrest Rates Across Cities\nAfter examining search rates, I turn to arrest rates to investigate whether similar disparities appear in another policing outcome. This comparison helps determine whether differences across racial groups and cities extend beyond searches.\n\n\nCode\n# Compare arrest rates by racial group and city\nggplot(traffic_summary,\n       aes(x = subject_race,\n           y = arrest_rate,\n           fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Arrest Rates by Race and City\",\n    subtitle = \"January 2014 - June 2016\",\n    x = \"Racial Group\",\n    y = \"Arrest Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nPercentage of recorded vehicular stops involving an arrest by racial group and city, January 2014 through June 2016.\n\n\n\n\nSimilar patterns can be seen in arrest rates. In Oakland, Black drivers had an arrest rate of 6.20%, while White drivers had an arrest rate of 2.13%. Hispanic drivers also had a relatively high arrest rate of 4.70%. In San Francisco and San Diego, Black drivers had lower arrest rates of 2.29% and 1.99%, respectively, compared to Oakland. These results show that differences in policing outcomes can be observed across both racial groups and cities."
   },
   {
-    "objectID": "data-ethics.html#transparency-and-accountability",
-    "href": "data-ethics.html#transparency-and-accountability",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "Transparency and Accountability",
-    "text": "Transparency and Accountability\nTransparency and accountability are also important ethical concerns when artificial intelligence is used in hiring. Goodman (2018) argues that automated hiring tools can reproduce human prejudice rather than eliminate it. When applicants are evaluated by an algorithm, they may have difficulty understanding why they received a lower ranking or whether discrimination influenced the outcome. This creates an imbalance of power between employers and job applicants. Companies control the algorithms, while applicants have limited ability to question their decisions. Although the articles do not establish how many applicants were actually harmed by Amazon’s experimental tool, they demonstrate the potential risks of relying on automated recommendations. Companies should provide meaningful explanations of their evaluation processes and establish opportunities for human review when applicants believe they have been treated unfairly."
-  },
-  {
-    "objectID": "data-ethics.html#conclusion",
-    "href": "data-ethics.html#conclusion",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
+    "objectID": "traffic-stops.html#conclusion",
+    "href": "traffic-stops.html#conclusion",
+    "title": "Racial Disparities in Traffic Stops",
     "section": "Conclusion",
-    "text": "Conclusion\nAmazon’s hiring algorithm demonstrates how data science can reinforce existing inequalities when efficiency is prioritized without sufficient attention to ethics. Amazon stood to benefit from automation through reduced hiring costs and a more efficient recruitment process. However, qualified female applicants risked being disadvantaged because the algorithm reproduced historical patterns of male dominance in the technology industry. The ethical dilemma was therefore connected to both economic interests and institutional power. Employers have the authority to determine how applicants are evaluated, while applicants have relatively little influence over these systems. Although artificial intelligence has the potential to improve hiring, companies must ensure that efficiency does not come at the expense of fairness. In conclusion, data scientists and companies should be responsible not only for the accuracy of their algorithms but also for their broader consequences on individuals and society."
-  },
-  {
-    "objectID": "data-ethics.html#references",
-    "href": "data-ethics.html#references",
-    "title": "When Artificial Intelligence Reinforces Gender Bias",
-    "section": "References",
-    "text": "References\nDastin, J. (2018, October 10). Amazon scraps secret AI recruiting tool that showed bias against women. Reuters. Article\nGoodman, R. (2018, October 12). Why Amazon’s automated hiring tool discriminated against women. American Civil Liberties Union. Article\nData Practices. (n.d.). Data Values and Principles Manifesto. Website"
-  },
-  {
-    "objectID": "golf-simulation.html",
-    "href": "golf-simulation.html",
-    "title": "Does Consistency Matter in Golf?",
-    "section": "",
-    "text": "As someone who enjoys playing golf, I am interested in understanding how consistency affects a golfer’s chances of winning a tournament. Although having a lower average score is important, golfers can also vary in how consistently they perform across rounds. In this project, I will use simulations to investigate how average scores, scoring variability, and the number of rounds affect the probability of winning a golf tournament. My goal is to better understand the importance of consistency compared to overall scoring ability.\n\n\nCode\nlibrary(tidyverse)\nset.seed(123)"
-  },
-  {
-    "objectID": "golf-simulation.html#introduction",
-    "href": "golf-simulation.html#introduction",
-    "title": "Does Consistency Matter in Golf?",
-    "section": "",
-    "text": "As someone who enjoys playing golf, I am interested in understanding how consistency affects a golfer’s chances of winning a tournament. Although having a lower average score is important, golfers can also vary in how consistently they perform across rounds. In this project, I will use simulations to investigate how average scores, scoring variability, and the number of rounds affect the probability of winning a golf tournament. My goal is to better understand the importance of consistency compared to overall scoring ability.\n\n\nCode\nlibrary(tidyverse)\nset.seed(123)"
-  },
-  {
-    "objectID": "golf-simulation.html#simulation-design",
-    "href": "golf-simulation.html#simulation-design",
-    "title": "Does Consistency Matter in Golf?",
-    "section": "Simulation Design",
-    "text": "Simulation Design\nFor this simulation, I will compare two hypothetical golfers with different scoring abilities and levels of consistency. Golfer A averages 78 strokes per round with a standard deviation of 3, while Golfer B averages 80 strokes with a standard deviation of 6. A smaller standard deviation represents a more consistent golfer. Since lower scores are better in golf, the golfer with the lowest total score wins the tournament. This simulation assumes that scores follow a normal distribution and that each round is independent. The scores are simulated rather than collected from actual golfers.\n\n\nCode\n# Generate hypothetical scores for both golfers\ngolf_scores &lt;- tibble(\n  golfer = rep(c(\"Golfer A\", \"Golfer B\"), each = 1000),\n  score = c(\n    rnorm(1000, mean = 78, sd = 3),\n    rnorm(1000, mean = 80, sd = 6)\n  )\n)\n\n# Compare scoring distributions\nggplot(golf_scores, aes(x = score, fill = golfer)) +\n  geom_density(alpha = 0.4) +\n  labs(\n    title = \"Comparing Golf Scoring Distributions\",\n    x = \"Strokes per Round\",\n    y = \"Density\",\n    fill = \"Golfer\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nSimulated scoring distributions for two hypothetical golfers.\n\n\n\n\nThe graph shows that Golfer A has a narrower scoring distribution centered around 78 strokes, while Golfer B has a wider distribution centered around 80 strokes. Golfer A is more consistent, but Golfer B has a greater chance of producing unusually high or low scores. The overlapping distributions demonstrate that Golfer B can still outperform Golfer A in individual rounds."
-  },
-  {
-    "objectID": "golf-simulation.html#tournament-simulation",
-    "href": "golf-simulation.html#tournament-simulation",
-    "title": "Does Consistency Matter in Golf?",
-    "section": "Tournament Simulation",
-    "text": "Tournament Simulation\nTo investigate how consistency affects tournament outcomes, I will create a function that simulates a tournament between two golfers. The function generates scores for each golfer across a specified number of rounds and compares their total scores. The golfer with the lower total score wins, while equal scores result in a tie.\n\n\nCode\nsimulate_tournament &lt;- function(rounds, mean_a, sd_a,\n                                mean_b, sd_b) {\n\n  # Simulate total scores for Golfer A\n  score_a &lt;- sum(round(rnorm(rounds, mean_a, sd_a)))\n\n  # Simulate total scores for Golfer B\n  score_b &lt;- sum(round(rnorm(rounds, mean_b, sd_b)))\n\n  # Return the tournament outcome\n  if (score_a &lt; score_b) {\n    return(1)\n  } else if (score_a == score_b) {\n    return(0.5)\n  } else {\n    return(0)\n  }\n}\n\n\n\n\nCode\nsimulate_tournament(\n  rounds = 4,\n  mean_a = 78,\n  sd_a = 3,\n  mean_b = 80,\n  sd_b = 6\n)\n\n\n[1] 0\n\n\nThe function returns 1 if Golfer A wins, 0 if Golfer B wins, and 0.5 if the tournament ends in a tie. The rnorm() function generates random scores, round() converts them into whole numbers, and sum() calculates each golfer’s total score. This function allows me to repeat the same simulation with different parameters."
-  },
-  {
-    "objectID": "golf-simulation.html#repeated-tournament-simulations",
-    "href": "golf-simulation.html#repeated-tournament-simulations",
-    "title": "Does Consistency Matter in Golf?",
-    "section": "Repeated Tournament Simulations",
-    "text": "Repeated Tournament Simulations\nA single tournament is not enough to determine which golfer is more likely to win. To obtain a more reliable estimate, I will repeat the tournament simulation 10,000 times using map_dbl(). Each simulation returns a numerical outcome, allowing me to calculate the winning rates for both golfers.\n\n\nCode\n# Repeat the tournament 10,000 times\ntournament_results &lt;- map_dbl(1:10000, function(i) {\n  simulate_tournament(\n    rounds = 4,\n    mean_a = 78,\n    sd_a = 3,\n    mean_b = 80,\n    sd_b = 6\n  )\n})\n\n# Summarize tournament outcomes\ntournament_summary &lt;- tibble(\n  outcome = c(\"Golfer A Wins\", \"Golfer B Wins\", \"Tie\"),\n  probability = c(\n    mean(tournament_results == 1),\n    mean(tournament_results == 0),\n    mean(tournament_results == 0.5)\n  )\n)\n\ntournament_summary\n\n\n# A tibble: 3 × 2\n  outcome       probability\n  &lt;chr&gt;               &lt;dbl&gt;\n1 Golfer A Wins       0.716\n2 Golfer B Wins       0.258\n3 Tie                 0.026\n\n\n\n\nCode\nggplot(tournament_summary,\n       aes(x = outcome, y = probability, fill = outcome)) +\n  geom_col() +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(\n    title = \"Who Is More Likely to Win?\",\n    subtitle = \"10,000 simulated four-round tournaments\",\n    x = \"Tournament Outcome\",\n    y = \"Estimated Probability\"\n  ) +\n  guides(fill = \"none\") +\n  theme_minimal()\n\n\n\n\n\nTournament outcome probabilities based on 10,000 simulations.\n\n\n\n\nThe results show that Golfer A wins approximately 71.9% of the simulated tournaments, while Golfer B wins approximately 25.7%. About 2.4% of tournaments end in a tie. Although Golfer A is more likely to win, Golfer B still has a reasonable chance of winning. Since both average score and consistency differ between the golfers, further analysis is necessary to isolate the effect of scoring variability."
-  },
-  {
-    "objectID": "golf-simulation.html#sensitivity-analysis",
-    "href": "golf-simulation.html#sensitivity-analysis",
-    "title": "Does Consistency Matter in Golf?",
-    "section": "Sensitivity Analysis",
-    "text": "Sensitivity Analysis\nTo better understand the effect of consistency, I will change Golfer B’s standard deviation while keeping both golfers’ average scores fixed. I will also compare tournaments consisting of one, two, and four rounds. This allows me to investigate whether scoring variability and tournament length influence Golfer B’s chances of winning against a golfer with a better average score. I used expand_grid() to create 30 combinations of scoring variability and tournament length. I then used map2_dbl() to evaluate both parameters simultaneously and map_dbl() to repeat each scenario 5,000 times. In total, this produced 150,000 simulated tournaments for the sensitivity analysis. The proportion of outcomes equal to zero represents Golfer B’s estimated winning probability.\n\n\nCode\n# Create combinations of variability and tournament length\nscenarios &lt;- expand_grid(\n  variability = 1:10,\n  rounds = c(1, 2, 4)\n)\n\nscenarios\n\n\n# A tibble: 30 × 2\n   variability rounds\n         &lt;int&gt;  &lt;dbl&gt;\n 1           1      1\n 2           1      2\n 3           1      4\n 4           2      1\n 5           2      2\n 6           2      4\n 7           3      1\n 8           3      2\n 9           3      4\n10           4      1\n# ℹ 20 more rows\n\n\n\n\nCode\n# Estimate Golfer B's winning probability for each scenario\nsensitivity_results &lt;- scenarios |&gt;\n  mutate(\n    win_probability = map2_dbl(\n      variability, rounds,\n      function(v, r) {\n\n        results &lt;- map_dbl(1:5000, function(i) {\n          simulate_tournament(\n            rounds = r,\n            mean_a = 78,\n            sd_a = 3,\n            mean_b = 80,\n            sd_b = v\n          )\n        })\n\n        mean(results == 0)\n      }\n    )\n  )\n\nsensitivity_results\n\n\n# A tibble: 30 × 3\n   variability rounds win_probability\n         &lt;int&gt;  &lt;dbl&gt;           &lt;dbl&gt;\n 1           1      1           0.213\n 2           1      2           0.148\n 3           1      4           0.095\n 4           2      1           0.249\n 5           2      2           0.198\n 6           2      4           0.120\n 7           3      1           0.285\n 8           3      2           0.225\n 9           3      4           0.155\n10           4      1           0.313\n# ℹ 20 more rows\n\n\n\n\nCode\nggplot(sensitivity_results,\n       aes(x = variability,\n           y = win_probability,\n           color = factor(rounds))) +\n  geom_line(linewidth = 1) +\n  geom_point(size = 2) +\n  scale_x_continuous(breaks = 1:10) +\n  scale_y_continuous(labels = scales::label_percent()) +\n  labs(\n    title = \"How Does Consistency Affect Winning?\",\n    subtitle = \"5,000 simulated tournaments per scenario\",\n    x = \"Golfer B's Standard Deviation\",\n    y = \"Golfer B's Winning Probability\",\n    color = \"Number of Rounds\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nEffect of scoring variability and tournament length on Golfer B’s winning probability.\n\n\n\n\n\nInterpretation\nThe graph shows that Golfer B’s probability of winning generally increases as their scoring variability increases. In a one-round tournament, Golfer B’s winning probability increases from approximately 21% to 40% as the standard deviation increases from 1 to 10. In a four-round tournament, the probability increases from approximately 9% to 34%. These results suggest that greater variability can benefit a golfer with a worse average score by increasing the chance of an exceptionally good performance. However, longer tournaments tend to favor the golfer with the better average score because individual fluctuations become less influential over multiple rounds."
-  },
-  {
-    "objectID": "golf-simulation.html#limitations",
-    "href": "golf-simulation.html#limitations",
-    "title": "Does Consistency Matter in Golf?",
-    "section": "Limitations",
-    "text": "Limitations\nThis simulation uses hypothetical golfers rather than actual golf performance data. It assumes that scores follow a normal distribution and that each round is independent. However, real golf performance can be influenced by weather, course difficulty, fatigue, and psychological pressure. Therefore, these results illustrate the behavior of the simulation model rather than predict the outcomes of actual golf tournaments."
-  },
-  {
-    "objectID": "golf-simulation.html#conclusion",
-    "href": "golf-simulation.html#conclusion",
-    "title": "Does Consistency Matter in Golf?",
-    "section": "Conclusion",
-    "text": "Conclusion\nIn this project, I used simulations to investigate how scoring consistency and tournament length affect a golfer’s probability of winning. I found that greater scoring variability can improve the chances of winning for a golfer with a worse average score under the assumptions of my model. However, longer tournaments generally favor the golfer with better average scoring ability. Through this project, I learned how to use custom functions and mapping functions to repeat simulations and investigate how changing model parameters influences outcomes."
-  },
-  {
-    "objectID": "netflix-text-analysis.html#introduction",
-    "href": "netflix-text-analysis.html#introduction",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
-    "section": "",
-    "text": "Netflix offers many different kinds of movies and Tv shows, each accompanied by a short description that introduces viewers to its content. These descriptions provide an opportunity to examine how language is used to communicate storytelling themes, introduce characters, and summarize different types of entertainment.\nThis analysis explores three main questions:\n\nHow do description lengths differ between movies and TV shows?\nHow frequently do selected storytelling themes appear in these descriptions?\nWhich words most commonly appear immediately after the word “young”?\n\nUsing string functions, regular expressions, and data visualizations in R, I examine patterns in the descriptions available in the Netflix catalog. Although the dataset does not identify who wrote each description, it allows us to investigate the language presented to viewers."
-  },
-  {
-    "objectID": "netflix-text-analysis.html#visualization-3-words-following-young",
-    "href": "netflix-text-analysis.html#visualization-3-words-following-young",
-    "title": "Beyond the Screen: A Text Analysis of Netflix Descriptions",
-    "section": "Visualization 3: Words Following “Young”",
-    "text": "Visualization 3: Words Following “Young”\nThis analysis explores which words most frequently appear immediately after the word “young” in Netflix descriptions. Rather than searching for predetermined character descriptions, I use a positive lookbehind to extract the following words directly from the text. This allows me to discover patterns without limiting the analysis to specific character categories.\n\n\nShow R Code\n# Extract words immediately following \"young\"\nyoung_words &lt;- netflix_clean |&gt;\n  mutate(\n    following_word = str_extract_all(\n      description_clean,\n      \"(?&lt;=\\\\byoung )[[:alpha:]]+\"\n    )\n  ) |&gt;\n  unnest_longer(following_word) |&gt;\n  count(following_word, sort = TRUE) |&gt;\n  slice_head(n = 10) |&gt;\n  mutate(following_word = fct_reorder(following_word, n))\n\n# Visualize the ten most frequent words\nggplot(young_words, aes(x = following_word, y = n)) +\n  geom_col(fill = \"steelblue\") +\n  coord_flip() +\n  labs(\n    title = \"Most Common Words Following 'Young'\",\n    subtitle = \"Top ten words in Netflix descriptions\",\n    x = \"Word Following Young\",\n    y = \"Number of Occurrences\"\n  ) +\n  theme_minimal()\n\n\n\n\n\nThe ten most frequently occurring words immediately following young in Netflix descriptions.\n\n\n\n\n\n\nShow R Code\n# Display the frequency of each extracted word\nyoung_words\n\n\n# A tibble: 10 × 2\n   following_word     n\n   &lt;fct&gt;          &lt;int&gt;\n 1 man              103\n 2 woman             98\n 3 boy               28\n 4 girl              25\n 5 couple            16\n 6 men               15\n 7 women             15\n 8 son               13\n 9 daughter           6\n10 lovers             5\n\n\n\nInterpretation\nThe bar chart shows that “man” and “woman” are the most frequently occurring words immediately following “young,” with approximately 100 occurrences each. These are followed by “boy” and “girl,” which appear considerably less frequently. The analysis also reveals additional words such as “couple,” “women,” “men,” “son,” and “daughter.” Unlike searching for predetermined phrases, using a positive lookbehind allows the data to reveal unexpected patterns. However, these frequencies represent word occurrences rather than the number of unique titles or characters."
+    "text": "Conclusion\nOverall, this project shows that search and arrest rates differ across racial groups and cities. Black and Hispanic drivers experienced higher search and arrest rates than White drivers in Oakland and San Diego. These findings raise important questions about racial disparities in policing. However, the data alone cannot determine whether racial bias directly caused these differences. Further research could consider other factors, such as the reasons for traffic stops and differences in policing practices across cities. These results describe outcomes among recorded traffic stops rather than the likelihood of being stopped in the general population. Differences in missing data, reporting practices, and the circumstances of traffic stops may also affect comparisons across cities."
   },
   {
     "objectID": "traffic-stops.html#data-sources-and-references",
@@ -453,5 +439,47 @@
     "title": "Racial Disparities in Traffic Stops",
     "section": "Data Sources and References",
     "text": "Data Sources and References\nDatasets\nStanford Open Policing Project. (2020). Standardized police stop records for Oakland, San Francisco, and San Diego, California.\nhttps://openpolicing.stanford.edu/data/\nThe original records were collected from local law enforcement agencies and standardized by the Stanford Open Policing Project. This analysis accesses the April 1, 2020 release through a MariaDB database using the following tables:\n\nca_oakland_2020_04_01\nca_san_francisco_2020_04_01\nca_san_diego_2020_04_01\n\nData Documentation\nStanford Open Policing Project. Data README and documentation.\nhttps://github.com/stanford-policylab/opp/blob/master/data_readme.md\nResearch Manuscript\nPierson, E., Simoiu, C., Overgoor, J., Corbett-Davies, S., Jenson, D., Shoemaker, A., Ramachandran, V., Barghouty, P., Phillips, C., Shroff, R., & Goel, S. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4, 736–745.\nhttps://doi.org/10.1038/s41562-020-0858-1\n\n\nCode\nDBI::dbDisconnect(con_traffic)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "About Me",
+    "section": "",
+    "text": "Hi, my name is Tyler Rhee, and I am a student at Pomona College interested in economics, data science, and statistical analysis.\nI enjoy exploring how data can help us understand real-world questions. Through this portfolio, I demonstrate my experience with R programming, data visualization, statistical simulation, text analysis, and SQL."
+  },
+  {
+    "objectID": "index.html#welcome-to-my-portfolio",
+    "href": "index.html#welcome-to-my-portfolio",
+    "title": "About Me",
+    "section": "",
+    "text": "Hi, my name is Tyler Rhee, and I am a student at Pomona College interested in economics, data science, and statistical analysis.\nI enjoy exploring how data can help us understand real-world questions. Through this portfolio, I demonstrate my experience with R programming, data visualization, statistical simulation, text analysis, and SQL."
+  },
+  {
+    "objectID": "index.html#my-data-science-projects",
+    "href": "index.html#my-data-science-projects",
+    "title": "About Me",
+    "section": "My Data Science Projects",
+    "text": "My Data Science Projects\nThis portfolio features several analyses across different areas of interest:\n\nPalm Tree Diversity: Exploring the distribution of palm tree genera.\nPenguin Flipper Lengths: Comparing physical characteristics across penguin species.\nGolf Tournament Simulation: Investigating how scoring consistency affects tournament outcomes.\nNetflix Text Analysis: Exploring language and storytelling patterns.\nData Ethics: Examining ethical considerations in data science.\nRacial Disparities in Traffic Stops: Analyzing search and arrest rates across California cities.\n\nExplore the Data Science Projects menu to view my analyses."
+  },
+  {
+    "objectID": "index.html#technical-skills",
+    "href": "index.html#technical-skills",
+    "title": "About Me",
+    "section": "Technical Skills",
+    "text": "Technical Skills\n\nR Programming\nTidyverse and ggplot2\nStatistical Simulation\nSQL and Database Management\nText Analysis and Regular Expressions\nQuarto and GitHub"
+  },
+  {
+    "objectID": "index.html#github-repository",
+    "href": "index.html#github-repository",
+    "title": "About Me",
+    "section": "GitHub Repository",
+    "text": "GitHub Repository\nThe source code for this website and its analyses is available in my GitHub repository."
+  },
+  {
+    "objectID": "index.html#my-code",
+    "href": "index.html#my-code",
+    "title": "About Me",
+    "section": "My Code",
+    "text": "My Code\nYou can find the code for this website in my GitHub repository.\n\n\n\nPalm trees"
   }
 ]
